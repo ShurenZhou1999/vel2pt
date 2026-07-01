@@ -25,7 +25,7 @@ class PV_Correlations(LPT_RSD):
         }
         lpt_rsd_kwargs.update(kwargs)
         LPT_RSD.__init__(self, k, p, **lpt_rsd_kwargs, )
-        self.ngauss = 5
+        self.ngauss = 6
         self.nmax = 5
         self.dlambda = 0.01
         self.nus, self.ws = np.polynomial.legendre.leggauss(2*self.ngauss)
@@ -49,7 +49,7 @@ class PV_Correlations(LPT_RSD):
 
     
     def update_power_spectrum_intek(self, kv=None,
-            kmin=1e-4, kmax=5, nk = 128, ):
+            kmin=1e-4, kmax=9, nk = 128, ):
         r'''
         set the $k$ of the outputed power spectrum k-modes, $P(k) = \int Kernel(p1, p2, ...) P(p1) P(p2) ... $
 
@@ -322,6 +322,33 @@ class PV_Correlations(LPT_RSD):
             bias_integrands[0,:] += - 0.5 * Ksq * self.Xlin_gt * (self.uu_Xlin * mu0 + self.uu_Ylin * nq2) \
                                     - 0.5 * Ksq * self.Ylin_gt * (self.uu_Xlin * mu2 + self.uu_Ylin * mu2_nq2)
             
+            if self.one_loop:
+                ## <u1 u2> 1-loop
+                bias_integrands[0,:] += 1.0 * (
+                    (6*self.uu_X13 + 4*self.uu_X22 ) * mu0 + (6*self.uu_Y13 + 4*self.uu_Y22 ) * nq2 
+                )
+                ## TODO : Why the additional -1/2 is needed above ?
+                ## < Delta u_1 u_2 > 
+                bias_integrands[0,:] += 1.0 * (
+                                        - ( K *mu1 + f*kpar*nq1 ) *  self.puu211_V1  \
+                                        - ( Kn*nq1 + f*kpar*nq1 ) * (self.puu211_V2 + self.puu211_V3)   \
+                                        - ( K *mu_nq2 + f*kpar *nq3 ) * self.puu211_T
+                )
+                bias_integrands[0,:] += 1.0 * (
+                                        - 4 * K *mu1 * self.puu112_V1  \
+                                        - 4 * Kn*nq1 *(self.puu112_V2 + self.puu112_V3)  \
+                                        - 4 * K*mu_nq2 * self.puu112_T 
+                )
+                
+                '''
+                bias_integrands[0,:] += (6*self.X13 + 4*self.X22) * mu0 + (6*self.Y13 + 4*self.Y22) * nq2 
+
+                bias_integrands[0,:] +=  \
+                                (-4 *(K*mu1 + Kn*nq1) - 2*(Kn + f*kpar)*nq1 ) * self.V1 + \
+                                (-4 * Kn * nq1 - K * mu1 - f*kpar*nq1)*self.V3  + \
+                                (-5 * K * mu_nq2 - f*kpar * nq3) * self.T # Wijk
+                '''
+            
             if 0 and self.one_loop:
                 Xloop, Yloop = (6*self.X13 + 4*self.X22), (6*self.Y13 + 4*self.Y22)
                 bias_integrands[0,:] += 0.5 * ( self.Xlin_tot*Xloop * Kn**2 * mu0 
@@ -360,41 +387,14 @@ class PV_Correlations(LPT_RSD):
                     ) * self.uu_Ylin
                 )
             
-            if self.one_loop:
-                ## <u1 u2> 1-loop
-                bias_integrands[0,:] += 1.0 * (
-                    (6*self.uu_X13 + 4*self.uu_X22 ) * mu0 + (6*self.uu_Y13 + 4*self.uu_Y22 ) * nq2 
-                )
-                ## TODO : Why the additional -1/2 is needed above ?
-                ## < Delta u_1 u_2 > 
-                bias_integrands[0,:] += 1.0 * (
-                                        - ( K *mu1 + f*kpar*nq1 ) *  self.puu211_V1  \
-                                        - ( Kn*nq1 + f*kpar*nq1 ) * (self.puu211_V2 + self.puu211_V3)   \
-                                        - ( K *mu_nq2 + f*kpar *nq3 ) * self.puu211_T
-                )
-                bias_integrands[0,:] += 1.0 * (
-                                        - 4 * K *mu1 * self.puu112_V1  \
-                                        - 4 * Kn*nq1 *(self.puu112_V2 + self.puu112_V3)  \
-                                        - 4 * K*mu_nq2 * self.puu112_T 
-                )
-                
-                '''
-                bias_integrands[0,:] += (6*self.X13 + 4*self.X22) * mu0 + (6*self.Y13 + 4*self.Y22) * nq2 
-
-                bias_integrands[0,:] +=  \
-                                (-4 *(K*mu1 + Kn*nq1) - 2*(Kn + f*kpar)*nq1 ) * self.V1 + \
-                                (-4 * Kn * nq1 - K * mu1 - f*kpar*nq1)*self.V3  + \
-                                (-5 * K * mu_nq2 - f*kpar * nq3) * self.T # Wijk
-                '''
-            
             ## <u1 u2> <\Delta(\delta_1+\delta_2)>
-            bias_integrands[1,:] = -2 * self.Ulin* K* (self.uu_Xlin*mu1 + self.uu_Ylin*mu_nq2)
-            ## <\Delta u2> <u_{12}(\delta_1+\delta_2)>
-            bias_integrands[1,:] += self.Ulin * ( Kn*nq1 *self.Xlin_tot + K*mu_nq2 *self.Ylin_tot )
+            bias_integrands[1,:] = -2* self.Ulin* K* (self.uu_Xlin*mu1 + self.uu_Ylin*mu_nq2)
+            ## -1/4 <\Delta u_{12}> <u_{12}(\delta_1+\delta_2)>
+            bias_integrands[1,:] +=    self.Ulin* ( Kn*nq1 *self.Xlin_tot + K*mu_nq2 *self.Ylin_tot )
             ## <(\delta_1+\delta_2) u1 u2>
-            bias_integrands[1,:] += 4 * (self.uu_X10 * mu0 + self.uu_Y10 * nq2)  
+            bias_integrands[1,:] += 2 * (self.uu_X10 * mu0 + self.uu_Y10 * nq2)  
             
-            ## <u2\delta_1> <u2\delta_2>  +  <u1 u2> <\delta_1 \delta_2>
+            ## <u2\delta_1> <u1\delta_2>  +  <u1 u2> <\delta_1 \delta_2>
             bias_integrands[2,:] = -0.5 * self.Ulin**2 * nq2 + self.corlin * (self.uu_Xlin * mu0 + self.uu_Ylin * nq2)
             
             # Counterterm
@@ -456,7 +456,7 @@ class PV_Correlations(LPT_RSD):
             fac = np.sqrt(1 + nu**2 * ((aperp/apar)**2-1))
             k_apfac = fac / aperp
             nu_true = nu * aperp/apar/fac
-            if not_rsd : flin = 1e-8
+            if not_rsd : flin = 1e-12
             else : flin = f
             self.setup_rsd_facs(flin, nu_true, nmax=self.nmax)
 

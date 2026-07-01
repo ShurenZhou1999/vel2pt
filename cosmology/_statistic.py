@@ -6,7 +6,7 @@ class ToMultipole:
     '''
     convert 2D correlation function xi(mu, r) to multipoles xi_ell(r) 
     '''
-    def __init__(self, mu_edges, mus=None):
+    def __init__(self, mu_edges, mus=None, k_edges=None, Vol=None):
         '''
         mu-bins edges and its center, can be given as
         >> mus, weis = np.polynomial.legendre.leggauss(12)
@@ -14,6 +14,9 @@ class ToMultipole:
         >> uedges = uedges[len(mus)//2:]
         >> mus = mus[len(mus)//2:]
         '''
+        self.k_edges = k_edges
+        self.Vol = Vol
+
         dmu = np.diff(mu_edges)
         if mus is None:
             mus = mu_edges[:-1] + 0.5 * dmu
@@ -26,8 +29,24 @@ class ToMultipole:
     def __call__(self, xi_2d, ell=2):
         return self.to_xi_ell(xi_2d, ell=ell)
         
-    def get_err2(self, xi_2d, ell=2, ):
-        return self.to_Cov_ell(xi_2d**2, ell=ell)
+    def get_err2(self, pk_2d, ell=2, ):
+        '''
+        Gaussian covariance of power spectrum multipoles. 
+        Args:
+            pk_2d: 2D power spectrum P(k, mu)
+            ell: multipole order
+            vol: survey volume
+        '''
+        if self.Vol is not None:
+            dk = np.diff(self.k_edges)
+            km = 0.5*(self.k_edges[1:] + self.k_edges[:-1])
+            kcell = (2*np.pi)**3 / self.Vol
+            Nk = 4*np.pi *dk *km**2 /kcell /2.0
+        else :
+            Nk = 1.0
+        return np.sqrt(
+            self.to_Cov_ell(pk_2d**2, ell=ell) / Nk
+        )
     
 
 
