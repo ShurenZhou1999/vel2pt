@@ -8,9 +8,12 @@ from emulator import load_emulator
 from cosmology import linear_growth
 
 
+
 class MLP_emulator:
     _z = 0.093        ## redshift 
     _gamma = 0.556    ## power index of linear growth rate, f = Omega_m(z)**gamma 
+    om_lu = [0.15, 0.45]   ## Omega_m
+    s8_lu = [0.40, 1.20]   ## sigma_8
 
     def __init__(self, ):
         all_models = { }
@@ -20,7 +23,7 @@ class MLP_emulator:
             if datakey.startswith("uu") : Nbasis = 6
             for BasisKey in range(Nbasis):
                 all_models[datakey].append( 
-                    load_emulator(_path_emu + f"/model_checkpoints/model_{datakey}_{BasisKey}/checkpoint.pt" )
+                    load_emulator(_path_emu + f"model_checkpoints/model_{datakey}_{BasisKey}/checkpoint.pt" )
                 )
         self.all_models = all_models
         self.s = all_models["p0"][0].r
@@ -34,9 +37,7 @@ class MLP_emulator:
 
     @property
     def param_ranges(self, ):
-        om_ul = [0.15, 0.45]   ## Omega_m
-        s8_ul = [0.40, 1.20]   ## sigma_8
-        return om_ul, s8_ul
+        return self.om_lu, self.s8_lu
     
     ## ----------------------------------------------------------------
     def Omega_m_z(self, om):
@@ -71,7 +72,7 @@ class MLP_emulator:
         return xi_out
             
         
-    def xi_ell_gg(self, p=[0, 0], bg=[0, 0, 0], ag = [0, 0]):
+    def xi_ell_gg(self, p=[0, 0], bg=[0, 0, 0], ag = [0, 0], bx=None, ):
         """
         Parameters:
         [ Omega_m, sigma_8 ], 
@@ -79,12 +80,14 @@ class MLP_emulator:
         """
         #b1, b2, bs, alpha0, alpha2, alpha4 
         (b1, b2, bs), (alpha0, alpha2) = bg, ag *self._alpha_fac_gg
+        if bx is None : bx = bg
+        c1, c2, cs = bx    ## cross-correlation 
         alpha4 = 0
         bias_monomials = np.array([
             1, 
-            b1, b1**2, 
-            b2, b1*b2, b2**2, 
-            bs, b1*bs, b2*bs, bs**2, 
+            0.5*(b1+c1), b1*c1, 
+            0.5*(b2+c2), 0.5*(b1*c2+c1*b2), b2*c2, 
+            0.5*(bs+cs), 0.5*(b1*cs+c1*bs), 0.5*(b2*cs+c2*bs), bs*cs, 
             alpha0, alpha2, alpha4 
             ])
         pks_ell = [ np.array( bias_monomials @ [ emu(p)[0] for emu in self.all_models[kw] ] )
@@ -133,8 +136,11 @@ class MLP_emulator:
         xi_gg = self.xi_ell_gg(p, bg, ag)
         xi_gu = self.xi_ell_gu(p, bg, bv, ax)
         xi_uu = self.xi_ell_uu(p, bv, av)
-        xi_gu = self.divider_gu(xi_gu[:2], xi_gu, xi_gg)
-        xi_uu = self.divider_uu(xi_uu[:2], xi_uu, xi_gg)
+        #return xi_gg, xi_gu, xi_uu
+        xi_ggx  = self.xi_ell_gg(p, bg, ag, bv+[0, 0])
+        xi_ggxx = self.xi_ell_gg(p, bv+[0, 0], ag,)
+        xi_gu = self.divider_gu(xi_gu[:2], xi_gu, xi_ggx )
+        xi_uu = self.divider_uu(xi_uu[:2], xi_uu, xi_ggxx)
         return xi_gg[:2], xi_gu[:2], xi_uu[:2]
 
 

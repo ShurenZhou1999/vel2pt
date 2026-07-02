@@ -2,7 +2,7 @@ import os, sys
 import numpy as np
 
 
-is_debug = True
+is_debug = False
 Itask, Ntask = eval(sys.argv[1]), eval(sys.argv[2])
 print( f"Task {Itask} / {Ntask} ", flush=True )
 
@@ -31,7 +31,7 @@ sobol_samples[:, 0] = sobol_samples[:, 0] *np.diff(om_ul) + om_ul[0]
 sobol_samples[:, 1] = sobol_samples[:, 1] *np.diff(s8_ul) + s8_ul[0]
 sobol_samples = np.array_split(sobol_samples, Ntask)[Itask]
 if is_debug:
-    sobol_samples = sobol_samples[:7]
+    sobol_samples = sobol_samples[:3]
 
 print( sobol_samples.shape )
 print( sobol_samples[:, 0].min(), sobol_samples[:, 0].max() )
@@ -58,7 +58,7 @@ class Container:
              u1, u3, u5, 
              uu0, uu2, uu4, 
              xi_real, ):
-        inds = np.where( (s>0.01) & (s<300) )
+        inds = np.where( (s>1) & (s<300) )
         s, p0, p2, p4, u1, u3, u5, uu0, uu2, uu4, xi_real = [
             pk[inds] for pk in [s, p0, p2, p4, u1, u3, u5, uu0, uu2, uu4, xi_real ]
         ]
@@ -85,7 +85,7 @@ class Container:
             np.array(self.xi_real), 
         ]
         s = self.s.copy()
-        smin, smax, spoints = 8, 240, 80
+        smin, smax, spoints = 12, 220, 70
         inds = np.unique([
             min((s < i).sum(), s.shape[0]-1) for i in np.linspace( smin, smax, spoints )
         ])
@@ -123,12 +123,13 @@ print( s.shape, basis_p0.shape, xi_real.shape, basis_uu0.shape, flush=True )
 
 ## ---------------------------------------------------------------------------
 PathSaved = ".././data/many_lpt_pks/"
-fnSaved = f"lpt_pv_tables-{Itask}.npz"
+fnSaved = f"lpt_pv_tables_{Itask}-{Ntask}.npz"
 if is_debug:
     fnSaved = "debug__" + fnSaved
 
 s, p0, p2, p4, u1, u3, u5, uu0, uu2, uu4, xi_real = container.down()
 np.savez( PathSaved + fnSaved, 
+        redshift = _pk.z, 
         s=s, p0=p0, p2=p2, p4=p4, u1=u1, u3=u3, u5=u5, uu0=uu0, uu2=uu2, uu4=uu4, xi_real=xi_real, 
         param_input = np.array(container.param_input), 
         param_range = np.array([om_ul, s8_ul]),

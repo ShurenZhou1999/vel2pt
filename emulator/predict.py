@@ -10,7 +10,11 @@ from .model import CoefficientMLP
 
 
 def load_checkpoint(path: str | Path, device: str | torch.device = "cpu") -> dict:
-    return torch.load(path, map_location=torch.device(device), weights_only=False)
+    return torch.load(
+            path,
+            map_location=torch.device(device),
+            weights_only=False,
+        )
 
 
 class CorrfuncEmulator:

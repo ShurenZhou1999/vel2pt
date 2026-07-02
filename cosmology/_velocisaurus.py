@@ -20,11 +20,13 @@ class PV_Correlations(LPT_RSD):
         lpt_rsd_kwargs = {
             "use_Pzel": False, 
             "third_order": True, "shear": True, "one_loop": True,
-            "kIR": None, "cutoff": 10, "extrap_min": -4, "extrap_max": 1, "N": 256*2, "jn": 7, "threads": 4, 
+            "kIR": None, "cutoff": 10, "extrap_min": -4, "extrap_max": 1, "N": 256*2, "jn": 7, 
+            "threads": eval(os.environ.get("OMP_NUM_THREADS", "1") ) , 
             "extrap_min_corrfunc": -4, "extrap_max_corrfunc": 3, "N_corrfunc": 1000
         }
         lpt_rsd_kwargs.update(kwargs)
         LPT_RSD.__init__(self, k, p, **lpt_rsd_kwargs, )
+        print( f"PV_Correlations :: using {self.threads} threads", flush=True )  ## DEBUG
         self.ngauss = 6
         self.nmax = 5
         self.dlambda = 0.01
