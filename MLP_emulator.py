@@ -23,7 +23,7 @@ class MLP_emulator:
             if datakey.startswith("uu") : Nbasis = 6
             for BasisKey in range(Nbasis):
                 all_models[datakey].append( 
-                    load_emulator(_path_emu + f"model_checkpoints/model_{datakey}_{BasisKey}/checkpoint.pt" )
+                    load_emulator(_path_emu + f"/model_checkpoints/model_{datakey}_{BasisKey}/checkpoint.pt" )
                 )
         self.all_models = all_models
         self.s = all_models["p0"][0].r
