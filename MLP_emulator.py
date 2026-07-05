@@ -137,8 +137,9 @@ class MLP_emulator:
         xi_gu = self.xi_ell_gu(p, bg, bv, ax)
         xi_uu = self.xi_ell_uu(p, bv, av)
         #return xi_gg, xi_gu, xi_uu
-        xi_ggx  = self.xi_ell_gg(p, bg, ag, bv+[0, 0])
-        xi_ggxx = self.xi_ell_gg(p, bv+[0, 0], ag,)
+        bv_ext = np.array([bv[0], 0, 0])
+        xi_ggx  = self.xi_ell_gg(p, bg, [0, 0], bv_ext)
+        xi_ggxx = self.xi_ell_gg(p, bv_ext, [0, 0], )
         xi_gu = self.divider_gu(xi_gu[:2], xi_gu, xi_ggx )
         xi_uu = self.divider_uu(xi_uu[:2], xi_uu, xi_ggxx)
         return xi_gg[:2], xi_gu[:2], xi_uu[:2]

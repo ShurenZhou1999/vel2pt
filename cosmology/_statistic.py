@@ -23,13 +23,15 @@ class ToMultipole:
         fac_range = 2. / (mu_edges[-1] - mu_edges[0])
         self.to_xi_ell = lambda xi_2d, ell : \
                     ( xi_2d * legendre(ell)(mus) *dmu ).sum(-1) *(2*ell+1) *0.5 * fac_range
-        self.to_Cov_ell = lambda xi_2d, ell : \
-                    ( xi_2d * legendre(ell)(mus)**2 *dmu ).sum(-1) *(2*ell+1)**2 *0.5 * fac_range
+        self.to_Cov_ell = lambda xis_2d_prod, ell, ellp : \
+                    ( xis_2d_prod * legendre(ell)(mus)* legendre(ellp)(mus) *dmu ).sum(-1) \
+                    * (2*ell+1) *(2*ellp+1) *0.5 * fac_range
         
     def __call__(self, xi_2d, ell=2):
         return self.to_xi_ell(xi_2d, ell=ell)
         
-    def get_err2(self, pk_2d, ell=2, ):
+    def get_err2(self, pk_2d, ell=None, 
+                 pk_2d_p =None, ellp=None):
         '''
         Gaussian covariance of power spectrum multipoles. 
         Args:
@@ -41,12 +43,17 @@ class ToMultipole:
             dk = np.diff(self.k_edges)
             km = 0.5*(self.k_edges[1:] + self.k_edges[:-1])
             kcell = (2*np.pi)**3 / self.Vol
-            Nk = 4*np.pi *dk *km**2 /kcell /2.0
+            Nk = 4*np.pi *dk *km**2 /kcell 
         else :
             Nk = 1.0
-        return np.sqrt(
-            self.to_Cov_ell(pk_2d**2, ell=ell) / Nk
-        )
+        
+        if ellp is None: ellp = ell
+        if pk_2d_p is None: pk_2d_p = pk_2d
+
+        return self.to_Cov_ell( 2* pk_2d*pk_2d_p, ell=ell, ellp=ellp) / Nk
+    
+    def get_err(self, *args, **kwargs):
+        return np.sqrt(self.get_err2(*args, **kwargs))
     
 
 
