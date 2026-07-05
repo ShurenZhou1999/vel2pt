@@ -1,11 +1,11 @@
 #!/bin/bash
-#PBS -N lpt-pks
+#PBS -N debug-lpt-pks
 #PBS -l nodes=1:ppn=2
 #PBS -l mem=16gb
 #PBS -q small
 #PBS -j oe
 #PBS -o /home/shuren/Code/vel2pt/tasks/qsub_lpt/qsub_1.log
-#PBS -t 0-35%36
+#PBS -t 0-3%4
 
 export PATH=$PATH:/opt/anaconda-mamba/envs/mamba-python3/bin/
 
@@ -20,6 +20,6 @@ export NUMEXPR_NUM_THREADS=${cpus_per_task}
 echo running on ${PBS_NP} nodes.
 
 
-/home/shuren/.conda/envs/shuren_env3.11/bin/python3.11 /home/shuren/Code/vel2pt/tasks/generate_lpt_pks.py ${PBS_ARRAYID} 36
+/home/shuren/.conda/envs/shuren_env3.11/bin/python3.11 /home/shuren/Code/vel2pt/tasks/generate_lpt_pks.py ${PBS_ARRAYID} 4
 
 echo END

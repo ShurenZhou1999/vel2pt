@@ -8,7 +8,9 @@ print( f"Task {Itask} / {Ntask} ", flush=True )
 
 
 ## ---------------------------------------------------------------------------
-sys.path.append('../')
+path_current = os.path.dirname(os.path.abspath(__file__))   
+sys.path.append(path_current + '/../')
+print( "current file path: ", path_current, flush=True )
 from cosmology._cosmo import CosmoModel
 from cosmology._velocisaurus import PV_Correlations
 
@@ -26,7 +28,7 @@ from scipy.stats import qmc
 rng = np.random.default_rng(seed=0)
 sampler = qmc.Sobol(d=2, scramble=True, rng=rng)
 
-sobol_samples = sampler.random(n=2**14)[:]
+sobol_samples = sampler.random(n=2**15)[:]
 sobol_samples[:, 0] = sobol_samples[:, 0] *np.diff(om_ul) + om_ul[0]
 sobol_samples[:, 1] = sobol_samples[:, 1] *np.diff(s8_ul) + s8_ul[0]
 sobol_samples = np.array_split(sobol_samples, Ntask)[Itask]
@@ -122,7 +124,7 @@ print( s.shape, basis_p0.shape, xi_real.shape, basis_uu0.shape, flush=True )
 
 
 ## ---------------------------------------------------------------------------
-PathSaved = ".././data/many_lpt_pks/"
+PathSaved = path_current + "/.././data/many_lpt_pks/"
 fnSaved = f"lpt_pv_tables_{Itask}-{Ntask}.npz"
 if is_debug:
     fnSaved = "debug__" + fnSaved
