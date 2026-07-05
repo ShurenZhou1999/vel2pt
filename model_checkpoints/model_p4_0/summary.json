@@ -1,17 +1,17 @@
 {
-  "n_train": 950,
-  "n_val": 50,
-  "n_original": 1000,
+  "n_train": 27000,
+  "n_val": 3000,
+  "n_original": 30000,
   "n_removed_bad": 0,
-  "n_used": 1000,
+  "n_used": 30000,
   "n_params": 2,
   "output_shape": [
-    77
+    64
   ],
-  "n_outputs_flat": 77,
-  "n_pca_components": 14,
-  "pca_variance_retained": 0.9999948740005493,
-  "best_epoch": 561,
-  "best_val_std_relative_rmse": 0.02502359449863434,
+  "n_outputs_flat": 64,
+  "n_pca_components": 12,
+  "pca_variance_retained": 0.9999945759773254,
+  "best_epoch": 284,
+  "best_val_std_relative_rmse": 0.01744885928928852,
   "device": "cpu"
 }
