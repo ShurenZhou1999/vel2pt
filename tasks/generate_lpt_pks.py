@@ -20,15 +20,16 @@ lpt_pv = PV_Correlations( ks, pk_lin, )
 
 
 ## ---------------------------------------------------------------------------
-om_ul = [0.15, 0.45]   ## Omega_m
-s8_ul = [0.40, 1.20]   ## sigma_8
+om_ul = [0.28, 0.34]   ## Omega_m
+s8_ul = [0.01, 1.50]   ## sigma_8
 ## around the Planck values, we use more to achieve better accuracy
 
 from scipy.stats import qmc
 rng = np.random.default_rng(seed=0)
 sampler = qmc.Sobol(d=2, scramble=True, rng=rng)
 
-sobol_samples = sampler.random(n=2**15)[:]
+Nsamples = 2**13
+sobol_samples = sampler.random(n=Nsamples)[:]
 sobol_samples[:, 0] = sobol_samples[:, 0] *np.diff(om_ul) + om_ul[0]
 sobol_samples[:, 1] = sobol_samples[:, 1] *np.diff(s8_ul) + s8_ul[0]
 sobol_samples = np.array_split(sobol_samples, Ntask)[Itask]
@@ -125,7 +126,7 @@ print( s.shape, basis_p0.shape, xi_real.shape, basis_uu0.shape, flush=True )
 
 ## ---------------------------------------------------------------------------
 PathSaved = path_current + "/.././data/many_lpt_pks/"
-fnSaved = f"lpt_pv_tables_{Itask}-{Ntask}.npz"
+fnSaved = f"lpt_pv_tables_N{Nsamples}_{Itask}-{Ntask}.npz"
 if is_debug:
     fnSaved = "debug__" + fnSaved
 
