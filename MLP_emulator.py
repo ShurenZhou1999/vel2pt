@@ -51,6 +51,11 @@ class MLP_emulator:
     
     def fsigma8_from_om_s8(self, om_list, s8_list):
         return linear_growth._fsigma8_z(self._z, om_list, s8_list, self._gamma)
+
+    ##
+    def aH(self, om = 0.316):
+        z = self._z
+        return 100 * np.sqrt( om*(1+z)**3 + 1-om ) /(1+z)
     ## ----------------------------------------------------------------
     
     def set_rbin(self, rbin):

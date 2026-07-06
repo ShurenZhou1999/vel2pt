@@ -1,0 +1,431 @@
+import os, sys
+import numpy as np
+
+from pathlib import Path
+try:
+    PathCurrent = Path(__file__).resolve().parent
+except NameError:
+    PathCurrent = Path.cwd()
+PathCurrent = str(PathCurrent)
+sys.path.append(PathCurrent+'/../')
+
+is_debug = False
+
+
+
+from cosmology._statistic import ToMultipole
+
+class CosmoParams:
+    """
+    https://flamingo.strw.leidenuniv.nl/simulations.html
+    """
+    D3A = {
+        "h": 0.681,	
+        "Omega_m" : 0.306,
+        "Omega_L" : 0.694, 
+        "Omega_b" : 0.0486, 
+        "m_nv" : 0.06, 
+        "A_s" : 2.099e-9, 
+        "n_s" : 0.967, 
+        "sigma_8" : 0.807,
+        "S_8" : 0.815,
+        "Omega_nv" : 1.39e-3,
+    }
+
+    Planck = {
+        "h": 0.673,	
+        "Omega_m" : 0.316,
+        "Omega_L" : 0.684, 
+        "Omega_b" : 0.0494, 
+        "m_nv" : 0.06, 
+        "A_s" : 2.101e-9, 
+        "n_s" : 0.966, 
+        "sigma_8" : 0.812,
+        "S_8" : 0.833,
+        "Omega_nv" : 1.42e-3,
+    }
+    
+    LS8 = {
+        "h": 0.682,	
+        "Omega_m" : 0.305,
+        "Omega_L" : 0.695, 
+        "Omega_b" : 0.0473, 
+        "m_nv" : 0.06, 
+        "A_s" : 1.836e-9, 
+        "n_s" : 0.965, 
+        "sigma_8" : 0.760,
+        "S_8" : 0.766,
+        "Omega_nv" : 1.39e-3,
+    }
+
+
+class DataContainer:
+    def __init__(self, fn, 
+                 param = None, 
+                 label = None, 
+                 is_pk=False, ):
+        self.fn = fn
+        self.path_flamingo = PathCurrent + "/.././data/corrfunc_measures/simu_flamingo/"
+        if is_pk:
+            self._load_pk()
+        else:
+            self._load_xi()
+        self.param = param
+        self.label = label
+    
+    def _load_xi(self, ):
+        loads = np.load(self.path_flamingo + self.fn, allow_pickle=True )
+        redges = loads["redges"]
+        rs = 0.5*(redges[1:] + redges[:-1])
+
+        to_xiell = ToMultipole(loads["muedges"])
+        sim_dd = [ to_xiell(loads["xi_gg"], ell=ell) for ell in [0, 2, 4] ]
+        sim_du = [ to_xiell(loads["xi_gv"], ell=ell) for ell in [1, 3, 5] ]
+        sim_uu = [ to_xiell(loads["xi_vv"], ell=ell) for ell in [0, 2, 4] ]
+        simss_dd = [ to_xiell(loads["subs_gg"], ell=ell) for ell in [0, 2, 4] ]
+        simss_du = [ to_xiell(loads["subs_gv"], ell=ell) for ell in [1, 3, 5] ]
+        simss_uu = [ to_xiell(loads["subs_vv"], ell=ell) for ell in [0, 2, 4] ]
+        nsubs = simss_dd[0].shape[0]
+        err_dd = np.std(simss_dd, axis=1) * np.sqrt(nsubs)
+        err_du = np.std(simss_du, axis=1) * np.sqrt(nsubs)
+        err_uu = np.std(simss_uu, axis=1) * np.sqrt(nsubs)
+
+        self.sim_dd, self.sim_du, self.sim_uu, \
+            self.simss_dd, self.simss_du, self.simss_uu, \
+                 self.err_dd, self.err_du, self.err_uu = \
+                    [ np.array(i) for i in 
+                     [ sim_dd, sim_du, sim_uu, simss_dd, simss_du, simss_uu, err_dd, err_du, err_uu, ]
+                    ]
+        self.rs = rs
+        self.nsubs = nsubs
+        
+        cosmo = loads["info_cosmo"][()]
+        self.L_Mpc = loads["L_Mpc"]
+        self.L_Mpc_h = self.L_Mpc * cosmo["h"]
+        self.cosmo = cosmo
+        #print(self.fn, loads["totMass_range"])
+    
+    def cov_xi(self, rmin=18, rmax=200, 
+               gg=True, gv=True, vv=True, ):
+        rs, simss_dd, simss_du, simss_uu = self.rs, self.simss_dd, self.simss_du, self.simss_uu
+        nran, nk = simss_dd.shape[1], simss_dd.shape[2]
+        a0 = np.zeros((nran, 0, nk))
+        rcut = np.where( (rs > rmin) & (rs < rmax) )
+        dat = np.hstack([ 
+            ( simss_dd[:2].swapaxes(0, 1) if gg else a0 ), 
+            ( simss_du[:2].swapaxes(0, 1) if gv else a0 ),
+            ( simss_uu[:2].swapaxes(0, 1) if vv else a0 ),
+            #simss_uu[:2].swapaxes(0, 1)
+        ])[..., rcut].reshape(nran, -1)
+
+        return np.cov(dat, rowvar=False) * self.nsubs
+
+
+    def _load_pk(self, ):
+        Dload = np.load(self.path_flamingo + self.fn, allow_pickle=True )
+        Dload.keys()
+        cosmoInfo = Dload["info_cosmo"][()]
+        L_Mpc = Dload["L_Mpc"]
+        L_Mpc_h = L_Mpc * cosmoInfo["h"]
+        to_xiell = ToMultipole(Dload["muedges"], Dload["uarr"], Dload["kedges"], Vol=L_Mpc_h**3 )
+
+        sim_k = 0.5*(Dload["kedges"][1:] + Dload["kedges"][:-1])
+        sim_pk = [ to_xiell(Dload["pk_gg"], ell=ell) for ell in [0, 2, 4] ]
+        sim_du = [ to_xiell(Dload["pk_gv"], ell=ell) for ell in [1, 3, 5] ]
+        sim_uu = [ to_xiell(Dload["pk_vv"], ell=ell) for ell in [0, 2, 4] ]
+        err_pk = [ to_xiell.get_err(Dload["pk_gg"], ell=ell ) for ell in [0, 2, 4] ]
+        err_du = [ to_xiell.get_err(Dload["pk_gv"], ell=ell ) for ell in [1, 3, 5] ]
+        err_uu = [ to_xiell.get_err(Dload["pk_vv"], ell=ell ) for ell in [0, 2, 4] ]
+        sim_k, sim_pk, sim_du, sim_uu, err_pk, err_du, err_uu = \
+            [np.array(i)[..., sim_k<2] for i in [ sim_k, sim_pk, sim_du, sim_uu, err_pk, err_du, err_uu, ] ]
+        
+        self.sim_dd, self.sim_du, self.sim_uu, \
+            self.err_dd, self.err_du, self.err_uu = \
+                 sim_pk, sim_du, sim_uu, err_pk, err_du, err_uu
+        self.ks = sim_k
+
+
+
+## ---------------------------------------------------------------------------
+## ---------------------------------------------------------------------------
+
+
+from cosmology._cosmo import CosmoModel
+sys.path.append("/Users/zhoushuren/mysrc/gravity/PTofLSS/hankel")
+sys.path.append("/home/shuren/extension/PTofLSS/hankel")
+import C2w
+
+
+class VelocityShotNoise:
+    redges = np.linspace(0, 260, 27)
+    vz_sq_mean = 42089500.15026955   ## velocity dispersion in (km/s)^2 of data
+
+    def __init__(self, ):
+        om = 0.31
+        z  = 0.093
+        aH = 100 * np.sqrt( om *(1+z)**3 + (1-om) ) / (1+z)
+        L_Mpc_h = 680   ## approximation
+
+        ## set the matter power spectrum
+        _pk  = CosmoModel(params={}, z=0.093, )
+        _pk.ks = np.logspace(-3.8, 0.5, 1000)
+        ks, pk_lin, f_z, fsigma8_z = _pk.ks, _pk.Plin, _pk.f_z, _pk.f_sigma8_z
+
+        ## k, mu
+        mus, weis = np.polynomial.legendre.leggauss(12)
+        uedges = np.hstack([[0], np.cumsum(weis)]) - 1
+        uedges = uedges[len(mus)//2:]
+        mus = mus[len(mus)//2:]
+        #kedges = np.hstack([ks, 2*ks[-1]-ks[-2]])
+        kedges = np.hstack([ 
+                    ks[:-1] - 0.5*np.diff(ks), 
+                    ks[-2:] + 0.5*np.diff(ks[-2:]),
+                    ])
+        
+        ## matter and velocity power spectra (linear)
+        to_xiell = ToMultipole(uedges, mus, 
+                            k_edges = kedges, 
+                            Vol=L_Mpc_h**3, )
+        sigma_v = 2
+        DampSq = 1/(1 + 0.5* (ks[:, None] *mus *sigma_v)**2 )
+        pkmu_mm = DampSq* pk_lin[:, None] *(1 + f_z *mus**2)**2
+        pkmu_mv = DampSq* pk_lin[:, None] *(1 + f_z *mus**2) * 1j*f_z *mus /ks[:, None]
+        pkmu_vv = DampSq* pk_lin[:, None] *( f_z *mus /ks[:, None] )**2
+
+        ng_MGS = 4e-3
+        pshot_mm = 1/ ng_MGS
+        pshot_vv = self.vz_sq_mean /aH**2 /ng_MGS
+        #pell_mm = [ to_xiell(pkmu_mm, ell=ell) for ell in [0, 2, 4] ]
+        #pell_mv = [ to_xiell(pkmu_mv, ell=ell) for ell in [1, 3, 5] ]
+        #pell_vv = [ to_xiell(pkmu_vv, ell=ell) for ell in [0, 2, 4] ]
+        redges = self.redges  #np.linspace(0, 200, 21)
+
+        ## Gaussian covariance of multipoles
+        Covell_gv_gv = { }
+        for ell in [1, 3, 5]:
+            for ellp in [1, 3, 5]:
+                CovDiag_Pell_Pell = \
+                    to_xiell.get_err2( pkmu_mm+pshot_mm, pk_2d_p=0.5* pshot_vv, ell=ell, ellp=ellp ) 
+                Covell_gv_gv[(ell, ellp)] = C2w.P2xi_Cov(
+                    ks, Cov = np.diag( CovDiag_Pell_Pell ), 
+                    l1=ell, l2=ellp, redges = redges, 
+                )
+
+        Covell_gv_vv = { }
+        for ell in [1, 3, 5]:
+            for ellp in [0, 2, 4]:
+                CovDiag_Pell_Pell = \
+                    to_xiell.get_err2( ( (1j)**(-ell+ellp)*pkmu_mv ).real, pk_2d_p=pshot_vv, ell=ell, ellp=ellp ) 
+                Covell_gv_vv[(ell, ellp)] = C2w.P2xi_Cov(
+                    ks, Cov = np.diag( CovDiag_Pell_Pell ), 
+                    l1=ell, l2=ellp, redges = redges, 
+                )
+                if np.isnan(Covell_gv_vv[(ell, ellp)]).any():
+                    print(ell, ellp, CovDiag_Pell_Pell)
+
+        Covell_vv_vv = { }
+        for ell in [0, 2, 4]:
+            for ellp in [0, 2, 4]:
+                CovDiag_Pell_Pell = \
+                    to_xiell.get_err2( pkmu_vv, pk_2d_p=pshot_vv, ell=ell, ellp=ellp ) + \
+                    to_xiell.get_err2( pshot_vv, pk_2d_p=0.5*pshot_vv, ell=ell, ellp=ellp )
+                Covell_vv_vv[(ell, ellp)] = C2w.P2xi_Cov(
+                    ks, Cov = np.diag( CovDiag_Pell_Pell ), 
+                    l1=ell, l2=ellp, redges = redges, 
+                )
+        
+        self.Cov_ells = [ Covell_gv_gv, Covell_gv_vv, Covell_vv_vv ]
+        self.diag_comps = {
+            "gg" : { i : np.zeros(redges.shape[0]-1) for i in [0, 2, 4] },
+            "gv" : { i : Covell_gv_gv[(i, i)].diagonal() for i in [1, 3, 5] },
+            "vv" : { i : Covell_vv_vv[(i, i)].diagonal() for i in [0, 2, 4] },
+        }
+    
+
+    def __call__(self, 
+                 rmin = 18, 
+                 rmax = 200
+                 ):
+        redges = self.redges
+        Covell_gv_gv, Covell_gv_vv, Covell_vv_vv = self.Cov_ells
+
+        rm = 0.5*(redges[1:] + redges[:-1])
+        indr = (rm > rmin) & (rm < rmax)
+        kws = [
+            ("gg", 0), 
+            ("gg", 2), 
+            ("gv", 1), 
+            ("gv", 3), 
+            ("vv", 0), 
+            ("vv", 2), 
+        ]
+        mw = indr.sum() 
+        cov_ll = np.zeros((mw*len(kws), mw*len(kws)))
+        for i1, (k1, l1) in enumerate(kws):
+            for i2, (k2, l2) in enumerate(kws):
+                c1, c2 = slice(i1*mw, (i1+1)*mw), slice(i2*mw, (i2+1)*mw)
+                if (k1, k2) == ("gv", "gv"):
+                    cov_ll[c1, c2] = Covell_gv_gv[(l1, l2)][indr][:, indr]
+                elif (k1, k2) == ("gv", "vv"):
+                    cov_ll[c1, c2] = Covell_gv_vv[(l1, l2)][indr][:, indr]
+                elif (k1, k2) == ("vv", "gv"):
+                    cov_ll[c1, c2] = Covell_gv_vv[(l2, l1)][indr][:, indr].T
+                elif (k1, k2) == ("vv", "vv"):
+                    cov_ll[c1, c2] = Covell_vv_vv[(l1, l2)][indr][:, indr]
+        return cov_ll
+    
+    def err2(self, 
+            ptype='gg', ell=0,
+            rmin = 20, 
+            rmax = 200, 
+        ):
+        rm = 0.5*(self.redges[1:] + self.redges[:-1])
+        indr = (rm > rmin) & (rm < rmax)
+        return self.diag_comps[ptype][ell][indr]
+    
+
+velshot = VelocityShotNoise()
+
+
+
+## ---------------------------------------------------------------------------
+## ---------------------------------------------------------------------------
+
+from emulator.predict import load_emulator
+from MLP_emulator import MLP_emulator
+
+emu = MLP_emulator()
+range_om, range_s8 = emu.param_ranges
+
+
+#ArgInSim, ArgInSamp = eval(sys.argv[1]), eval(sys.argv[2])
+ArgIn = eval(sys.argv[1])
+ArgInSim = ArgIn //5
+ArgInSamp = (ArgIn - 5*ArgInSim )%5
+
+SimName = [ "L1_m9", "Planck", "LS8" ][ArgInSim]
+dl = DataContainer( f"corrfuncs_{SimName}_z75_sample-{ArgInSamp}_JKs.npz" )
+ptrue = [ 
+    CosmoParams.D3A, 
+    CosmoParams.Planck, 
+    CosmoParams.LS8, 
+][ArgInSim]
+rsim, sim_dd, sim_du, sim_uu = dl.rs, dl.sim_dd, dl.sim_du, dl.sim_uu
+print("read : " + f"corrfuncs_{SimName}_z75_sample-{ArgInSamp}_JKs.npz", flush=True, )
+
+rmin, rmax = 20, 200
+indr = (rsim > rmin) & (rsim < rmax)
+emu.set_rbin( rsim[indr] )
+vec_dat = np.hstack([ 
+    sim_dd[0][indr], sim_dd[1][indr], 
+    sim_du[0][indr], sim_du[1][indr], 
+    sim_uu[0][indr], sim_uu[1][indr], 
+    ])
+
+mat_cov = dl.cov_xi(rmin, rmax, True, True, True)
+cov_velshot = velshot()
+mat_cov = mat_cov + cov_velshot
+
+_mat_cov = mat_cov; mat_cov = np.zeros_like(_mat_cov); nm = indr.sum()
+for i in range(6): 
+    c1 = slice(i*nm, (i+1)*nm)
+    mat_cov[c1, c1] = _mat_cov[c1, c1]
+mat_cov[-2*nm:, -2*nm: ] = _mat_cov[-2*nm:, -2*nm: ]
+#frac_diag = 0.3
+#mat_cov = (1.0 - frac_diag) *mat_cov + frac_diag *np.diag(mat_cov.diagonal())
+
+cov_val, cov_vec = np.linalg.eigh(mat_cov)
+eigsInd = cov_val > cov_val.max() *1e-15
+cov_val_inv = 1 / cov_val[eigsInd]
+cov_vec = cov_vec[:, eigsInd]
+mat_InvCov = cov_vec @  np.diag(cov_val_inv) @ cov_vec.T
+
+
+
+## ---------------------------------------------------------------------------
+## ---------------------------------------------------------------------------
+
+from scipy import optimize
+
+emu.set_rbin( rsim[indr] )
+
+def pvec_to_bias(ps):
+    r'''
+    p, bg, bv, ag, av, ax
+    '''
+    return ps[:2], ps[2:5], ps[5:6], ps[6:8], ps[8:10], ps[10:12]
+    #return ps[:2], ps[2:5], ps[5:6], [ps[6], 0], [ps[7], 0], [ps[8], 0]
+    #return ps[:2], ps[2:5], ps[5:6], ps[6:8], [0, 0], ps[8:10],
+    #return ps[:2], ps[2:5], [0], [ps[6], 0], [0, 0], [0, 0]
+
+def log_prior(p):
+    if  p[0] < range_om[0] or p[0] > range_om[1] or \
+        p[1] < range_s8[0] or p[1] > range_s8[1] : 
+        return - np.inf
+    return 0
+
+def log_probability(theta):
+    p, bg, bv, ag, av, ax = pvec_to_bias(theta)
+    (xi_gg_l0, xi_gg_l2), (xi_gu_l1, xi_gu_l3), (xi_uu_l0, xi_uu_l2) = emu.predict(p, bg, bv, ag, av, ax)
+    deltaP = np.hstack([ xi_gg_l0, xi_gg_l2, 
+                         xi_gu_l1, xi_gu_l3, 
+                         xi_uu_l0, xi_uu_l2, 
+                         ]) - vec_dat
+    chi2 = cov_val_inv @ (deltaP @ cov_vec)**2 
+    lp = log_prior(theta)
+    return lp - 0.5 * chi2
+
+def func_minmized(ps):
+    return - log_probability(ps)
+
+np.random.seed(42)
+result = {"fun":1e30}
+for _ in range(1+2*(not is_debug)):
+    init_params = np.random.uniform(1, 2, size=12, )
+    init_params[:2] = [0.3, 0.8]
+    result_ = optimize.minimize(
+                func_minmized, init_params, method='Powell', 
+                options={'maxiter': 300, 'disp': False, } )
+    result = result_
+
+p_bestfit = result["x"]
+
+print( "bestfit :", p_bestfit, flush=True, )
+print( r"chi^2 / N", result["fun"] / len(vec_dat) , flush=True, )
+
+
+
+## ---------------------------------------------------------------------------
+## ---------------------------------------------------------------------------
+
+import emcee
+from getdist import plots, MCSamples
+
+emu.set_rbin( rsim[indr] )
+ndim = len(p_bestfit)
+nwalkers = 4*ndim
+nsteps = 1000 //(500 if is_debug else 1)
+
+initial_scale = np.array([0.01, ]*2 + [0.05, ]*(ndim-2))
+initial = p_bestfit + np.random.uniform(-1, 1, (nwalkers, ndim)) * initial_scale[None]
+print(log_probability(initial[0]))
+
+#nthreads = eval(os.environ.get("OMP_NUM_THREADS", "1") )
+#pool = Pool(processes=nthreads)
+sampler = emcee.EnsembleSampler(nwalkers, ndim, log_probability, args=() )
+sampler.run_mcmc(initial, nsteps, progress=True)
+
+samples = sampler.get_chain(discard=int(nsteps*0), flat=True)
+print( "sample size ", samples.shape, flush=True, )
+
+
+PathSaved = PathCurrent + "/.././data/mcmc_chain/"
+fn = f"mcmc_flamingo_{SimName}_sample-{ArgInSamp}__nsteps{nsteps}.npz"
+if is_debug:
+    fn = "debug__" + fn
+np.savez( PathSaved + fn, 
+        samples = samples, 
+        p_bestfit = p_bestfit, 
+        param_true = ptrue, 
+        )
+print( "save to : "+ PathSaved + fn + "  ... ", flush=True,  )

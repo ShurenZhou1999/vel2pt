@@ -2,6 +2,8 @@ import os, sys
 import numpy as np
 from scipy.special import legendre
 
+PathCurrent = os.path.dirname(os.path.abspath(__file__))
+
 
 class ToMultipole:
     def __init__(self, Nmu, mumin=-1, mumax=1):
@@ -24,7 +26,7 @@ class ToMultipole:
 
 class _Header:
     #path0 = "/Users/zhoushuren/_Projects/_26_PeculiarVelocity/data/"
-    path0 = ".././data/corrfunc_measures/"
+    path0 = PathCurrent + "/.././data/corrfunc_measures/"
     zranges = [
         [0.02, 0.08], 
         [0.08, 0.14], 
