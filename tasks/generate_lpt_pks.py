@@ -21,20 +21,20 @@ lpt_pv = PV_Correlations( ks, pk_lin, )
 
 ## ---------------------------------------------------------------------------
 om_ul = [0.28, 0.34]   ## Omega_m
-s8_ul = [0.01, 1.50]   ## sigma_8
+s8_ul = [0.01, 3.0 ]   ## sigma_8
 ## around the Planck values, we use more to achieve better accuracy
 
 from scipy.stats import qmc
 rng = np.random.default_rng(seed=0)
 sampler = qmc.Sobol(d=2, scramble=True, rng=rng)
 
-Nsamples = 2**13
+Nsamples = 2**14
 sobol_samples = sampler.random(n=Nsamples)[:]
 sobol_samples[:, 0] = sobol_samples[:, 0] *np.diff(om_ul) + om_ul[0]
 sobol_samples[:, 1] = sobol_samples[:, 1] *np.diff(s8_ul) + s8_ul[0]
 sobol_samples = np.array_split(sobol_samples, Ntask)[Itask]
 if is_debug:
-    sobol_samples = sobol_samples[:3]
+    sobol_samples = sobol_samples[:2]
 
 print( sobol_samples.shape )
 print( sobol_samples[:, 0].min(), sobol_samples[:, 0].max() )

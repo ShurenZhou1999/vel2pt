@@ -292,10 +292,11 @@ velshot = VelocityShotNoise()
 ## ---------------------------------------------------------------------------
 
 from emulator.predict import load_emulator
-from MLP_emulator import MLP_emulator
+from emulator.MLP_emulator import MLP_emulator
 
 emu = MLP_emulator()
 range_om, range_s8 = emu.param_ranges
+om_P18 = 0.316
 
 
 #ArgInSim, ArgInSamp = eval(sys.argv[1]), eval(sys.argv[2])
@@ -313,7 +314,7 @@ ptrue = [
 rsim, sim_dd, sim_du, sim_uu = dl.rs, dl.sim_dd, dl.sim_du, dl.sim_uu
 print("read : " + f"corrfuncs_{SimName}_z75_sample-{ArgInSamp}_JKs.npz", flush=True, )
 
-rmin, rmax = 20, 200
+rmin, rmax = 20, 160
 indr = (rsim > rmin) & (rsim < rmax)
 emu.set_rbin( rsim[indr] )
 vec_dat = np.hstack([ 
@@ -323,22 +324,14 @@ vec_dat = np.hstack([
     ])
 
 mat_cov = dl.cov_xi(rmin, rmax, True, True, True)
-cov_velshot = velshot()
-mat_cov = mat_cov + cov_velshot
+cov_velshot = velshot(rmin=rmin, rmax=rmax)
+mat_cov = ( mat_cov + cov_velshot ) *(680/500)**3
 
 _mat_cov = mat_cov; mat_cov = np.zeros_like(_mat_cov); nm = indr.sum()
 for i in range(6): 
     c1 = slice(i*nm, (i+1)*nm)
     mat_cov[c1, c1] = _mat_cov[c1, c1]
 mat_cov[-2*nm:, -2*nm: ] = _mat_cov[-2*nm:, -2*nm: ]
-#frac_diag = 0.3
-#mat_cov = (1.0 - frac_diag) *mat_cov + frac_diag *np.diag(mat_cov.diagonal())
-
-cov_val, cov_vec = np.linalg.eigh(mat_cov)
-eigsInd = cov_val > cov_val.max() *1e-15
-cov_val_inv = 1 / cov_val[eigsInd]
-cov_vec = cov_vec[:, eigsInd]
-mat_InvCov = cov_vec @  np.diag(cov_val_inv) @ cov_vec.T
 
 
 
@@ -349,42 +342,58 @@ from scipy import optimize
 
 emu.set_rbin( rsim[indr] )
 
-def pvec_to_bias(ps):
-    r'''
-    p, bg, bv, ag, av, ax
-    '''
-    return ps[:2], ps[2:5], ps[5:6], ps[6:8], ps[8:10], ps[10:12]
-    #return ps[:2], ps[2:5], ps[5:6], [ps[6], 0], [ps[7], 0], [ps[8], 0]
-    #return ps[:2], ps[2:5], ps[5:6], ps[6:8], [0, 0], ps[8:10],
-    #return ps[:2], ps[2:5], [0], [ps[6], 0], [0, 0], [0, 0]
+class ModelFitting:
+    def __init__(self, dat_cov, dat_vec):
+        cov_val, cov_vec = np.linalg.eigh(dat_cov)
+        eigsInd = cov_val > cov_val.max() *1e-15
+        cov_val_inv = 1 / cov_val[eigsInd]
+        cov_vec = cov_vec[:, eigsInd]
+        self._dcov_vec = cov_vec
+        self._dcov_val = cov_val_inv
+        self._dvec = dat_vec
 
-def log_prior(p):
-    if  p[0] < range_om[0] or p[0] > range_om[1] or \
-        p[1] < range_s8[0] or p[1] > range_s8[1] : 
-        return - np.inf
-    return 0
+    @staticmethod
+    def pvec_to_bias(ps):
+        r'''
+        p, bg, bv, ag, av, ax
+        '''
+        return [om_P18, ps[0]], ps[1:4], ps[4:5], ps[5:7], ps[7:9], ps[9:11]
+        #return [om_P18, ps[0]], ps[1:4], ps[4:5], [ps[5], 0], [ps[6], 0], [ps[7], 0]
+        #return ps[:2], ps[2:5], ps[5:6], ps[6:8], ps[8:10], ps[10:12]
+        #return ps[:2], ps[2:5], ps[5:6], [ps[6], 0], [ps[7], 0], [ps[8], 0]
+        #return ps[:2], ps[2:5], ps[5:6], ps[6:8], [0, 0], ps[8:10],
 
-def log_probability(theta):
-    p, bg, bv, ag, av, ax = pvec_to_bias(theta)
-    (xi_gg_l0, xi_gg_l2), (xi_gu_l1, xi_gu_l3), (xi_uu_l0, xi_uu_l2) = emu.predict(p, bg, bv, ag, av, ax)
-    deltaP = np.hstack([ xi_gg_l0, xi_gg_l2, 
-                         xi_gu_l1, xi_gu_l3, 
-                         xi_uu_l0, xi_uu_l2, 
-                         ]) - vec_dat
-    chi2 = cov_val_inv @ (deltaP @ cov_vec)**2 
-    lp = log_prior(theta)
-    return lp - 0.5 * chi2
+    @staticmethod
+    def log_prior(s8):
+        if s8 < range_s8[0] or s8 > range_s8[1] : 
+            return - np.inf
+        return 0
+    
+    def log_probability(self, theta):
+        p, bg, bv, ag, av, ax = self.__class__.pvec_to_bias(theta)
+        (xi_gg_l0, xi_gg_l2), (xi_gu_l1, xi_gu_l3), (xi_uu_l0, xi_uu_l2) = emu.predict(p, bg, bv, ag, av, ax)
+        deltaP = np.hstack([ xi_gg_l0, xi_gg_l2, 
+                             xi_gu_l1, xi_gu_l3, 
+                             xi_uu_l0, xi_uu_l2, 
+                             ]) - self._dvec
+        chi2 = self._dcov_val @ (deltaP @ self._dcov_vec)**2 
+        lp = self.__class__.log_prior(theta[0])
+        return lp - 0.5 * chi2
+    
+    def func_minmized(self, ps):
+        return - self.log_probability(ps)
+    
 
-def func_minmized(ps):
-    return - log_probability(ps)
+
+lossfunc = ModelFitting(mat_cov, vec_dat)
 
 np.random.seed(42)
 result = {"fun":1e30}
-for _ in range(1+2*(not is_debug)):
-    init_params = np.random.uniform(1, 2, size=12, )
-    init_params[:2] = [0.3, 0.8]
+for _ in range(1+1*(not is_debug)):
+    init_params = np.random.uniform(1, 2, size=11, )
+    init_params[:1] = 0.8
     result_ = optimize.minimize(
-                func_minmized, init_params, method='Powell', 
+                lossfunc.func_minmized, init_params, method='Powell', 
                 options={'maxiter': 300, 'disp': False, } )
     result = result_
 
@@ -404,15 +413,15 @@ from getdist import plots, MCSamples
 emu.set_rbin( rsim[indr] )
 ndim = len(p_bestfit)
 nwalkers = 4*ndim
-nsteps = 20000 //(500 if is_debug else 1)
+nsteps = 2000 //(50 if is_debug else 1)
 
-initial_scale = np.array([0.01, ]*2 + [0.05, ]*(ndim-2))
+initial_scale = np.array([0.01, ] + [0.05, ]*(ndim-1))
 initial = p_bestfit + np.random.uniform(-1, 1, (nwalkers, ndim)) * initial_scale[None]
-print(log_probability(initial[0]))
+print(lossfunc.log_probability(initial[0]))
 
 #nthreads = eval(os.environ.get("OMP_NUM_THREADS", "1") )
 #pool = Pool(processes=nthreads)
-sampler = emcee.EnsembleSampler(nwalkers, ndim, log_probability, args=() )
+sampler = emcee.EnsembleSampler(nwalkers, ndim, lossfunc.log_probability, args=() )
 sampler.run_mcmc(initial, nsteps, progress=True)
 
 samples = sampler.get_chain(discard=int(nsteps*0), flat=True)
@@ -420,7 +429,7 @@ print( "sample size ", samples.shape, flush=True, )
 
 
 PathSaved = PathCurrent + "/.././data/mcmc_chain/"
-fn = f"mcmc_flamingo_{SimName}_sample-{ArgInSamp}.npz"
+fn = f"mcmc_flamingo_{SimName}_sample-{ArgInSamp}_rmin{rmin}-rmax{rmax}.npz"
 if is_debug:
     fn = "debug__" + fn
 np.savez( PathSaved + fn, 

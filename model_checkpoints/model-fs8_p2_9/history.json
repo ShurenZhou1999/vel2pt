@@ -1,0 +1,3602 @@
+[
+  {
+    "epoch": 1.0,
+    "train_coeff_mse": 7.702003518740336,
+    "val_coeff_mse": 4.72494649887085,
+    "val_std_relative_rmse": 0.6136313080787659
+  },
+  {
+    "epoch": 2.0,
+    "train_coeff_mse": 4.77337904771169,
+    "val_coeff_mse": 3.7786130905151367,
+    "val_std_relative_rmse": 0.5487518906593323
+  },
+  {
+    "epoch": 3.0,
+    "train_coeff_mse": 3.7447288235028586,
+    "val_coeff_mse": 2.882053852081299,
+    "val_std_relative_rmse": 0.47924986481666565
+  },
+  {
+    "epoch": 4.0,
+    "train_coeff_mse": 2.9577202598253884,
+    "val_coeff_mse": 2.1908445358276367,
+    "val_std_relative_rmse": 0.4178479015827179
+  },
+  {
+    "epoch": 5.0,
+    "train_coeff_mse": 2.2780842085679374,
+    "val_coeff_mse": 1.6420693397521973,
+    "val_std_relative_rmse": 0.3617514669895172
+  },
+  {
+    "epoch": 6.0,
+    "train_coeff_mse": 1.8019431134064992,
+    "val_coeff_mse": 1.2359622716903687,
+    "val_std_relative_rmse": 0.3138484060764313
+  },
+  {
+    "epoch": 7.0,
+    "train_coeff_mse": 1.4129797716935475,
+    "val_coeff_mse": 0.9275511503219604,
+    "val_std_relative_rmse": 0.2718879282474518
+  },
+  {
+    "epoch": 8.0,
+    "train_coeff_mse": 1.1500342537959416,
+    "val_coeff_mse": 0.7197437882423401,
+    "val_std_relative_rmse": 0.23950479924678802
+  },
+  {
+    "epoch": 9.0,
+    "train_coeff_mse": 0.9556861917177836,
+    "val_coeff_mse": 0.5391789674758911,
+    "val_std_relative_rmse": 0.20729941129684448
+  },
+  {
+    "epoch": 10.0,
+    "train_coeff_mse": 0.7781224548816681,
+    "val_coeff_mse": 0.440581738948822,
+    "val_std_relative_rmse": 0.18739178776741028
+  },
+  {
+    "epoch": 11.0,
+    "train_coeff_mse": 0.6658415098985037,
+    "val_coeff_mse": 0.3309140205383301,
+    "val_std_relative_rmse": 0.16240717470645905
+  },
+  {
+    "epoch": 12.0,
+    "train_coeff_mse": 0.5714985330899557,
+    "val_coeff_mse": 0.27061280608177185,
+    "val_std_relative_rmse": 0.14686930179595947
+  },
+  {
+    "epoch": 13.0,
+    "train_coeff_mse": 0.5058361167709032,
+    "val_coeff_mse": 0.2105940580368042,
+    "val_std_relative_rmse": 0.1295669972896576
+  },
+  {
+    "epoch": 14.0,
+    "train_coeff_mse": 0.4405747676889102,
+    "val_coeff_mse": 0.18298035860061646,
+    "val_std_relative_rmse": 0.12077677249908447
+  },
+  {
+    "epoch": 15.0,
+    "train_coeff_mse": 0.41033263752857846,
+    "val_coeff_mse": 0.14301754534244537,
+    "val_std_relative_rmse": 0.10678169131278992
+  },
+  {
+    "epoch": 16.0,
+    "train_coeff_mse": 0.3871871083974838,
+    "val_coeff_mse": 0.12732291221618652,
+    "val_std_relative_rmse": 0.10075514018535614
+  },
+  {
+    "epoch": 17.0,
+    "train_coeff_mse": 0.3502625947197278,
+    "val_coeff_mse": 0.11225639283657074,
+    "val_std_relative_rmse": 0.0946093276143074
+  },
+  {
+    "epoch": 18.0,
+    "train_coeff_mse": 0.32419169942537945,
+    "val_coeff_mse": 0.09495051205158234,
+    "val_std_relative_rmse": 0.0870160460472107
+  },
+  {
+    "epoch": 19.0,
+    "train_coeff_mse": 0.30871279040972394,
+    "val_coeff_mse": 0.0850071981549263,
+    "val_std_relative_rmse": 0.08233707398176193
+  },
+  {
+    "epoch": 20.0,
+    "train_coeff_mse": 0.29910557717084885,
+    "val_coeff_mse": 0.06941516697406769,
+    "val_std_relative_rmse": 0.07440995424985886
+  },
+  {
+    "epoch": 21.0,
+    "train_coeff_mse": 0.2759190574288368,
+    "val_coeff_mse": 0.08297155797481537,
+    "val_std_relative_rmse": 0.08134599775075912
+  },
+  {
+    "epoch": 22.0,
+    "train_coeff_mse": 0.2615109235048294,
+    "val_coeff_mse": 0.05872545763850212,
+    "val_std_relative_rmse": 0.06844677031040192
+  },
+  {
+    "epoch": 23.0,
+    "train_coeff_mse": 0.24540145695209503,
+    "val_coeff_mse": 0.05385977774858475,
+    "val_std_relative_rmse": 0.06555309146642685
+  },
+  {
+    "epoch": 24.0,
+    "train_coeff_mse": 0.22414435694615045,
+    "val_coeff_mse": 0.05812767148017883,
+    "val_std_relative_rmse": 0.06809789687395096
+  },
+  {
+    "epoch": 25.0,
+    "train_coeff_mse": 0.22207975015044212,
+    "val_coeff_mse": 0.03920253738760948,
+    "val_std_relative_rmse": 0.05593879893422127
+  },
+  {
+    "epoch": 26.0,
+    "train_coeff_mse": 0.21427366137504578,
+    "val_coeff_mse": 0.037591297179460526,
+    "val_std_relative_rmse": 0.05477907508611679
+  },
+  {
+    "epoch": 27.0,
+    "train_coeff_mse": 0.2082087223728498,
+    "val_coeff_mse": 0.04252062737941742,
+    "val_std_relative_rmse": 0.05825438350439072
+  },
+  {
+    "epoch": 28.0,
+    "train_coeff_mse": 0.19910375401377678,
+    "val_coeff_mse": 0.031287990510463715,
+    "val_std_relative_rmse": 0.04998426139354706
+  },
+  {
+    "epoch": 29.0,
+    "train_coeff_mse": 0.19014130905270576,
+    "val_coeff_mse": 0.041560713201761246,
+    "val_std_relative_rmse": 0.05759406462311745
+  },
+  {
+    "epoch": 30.0,
+    "train_coeff_mse": 0.18790962671240172,
+    "val_coeff_mse": 0.028556646779179573,
+    "val_std_relative_rmse": 0.04775732383131981
+  },
+  {
+    "epoch": 31.0,
+    "train_coeff_mse": 0.1815506232281526,
+    "val_coeff_mse": 0.03178565576672554,
+    "val_std_relative_rmse": 0.050379421561956406
+  },
+  {
+    "epoch": 32.0,
+    "train_coeff_mse": 0.17807846640547118,
+    "val_coeff_mse": 0.04077143222093582,
+    "val_std_relative_rmse": 0.05704539269208908
+  },
+  {
+    "epoch": 33.0,
+    "train_coeff_mse": 0.1752182183166345,
+    "val_coeff_mse": 0.02294614352285862,
+    "val_std_relative_rmse": 0.042821165174245834
+  },
+  {
+    "epoch": 34.0,
+    "train_coeff_mse": 0.16323987891276678,
+    "val_coeff_mse": 0.021274324506521225,
+    "val_std_relative_rmse": 0.04123617708683014
+  },
+  {
+    "epoch": 35.0,
+    "train_coeff_mse": 0.16220062722762427,
+    "val_coeff_mse": 0.02425786852836609,
+    "val_std_relative_rmse": 0.04402482509613037
+  },
+  {
+    "epoch": 36.0,
+    "train_coeff_mse": 0.15758084009091058,
+    "val_coeff_mse": 0.024966303259134293,
+    "val_std_relative_rmse": 0.04466141387820244
+  },
+  {
+    "epoch": 37.0,
+    "train_coeff_mse": 0.16155646368861198,
+    "val_coeff_mse": 0.018012771382927895,
+    "val_std_relative_rmse": 0.03795396536588669
+  },
+  {
+    "epoch": 38.0,
+    "train_coeff_mse": 0.15600200494130453,
+    "val_coeff_mse": 0.027711166068911552,
+    "val_std_relative_rmse": 0.04704662039875984
+  },
+  {
+    "epoch": 39.0,
+    "train_coeff_mse": 0.15692274396618208,
+    "val_coeff_mse": 0.03104943409562111,
+    "val_std_relative_rmse": 0.04979373514652252
+  },
+  {
+    "epoch": 40.0,
+    "train_coeff_mse": 0.14995679880181947,
+    "val_coeff_mse": 0.01767672412097454,
+    "val_std_relative_rmse": 0.037599511444568634
+  },
+  {
+    "epoch": 41.0,
+    "train_coeff_mse": 0.14617611592014632,
+    "val_coeff_mse": 0.01746503822505474,
+    "val_std_relative_rmse": 0.03737451136112213
+  },
+  {
+    "epoch": 42.0,
+    "train_coeff_mse": 0.1449872280160586,
+    "val_coeff_mse": 0.02305610477924347,
+    "val_std_relative_rmse": 0.04292336478829384
+  },
+  {
+    "epoch": 43.0,
+    "train_coeff_mse": 0.1398564912378788,
+    "val_coeff_mse": 0.017795009538531303,
+    "val_std_relative_rmse": 0.03772466257214546
+  },
+  {
+    "epoch": 44.0,
+    "train_coeff_mse": 0.13652796112000942,
+    "val_coeff_mse": 0.014304111711680889,
+    "val_std_relative_rmse": 0.03383718803524971
+  },
+  {
+    "epoch": 45.0,
+    "train_coeff_mse": 0.13989339023828506,
+    "val_coeff_mse": 0.018464405089616776,
+    "val_std_relative_rmse": 0.03842519223690033
+  },
+  {
+    "epoch": 46.0,
+    "train_coeff_mse": 0.13262032407025495,
+    "val_coeff_mse": 0.02287469059228897,
+    "val_std_relative_rmse": 0.04275462031364441
+  },
+  {
+    "epoch": 47.0,
+    "train_coeff_mse": 0.13657982274889946,
+    "val_coeff_mse": 0.014130908064544201,
+    "val_std_relative_rmse": 0.03363260626792908
+  },
+  {
+    "epoch": 48.0,
+    "train_coeff_mse": 0.13342026931544146,
+    "val_coeff_mse": 0.015590297989547253,
+    "val_std_relative_rmse": 0.03531930595636368
+  },
+  {
+    "epoch": 49.0,
+    "train_coeff_mse": 0.12999583097795644,
+    "val_coeff_mse": 0.01782560534775257,
+    "val_std_relative_rmse": 0.037756968289613724
+  },
+  {
+    "epoch": 50.0,
+    "train_coeff_mse": 0.1261660878856977,
+    "val_coeff_mse": 0.01317269541323185,
+    "val_std_relative_rmse": 0.032477542757987976
+  },
+  {
+    "epoch": 51.0,
+    "train_coeff_mse": 0.12742873094975948,
+    "val_coeff_mse": 0.019853899255394936,
+    "val_std_relative_rmse": 0.039840009063482285
+  },
+  {
+    "epoch": 52.0,
+    "train_coeff_mse": 0.12472362567981084,
+    "val_coeff_mse": 0.012624412775039673,
+    "val_std_relative_rmse": 0.031797751784324646
+  },
+  {
+    "epoch": 53.0,
+    "train_coeff_mse": 0.1216512272755305,
+    "val_coeff_mse": 0.013298382982611656,
+    "val_std_relative_rmse": 0.03263137862086296
+  },
+  {
+    "epoch": 54.0,
+    "train_coeff_mse": 0.12131248476604621,
+    "val_coeff_mse": 0.016318848356604576,
+    "val_std_relative_rmse": 0.036131881177425385
+  },
+  {
+    "epoch": 55.0,
+    "train_coeff_mse": 0.11932320396105449,
+    "val_coeff_mse": 0.012398445047438145,
+    "val_std_relative_rmse": 0.03151332587003708
+  },
+  {
+    "epoch": 56.0,
+    "train_coeff_mse": 0.1219879724085331,
+    "val_coeff_mse": 0.014205516315996647,
+    "val_std_relative_rmse": 0.03372088447213173
+  },
+  {
+    "epoch": 57.0,
+    "train_coeff_mse": 0.1226842322697242,
+    "val_coeff_mse": 0.016499139368534088,
+    "val_std_relative_rmse": 0.03633015975356102
+  },
+  {
+    "epoch": 58.0,
+    "train_coeff_mse": 0.11490858097871144,
+    "val_coeff_mse": 0.010616346262395382,
+    "val_std_relative_rmse": 0.029173126444220543
+  },
+  {
+    "epoch": 59.0,
+    "train_coeff_mse": 0.11282878431181113,
+    "val_coeff_mse": 0.010220881551504135,
+    "val_std_relative_rmse": 0.028627891093492508
+  },
+  {
+    "epoch": 60.0,
+    "train_coeff_mse": 0.11562624759972095,
+    "val_coeff_mse": 0.010295217856764793,
+    "val_std_relative_rmse": 0.028731167316436768
+  },
+  {
+    "epoch": 61.0,
+    "train_coeff_mse": 0.11637054818371932,
+    "val_coeff_mse": 0.009646888822317123,
+    "val_std_relative_rmse": 0.027817506343126297
+  },
+  {
+    "epoch": 62.0,
+    "train_coeff_mse": 0.11369089223444462,
+    "val_coeff_mse": 0.014247668907046318,
+    "val_std_relative_rmse": 0.03377065807580948
+  },
+  {
+    "epoch": 63.0,
+    "train_coeff_mse": 0.11267494596540928,
+    "val_coeff_mse": 0.010103890672326088,
+    "val_std_relative_rmse": 0.02846459485590458
+  },
+  {
+    "epoch": 64.0,
+    "train_coeff_mse": 0.11526212530831496,
+    "val_coeff_mse": 0.009255665354430676,
+    "val_std_relative_rmse": 0.027251362800598145
+  },
+  {
+    "epoch": 65.0,
+    "train_coeff_mse": 0.10970065308113892,
+    "val_coeff_mse": 0.011363829486072063,
+    "val_std_relative_rmse": 0.030176810920238495
+  },
+  {
+    "epoch": 66.0,
+    "train_coeff_mse": 0.10592636279761791,
+    "val_coeff_mse": 0.00850619189441204,
+    "val_std_relative_rmse": 0.02613254450261593
+  },
+  {
+    "epoch": 67.0,
+    "train_coeff_mse": 0.1098872988174359,
+    "val_coeff_mse": 0.017238516360521317,
+    "val_std_relative_rmse": 0.037132229655981064
+  },
+  {
+    "epoch": 68.0,
+    "train_coeff_mse": 0.11098464888830979,
+    "val_coeff_mse": 0.008295080624520779,
+    "val_std_relative_rmse": 0.02580864541232586
+  },
+  {
+    "epoch": 69.0,
+    "train_coeff_mse": 0.10560235629479091,
+    "val_coeff_mse": 0.008654715493321419,
+    "val_std_relative_rmse": 0.02635803446173668
+  },
+  {
+    "epoch": 70.0,
+    "train_coeff_mse": 0.10631447782119115,
+    "val_coeff_mse": 0.009115117602050304,
+    "val_std_relative_rmse": 0.027045076712965965
+  },
+  {
+    "epoch": 71.0,
+    "train_coeff_mse": 0.10733054205775261,
+    "val_coeff_mse": 0.009311474859714508,
+    "val_std_relative_rmse": 0.027332840487360954
+  },
+  {
+    "epoch": 72.0,
+    "train_coeff_mse": 0.10408800095319748,
+    "val_coeff_mse": 0.010555014945566654,
+    "val_std_relative_rmse": 0.02908923476934433
+  },
+  {
+    "epoch": 73.0,
+    "train_coeff_mse": 0.10403589780131976,
+    "val_coeff_mse": 0.008844655938446522,
+    "val_std_relative_rmse": 0.026643622666597366
+  },
+  {
+    "epoch": 74.0,
+    "train_coeff_mse": 0.10459538983802001,
+    "val_coeff_mse": 0.009020023047924042,
+    "val_std_relative_rmse": 0.02690460905432701
+  },
+  {
+    "epoch": 75.0,
+    "train_coeff_mse": 0.10425472011168797,
+    "val_coeff_mse": 0.009006623178720474,
+    "val_std_relative_rmse": 0.026884758844971657
+  },
+  {
+    "epoch": 76.0,
+    "train_coeff_mse": 0.1002153263737758,
+    "val_coeff_mse": 0.007188666146248579,
+    "val_std_relative_rmse": 0.024039847776293755
+  },
+  {
+    "epoch": 77.0,
+    "train_coeff_mse": 0.10100828111171722,
+    "val_coeff_mse": 0.008115232922136784,
+    "val_std_relative_rmse": 0.025529472157359123
+  },
+  {
+    "epoch": 78.0,
+    "train_coeff_mse": 0.10634642094373703,
+    "val_coeff_mse": 0.00883491337299347,
+    "val_std_relative_rmse": 0.026629053056240082
+  },
+  {
+    "epoch": 79.0,
+    "train_coeff_mse": 0.09992286749184132,
+    "val_coeff_mse": 0.012533705681562424,
+    "val_std_relative_rmse": 0.031683892011642456
+  },
+  {
+    "epoch": 80.0,
+    "train_coeff_mse": 0.10346587436894576,
+    "val_coeff_mse": 0.013967674225568771,
+    "val_std_relative_rmse": 0.03343866392970085
+  },
+  {
+    "epoch": 81.0,
+    "train_coeff_mse": 0.10041460456947486,
+    "val_coeff_mse": 0.014878025278449059,
+    "val_std_relative_rmse": 0.03450640290975571
+  },
+  {
+    "epoch": 82.0,
+    "train_coeff_mse": 0.10269756863514583,
+    "val_coeff_mse": 0.013664154335856438,
+    "val_std_relative_rmse": 0.033075012266635895
+  },
+  {
+    "epoch": 83.0,
+    "train_coeff_mse": 0.09800115538140138,
+    "val_coeff_mse": 0.008569076657295227,
+    "val_std_relative_rmse": 0.02622825652360916
+  },
+  {
+    "epoch": 84.0,
+    "train_coeff_mse": 0.09902484714984894,
+    "val_coeff_mse": 0.006455416325479746,
+    "val_std_relative_rmse": 0.022792113944888115
+  },
+  {
+    "epoch": 85.0,
+    "train_coeff_mse": 0.09712297345201175,
+    "val_coeff_mse": 0.008721739053726196,
+    "val_std_relative_rmse": 0.026459161192178726
+  },
+  {
+    "epoch": 86.0,
+    "train_coeff_mse": 0.10084242435793082,
+    "val_coeff_mse": 0.02015395648777485,
+    "val_std_relative_rmse": 0.04013899713754654
+  },
+  {
+    "epoch": 87.0,
+    "train_coeff_mse": 0.09892803616821766,
+    "val_coeff_mse": 0.006351045332849026,
+    "val_std_relative_rmse": 0.022608913481235504
+  },
+  {
+    "epoch": 88.0,
+    "train_coeff_mse": 0.09530257433652878,
+    "val_coeff_mse": 0.00569229805842042,
+    "val_std_relative_rmse": 0.021416500210762024
+  },
+  {
+    "epoch": 89.0,
+    "train_coeff_mse": 0.09305645897984505,
+    "val_coeff_mse": 0.011134042404592037,
+    "val_std_relative_rmse": 0.029871856793761253
+  },
+  {
+    "epoch": 90.0,
+    "train_coeff_mse": 0.09370798741777737,
+    "val_coeff_mse": 0.006971636787056923,
+    "val_std_relative_rmse": 0.023677395656704903
+  },
+  {
+    "epoch": 91.0,
+    "train_coeff_mse": 0.09487099138398965,
+    "val_coeff_mse": 0.005997076630592346,
+    "val_std_relative_rmse": 0.021976230666041374
+  },
+  {
+    "epoch": 92.0,
+    "train_coeff_mse": 0.09365209688742955,
+    "val_coeff_mse": 0.010552733205258846,
+    "val_std_relative_rmse": 0.029086116701364517
+  },
+  {
+    "epoch": 93.0,
+    "train_coeff_mse": 0.09370031083623569,
+    "val_coeff_mse": 0.0056054736487567425,
+    "val_std_relative_rmse": 0.021254343912005424
+  },
+  {
+    "epoch": 94.0,
+    "train_coeff_mse": 0.0963213611394167,
+    "val_coeff_mse": 0.007372697815299034,
+    "val_std_relative_rmse": 0.024342967197299004
+  },
+  {
+    "epoch": 95.0,
+    "train_coeff_mse": 0.09453006088733673,
+    "val_coeff_mse": 0.008674689568579197,
+    "val_std_relative_rmse": 0.02638821490108967
+  },
+  {
+    "epoch": 96.0,
+    "train_coeff_mse": 0.09252120802799861,
+    "val_coeff_mse": 0.007644218858331442,
+    "val_std_relative_rmse": 0.02478342317044735
+  },
+  {
+    "epoch": 97.0,
+    "train_coeff_mse": 0.09169886820018291,
+    "val_coeff_mse": 0.005519866477698088,
+    "val_std_relative_rmse": 0.021093249320983887
+  },
+  {
+    "epoch": 98.0,
+    "train_coeff_mse": 0.09268548525869846,
+    "val_coeff_mse": 0.004953259602189064,
+    "val_std_relative_rmse": 0.019994284957647324
+  },
+  {
+    "epoch": 99.0,
+    "train_coeff_mse": 0.09044638151923816,
+    "val_coeff_mse": 0.005430054850876331,
+    "val_std_relative_rmse": 0.02092290297150612
+  },
+  {
+    "epoch": 100.0,
+    "train_coeff_mse": 0.09158073117335637,
+    "val_coeff_mse": 0.005926117300987244,
+    "val_std_relative_rmse": 0.02184719406068325
+  },
+  {
+    "epoch": 101.0,
+    "train_coeff_mse": 0.08735742854575317,
+    "val_coeff_mse": 0.004568435717374086,
+    "val_std_relative_rmse": 0.019212082028388977
+  },
+  {
+    "epoch": 102.0,
+    "train_coeff_mse": 0.08757909014821053,
+    "val_coeff_mse": 0.005836154334247112,
+    "val_std_relative_rmse": 0.02168249525129795
+  },
+  {
+    "epoch": 103.0,
+    "train_coeff_mse": 0.09066223166882992,
+    "val_coeff_mse": 0.007535628043115139,
+    "val_std_relative_rmse": 0.024608219042420387
+  },
+  {
+    "epoch": 104.0,
+    "train_coeff_mse": 0.08825472183525562,
+    "val_coeff_mse": 0.005641147494316101,
+    "val_std_relative_rmse": 0.021321119740605354
+  },
+  {
+    "epoch": 105.0,
+    "train_coeff_mse": 0.08919104188680649,
+    "val_coeff_mse": 0.006681377533823252,
+    "val_std_relative_rmse": 0.023183779790997505
+  },
+  {
+    "epoch": 106.0,
+    "train_coeff_mse": 0.0892955760161082,
+    "val_coeff_mse": 0.009425685741007328,
+    "val_std_relative_rmse": 0.027498837560415268
+  },
+  {
+    "epoch": 107.0,
+    "train_coeff_mse": 0.0875306986272335,
+    "val_coeff_mse": 0.006014510523527861,
+    "val_std_relative_rmse": 0.022007819265127182
+  },
+  {
+    "epoch": 108.0,
+    "train_coeff_mse": 0.0873505932589372,
+    "val_coeff_mse": 0.007819583639502525,
+    "val_std_relative_rmse": 0.025063784793019295
+  },
+  {
+    "epoch": 109.0,
+    "train_coeff_mse": 0.08627644553780556,
+    "val_coeff_mse": 0.006460260599851608,
+    "val_std_relative_rmse": 0.02280058152973652
+  },
+  {
+    "epoch": 110.0,
+    "train_coeff_mse": 0.08535506079594295,
+    "val_coeff_mse": 0.005992213264107704,
+    "val_std_relative_rmse": 0.021967414766550064
+  },
+  {
+    "epoch": 111.0,
+    "train_coeff_mse": 0.08132936370869477,
+    "val_coeff_mse": 0.004559473600238562,
+    "val_std_relative_rmse": 0.019193483516573906
+  },
+  {
+    "epoch": 112.0,
+    "train_coeff_mse": 0.08397877899308999,
+    "val_coeff_mse": 0.004793933592736721,
+    "val_std_relative_rmse": 0.019674206152558327
+  },
+  {
+    "epoch": 113.0,
+    "train_coeff_mse": 0.08393357694149017,
+    "val_coeff_mse": 0.013671278022229671,
+    "val_std_relative_rmse": 0.03308359161019325
+  },
+  {
+    "epoch": 114.0,
+    "train_coeff_mse": 0.0892724593480428,
+    "val_coeff_mse": 0.005050874315202236,
+    "val_std_relative_rmse": 0.020187880843877792
+  },
+  {
+    "epoch": 115.0,
+    "train_coeff_mse": 0.08630768085519473,
+    "val_coeff_mse": 0.0061659496277570724,
+    "val_std_relative_rmse": 0.022280320525169373
+  },
+  {
+    "epoch": 116.0,
+    "train_coeff_mse": 0.08564797292153041,
+    "val_coeff_mse": 0.004629906266927719,
+    "val_std_relative_rmse": 0.019339151680469513
+  },
+  {
+    "epoch": 117.0,
+    "train_coeff_mse": 0.08483694680035114,
+    "val_coeff_mse": 0.004649612586945295,
+    "val_std_relative_rmse": 0.019379714503884315
+  },
+  {
+    "epoch": 118.0,
+    "train_coeff_mse": 0.0792107159892718,
+    "val_coeff_mse": 0.009930673986673355,
+    "val_std_relative_rmse": 0.02822107821702957
+  },
+  {
+    "epoch": 119.0,
+    "train_coeff_mse": 0.08336457796394825,
+    "val_coeff_mse": 0.0043731010518968105,
+    "val_std_relative_rmse": 0.018802594393491745
+  },
+  {
+    "epoch": 120.0,
+    "train_coeff_mse": 0.08021678899725278,
+    "val_coeff_mse": 0.004117712378501892,
+    "val_std_relative_rmse": 0.01825336366891861
+  },
+  {
+    "epoch": 121.0,
+    "train_coeff_mse": 0.08187250047922134,
+    "val_coeff_mse": 0.005739578977227211,
+    "val_std_relative_rmse": 0.021504288539290428
+  },
+  {
+    "epoch": 122.0,
+    "train_coeff_mse": 0.08117196522653103,
+    "val_coeff_mse": 0.005656131077557802,
+    "val_std_relative_rmse": 0.0213491078466177
+  },
+  {
+    "epoch": 123.0,
+    "train_coeff_mse": 0.08225665241479874,
+    "val_coeff_mse": 0.0059551941230893135,
+    "val_std_relative_rmse": 0.02190016210079193
+  },
+  {
+    "epoch": 124.0,
+    "train_coeff_mse": 0.08404738269746304,
+    "val_coeff_mse": 0.004621847532689571,
+    "val_std_relative_rmse": 0.01932254061102867
+  },
+  {
+    "epoch": 125.0,
+    "train_coeff_mse": 0.08119878980020682,
+    "val_coeff_mse": 0.005213059950619936,
+    "val_std_relative_rmse": 0.02050548978149891
+  },
+  {
+    "epoch": 126.0,
+    "train_coeff_mse": 0.08155870561798413,
+    "val_coeff_mse": 0.012399333529174328,
+    "val_std_relative_rmse": 0.03151445463299751
+  },
+  {
+    "epoch": 127.0,
+    "train_coeff_mse": 0.08106103849907716,
+    "val_coeff_mse": 0.0043488675728440285,
+    "val_std_relative_rmse": 0.018751172348856926
+  },
+  {
+    "epoch": 128.0,
+    "train_coeff_mse": 0.0810512366394202,
+    "val_coeff_mse": 0.00428140489384532,
+    "val_std_relative_rmse": 0.018607264384627342
+  },
+  {
+    "epoch": 129.0,
+    "train_coeff_mse": 0.08179355785250664,
+    "val_coeff_mse": 0.006045009009540081,
+    "val_std_relative_rmse": 0.02206297405064106
+  },
+  {
+    "epoch": 130.0,
+    "train_coeff_mse": 0.07845648874839146,
+    "val_coeff_mse": 0.009761879220604897,
+    "val_std_relative_rmse": 0.027981743216514587
+  },
+  {
+    "epoch": 131.0,
+    "train_coeff_mse": 0.08133935245374839,
+    "val_coeff_mse": 0.004943648353219032,
+    "val_std_relative_rmse": 0.019975116476416588
+  },
+  {
+    "epoch": 132.0,
+    "train_coeff_mse": 0.08150071837008,
+    "val_coeff_mse": 0.00394611107185483,
+    "val_std_relative_rmse": 0.01787484623491764
+  },
+  {
+    "epoch": 133.0,
+    "train_coeff_mse": 0.07895860138038795,
+    "val_coeff_mse": 0.004440969321876764,
+    "val_std_relative_rmse": 0.018945876508951187
+  },
+  {
+    "epoch": 134.0,
+    "train_coeff_mse": 0.07909463718533516,
+    "val_coeff_mse": 0.0037187652196735144,
+    "val_std_relative_rmse": 0.017360664904117584
+  },
+  {
+    "epoch": 135.0,
+    "train_coeff_mse": 0.0800173922131459,
+    "val_coeff_mse": 0.005642044357955456,
+    "val_std_relative_rmse": 0.02132280170917511
+  },
+  {
+    "epoch": 136.0,
+    "train_coeff_mse": 0.07591096808513005,
+    "val_coeff_mse": 0.005072351079434156,
+    "val_std_relative_rmse": 0.020230228081345558
+  },
+  {
+    "epoch": 137.0,
+    "train_coeff_mse": 0.07947815271715324,
+    "val_coeff_mse": 0.0065970104187726974,
+    "val_std_relative_rmse": 0.023038333281874657
+  },
+  {
+    "epoch": 138.0,
+    "train_coeff_mse": 0.07733022173245747,
+    "val_coeff_mse": 0.005157758481800556,
+    "val_std_relative_rmse": 0.02039775438606739
+  },
+  {
+    "epoch": 139.0,
+    "train_coeff_mse": 0.07904785126447678,
+    "val_coeff_mse": 0.005684691946953535,
+    "val_std_relative_rmse": 0.021402349695563316
+  },
+  {
+    "epoch": 140.0,
+    "train_coeff_mse": 0.07951767928898335,
+    "val_coeff_mse": 0.004868141375482082,
+    "val_std_relative_rmse": 0.01982393115758896
+  },
+  {
+    "epoch": 141.0,
+    "train_coeff_mse": 0.0754527896642685,
+    "val_coeff_mse": 0.004199671093374491,
+    "val_std_relative_rmse": 0.01843140833079815
+  },
+  {
+    "epoch": 142.0,
+    "train_coeff_mse": 0.07599989759425323,
+    "val_coeff_mse": 0.005302496254444122,
+    "val_std_relative_rmse": 0.020678553730249405
+  },
+  {
+    "epoch": 143.0,
+    "train_coeff_mse": 0.07518971463044484,
+    "val_coeff_mse": 0.005738888867199421,
+    "val_std_relative_rmse": 0.021503010764718056
+  },
+  {
+    "epoch": 144.0,
+    "train_coeff_mse": 0.07793478791912396,
+    "val_coeff_mse": 0.008856921456754208,
+    "val_std_relative_rmse": 0.026661964133381844
+  },
+  {
+    "epoch": 145.0,
+    "train_coeff_mse": 0.07758559659123421,
+    "val_coeff_mse": 0.00394307728856802,
+    "val_std_relative_rmse": 0.017868081107735634
+  },
+  {
+    "epoch": 146.0,
+    "train_coeff_mse": 0.07490616415937741,
+    "val_coeff_mse": 0.0038595343939960003,
+    "val_std_relative_rmse": 0.017680801451206207
+  },
+  {
+    "epoch": 147.0,
+    "train_coeff_mse": 0.07749992919464906,
+    "val_coeff_mse": 0.004317072220146656,
+    "val_std_relative_rmse": 0.01868348754942417
+  },
+  {
+    "epoch": 148.0,
+    "train_coeff_mse": 0.0762981828302145,
+    "val_coeff_mse": 0.004413982853293419,
+    "val_std_relative_rmse": 0.018889036029577255
+  },
+  {
+    "epoch": 149.0,
+    "train_coeff_mse": 0.07386304562290509,
+    "val_coeff_mse": 0.003966753836721182,
+    "val_std_relative_rmse": 0.017920803278684616
+  },
+  {
+    "epoch": 150.0,
+    "train_coeff_mse": 0.07321920339018106,
+    "val_coeff_mse": 0.004270879086107016,
+    "val_std_relative_rmse": 0.018584709614515305
+  },
+  {
+    "epoch": 151.0,
+    "train_coeff_mse": 0.07614289286235969,
+    "val_coeff_mse": 0.007300166878849268,
+    "val_std_relative_rmse": 0.02422395721077919
+  },
+  {
+    "epoch": 152.0,
+    "train_coeff_mse": 0.07636330959697564,
+    "val_coeff_mse": 0.004482417367398739,
+    "val_std_relative_rmse": 0.019032850861549377
+  },
+  {
+    "epoch": 153.0,
+    "train_coeff_mse": 0.07347638594607513,
+    "val_coeff_mse": 0.004669103305786848,
+    "val_std_relative_rmse": 0.019419748336076736
+  },
+  {
+    "epoch": 154.0,
+    "train_coeff_mse": 0.07523382951815923,
+    "val_coeff_mse": 0.005163941066712141,
+    "val_std_relative_rmse": 0.020409826189279556
+  },
+  {
+    "epoch": 155.0,
+    "train_coeff_mse": 0.07244831665108602,
+    "val_coeff_mse": 0.0034042641054838896,
+    "val_std_relative_rmse": 0.01662316359579563
+  },
+  {
+    "epoch": 156.0,
+    "train_coeff_mse": 0.07558783516287804,
+    "val_coeff_mse": 0.004760717041790485,
+    "val_std_relative_rmse": 0.019606823101639748
+  },
+  {
+    "epoch": 157.0,
+    "train_coeff_mse": 0.07189783826470375,
+    "val_coeff_mse": 0.003931479528546333,
+    "val_std_relative_rmse": 0.017842207103967667
+  },
+  {
+    "epoch": 158.0,
+    "train_coeff_mse": 0.07382787174234788,
+    "val_coeff_mse": 0.007526719011366367,
+    "val_std_relative_rmse": 0.024593790993094444
+  },
+  {
+    "epoch": 159.0,
+    "train_coeff_mse": 0.0746515654027462,
+    "val_coeff_mse": 0.005007149185985327,
+    "val_std_relative_rmse": 0.020101388916373253
+  },
+  {
+    "epoch": 160.0,
+    "train_coeff_mse": 0.07357554013530414,
+    "val_coeff_mse": 0.0037446627393364906,
+    "val_std_relative_rmse": 0.017420005053281784
+  },
+  {
+    "epoch": 161.0,
+    "train_coeff_mse": 0.07542555655042331,
+    "val_coeff_mse": 0.0072344946675002575,
+    "val_std_relative_rmse": 0.02411569096148014
+  },
+  {
+    "epoch": 162.0,
+    "train_coeff_mse": 0.0733958687633276,
+    "val_coeff_mse": 0.0041788723319768906,
+    "val_std_relative_rmse": 0.018386386334896088
+  },
+  {
+    "epoch": 163.0,
+    "train_coeff_mse": 0.07281287014484406,
+    "val_coeff_mse": 0.004006567876785994,
+    "val_std_relative_rmse": 0.018009109422564507
+  },
+  {
+    "epoch": 164.0,
+    "train_coeff_mse": 0.07397180298964183,
+    "val_coeff_mse": 0.0048676361329853535,
+    "val_std_relative_rmse": 0.019822917878627777
+  },
+  {
+    "epoch": 165.0,
+    "train_coeff_mse": 0.07426684908568859,
+    "val_coeff_mse": 0.005350153427571058,
+    "val_std_relative_rmse": 0.020770186558365822
+  },
+  {
+    "epoch": 166.0,
+    "train_coeff_mse": 0.0746252095947663,
+    "val_coeff_mse": 0.0034057539887726307,
+    "val_std_relative_rmse": 0.016626732423901558
+  },
+  {
+    "epoch": 167.0,
+    "train_coeff_mse": 0.07144081095854442,
+    "val_coeff_mse": 0.0034957886673510075,
+    "val_std_relative_rmse": 0.016841117292642593
+  },
+  {
+    "epoch": 168.0,
+    "train_coeff_mse": 0.07491422382493813,
+    "val_coeff_mse": 0.00539708836004138,
+    "val_std_relative_rmse": 0.02086002565920353
+  },
+  {
+    "epoch": 169.0,
+    "train_coeff_mse": 0.06932282603035371,
+    "val_coeff_mse": 0.004895215388387442,
+    "val_std_relative_rmse": 0.01987827755510807
+  },
+  {
+    "epoch": 170.0,
+    "train_coeff_mse": 0.07111827842891216,
+    "val_coeff_mse": 0.005113085266202688,
+    "val_std_relative_rmse": 0.02031029760837555
+  },
+  {
+    "epoch": 171.0,
+    "train_coeff_mse": 0.07342599021891753,
+    "val_coeff_mse": 0.0029422941152006388,
+    "val_std_relative_rmse": 0.015476254746317863
+  },
+  {
+    "epoch": 172.0,
+    "train_coeff_mse": 0.07400951193024714,
+    "val_coeff_mse": 0.0071624573320150375,
+    "val_std_relative_rmse": 0.023996377363801003
+  },
+  {
+    "epoch": 173.0,
+    "train_coeff_mse": 0.07209619134664536,
+    "val_coeff_mse": 0.003586267586797476,
+    "val_std_relative_rmse": 0.01705384999513626
+  },
+  {
+    "epoch": 174.0,
+    "train_coeff_mse": 0.07063339153925578,
+    "val_coeff_mse": 0.003858319716528058,
+    "val_std_relative_rmse": 0.017678067088127136
+  },
+  {
+    "epoch": 175.0,
+    "train_coeff_mse": 0.06854714018603165,
+    "val_coeff_mse": 0.00351453828625381,
+    "val_std_relative_rmse": 0.01688542030751705
+  },
+  {
+    "epoch": 176.0,
+    "train_coeff_mse": 0.07132578268647194,
+    "val_coeff_mse": 0.003056424204260111,
+    "val_std_relative_rmse": 0.015767358243465424
+  },
+  {
+    "epoch": 177.0,
+    "train_coeff_mse": 0.06989281997084618,
+    "val_coeff_mse": 0.005382108967751265,
+    "val_std_relative_rmse": 0.02083139680325985
+  },
+  {
+    "epoch": 178.0,
+    "train_coeff_mse": 0.07141516171395779,
+    "val_coeff_mse": 0.005043689161539078,
+    "val_std_relative_rmse": 0.0201736968010664
+  },
+  {
+    "epoch": 179.0,
+    "train_coeff_mse": 0.06970972598840793,
+    "val_coeff_mse": 0.003822752507403493,
+    "val_std_relative_rmse": 0.01759771630167961
+  },
+  {
+    "epoch": 180.0,
+    "train_coeff_mse": 0.06683634718259175,
+    "val_coeff_mse": 0.0038768679369241,
+    "val_std_relative_rmse": 0.017719816416502
+  },
+  {
+    "epoch": 181.0,
+    "train_coeff_mse": 0.06933750274280708,
+    "val_coeff_mse": 0.00482777738943696,
+    "val_std_relative_rmse": 0.019742632284760475
+  },
+  {
+    "epoch": 182.0,
+    "train_coeff_mse": 0.07122182256231706,
+    "val_coeff_mse": 0.003505402710288763,
+    "val_std_relative_rmse": 0.016863850876688957
+  },
+  {
+    "epoch": 183.0,
+    "train_coeff_mse": 0.06859095642964046,
+    "val_coeff_mse": 0.002975562820211053,
+    "val_std_relative_rmse": 0.015561673790216446
+  },
+  {
+    "epoch": 184.0,
+    "train_coeff_mse": 0.06600311522682507,
+    "val_coeff_mse": 0.0033948190975934267,
+    "val_std_relative_rmse": 0.016600510105490685
+  },
+  {
+    "epoch": 185.0,
+    "train_coeff_mse": 0.07077780365943909,
+    "val_coeff_mse": 0.00315949902869761,
+    "val_std_relative_rmse": 0.01602572575211525
+  },
+  {
+    "epoch": 186.0,
+    "train_coeff_mse": 0.06869889951000611,
+    "val_coeff_mse": 0.00548154441639781,
+    "val_std_relative_rmse": 0.021020730957388878
+  },
+  {
+    "epoch": 187.0,
+    "train_coeff_mse": 0.06943881139159203,
+    "val_coeff_mse": 0.0030125232879072428,
+    "val_std_relative_rmse": 0.01565602608025074
+  },
+  {
+    "epoch": 188.0,
+    "train_coeff_mse": 0.06808022813250621,
+    "val_coeff_mse": 0.003413290251046419,
+    "val_std_relative_rmse": 0.016644788905978203
+  },
+  {
+    "epoch": 189.0,
+    "train_coeff_mse": 0.07014011964201927,
+    "val_coeff_mse": 0.004776128102093935,
+    "val_std_relative_rmse": 0.01963811367750168
+  },
+  {
+    "epoch": 190.0,
+    "train_coeff_mse": 0.06991895319273074,
+    "val_coeff_mse": 0.00412827730178833,
+    "val_std_relative_rmse": 0.018276412039995193
+  },
+  {
+    "epoch": 191.0,
+    "train_coeff_mse": 0.06784399816145499,
+    "val_coeff_mse": 0.003212966723367572,
+    "val_std_relative_rmse": 0.01615811698138714
+  },
+  {
+    "epoch": 192.0,
+    "train_coeff_mse": 0.067540492862463,
+    "val_coeff_mse": 0.0037492550909519196,
+    "val_std_relative_rmse": 0.01743050292134285
+  },
+  {
+    "epoch": 193.0,
+    "train_coeff_mse": 0.06831845920532942,
+    "val_coeff_mse": 0.0037238409277051687,
+    "val_std_relative_rmse": 0.017372312024235725
+  },
+  {
+    "epoch": 194.0,
+    "train_coeff_mse": 0.06620956864207983,
+    "val_coeff_mse": 0.003681415691971779,
+    "val_std_relative_rmse": 0.017274726182222366
+  },
+  {
+    "epoch": 195.0,
+    "train_coeff_mse": 0.06838566126922767,
+    "val_coeff_mse": 0.004355254117399454,
+    "val_std_relative_rmse": 0.018764739856123924
+  },
+  {
+    "epoch": 196.0,
+    "train_coeff_mse": 0.06842124462127686,
+    "val_coeff_mse": 0.003954263869673014,
+    "val_std_relative_rmse": 0.01789301075041294
+  },
+  {
+    "epoch": 197.0,
+    "train_coeff_mse": 0.06762650640060504,
+    "val_coeff_mse": 0.0027891488280147314,
+    "val_std_relative_rmse": 0.015076804906129837
+  },
+  {
+    "epoch": 198.0,
+    "train_coeff_mse": 0.06609099016835292,
+    "val_coeff_mse": 0.004037890583276749,
+    "val_std_relative_rmse": 0.018078280612826347
+  },
+  {
+    "epoch": 199.0,
+    "train_coeff_mse": 0.06748671891788642,
+    "val_coeff_mse": 0.0046312240883708,
+    "val_std_relative_rmse": 0.01934186927974224
+  },
+  {
+    "epoch": 200.0,
+    "train_coeff_mse": 0.06906388172258933,
+    "val_coeff_mse": 0.004991072695702314,
+    "val_std_relative_rmse": 0.02006950043141842
+  },
+  {
+    "epoch": 201.0,
+    "train_coeff_mse": 0.0671692043542862,
+    "val_coeff_mse": 0.0030894584488123655,
+    "val_std_relative_rmse": 0.015850622206926346
+  },
+  {
+    "epoch": 202.0,
+    "train_coeff_mse": 0.06658062059432268,
+    "val_coeff_mse": 0.0037613671738654375,
+    "val_std_relative_rmse": 0.017458166927099228
+  },
+  {
+    "epoch": 203.0,
+    "train_coeff_mse": 0.06715546858807404,
+    "val_coeff_mse": 0.005435658153146505,
+    "val_std_relative_rmse": 0.020933575928211212
+  },
+  {
+    "epoch": 204.0,
+    "train_coeff_mse": 0.06700005723784368,
+    "val_coeff_mse": 0.005864887963980436,
+    "val_std_relative_rmse": 0.021735239773988724
+  },
+  {
+    "epoch": 205.0,
+    "train_coeff_mse": 0.06570145177344482,
+    "val_coeff_mse": 0.0032536343205720186,
+    "val_std_relative_rmse": 0.01625809632241726
+  },
+  {
+    "epoch": 206.0,
+    "train_coeff_mse": 0.06776440391937892,
+    "val_coeff_mse": 0.004381156526505947,
+    "val_std_relative_rmse": 0.018819665536284447
+  },
+  {
+    "epoch": 207.0,
+    "train_coeff_mse": 0.06791517635186513,
+    "val_coeff_mse": 0.00353846768848598,
+    "val_std_relative_rmse": 0.016941796988248825
+  },
+  {
+    "epoch": 208.0,
+    "train_coeff_mse": 0.06633855278293292,
+    "val_coeff_mse": 0.0038671616930514574,
+    "val_std_relative_rmse": 0.017697982490062714
+  },
+  {
+    "epoch": 209.0,
+    "train_coeff_mse": 0.06699564587324858,
+    "val_coeff_mse": 0.003168648574501276,
+    "val_std_relative_rmse": 0.016048457473516464
+  },
+  {
+    "epoch": 210.0,
+    "train_coeff_mse": 0.06681257144858439,
+    "val_coeff_mse": 0.0032785965595394373,
+    "val_std_relative_rmse": 0.01631915755569935
+  },
+  {
+    "epoch": 211.0,
+    "train_coeff_mse": 0.0666438415646553,
+    "val_coeff_mse": 0.004716081544756889,
+    "val_std_relative_rmse": 0.019515905529260635
+  },
+  {
+    "epoch": 212.0,
+    "train_coeff_mse": 0.06621613260358572,
+    "val_coeff_mse": 0.005719291977584362,
+    "val_std_relative_rmse": 0.02146666869521141
+  },
+  {
+    "epoch": 213.0,
+    "train_coeff_mse": 0.06764872930943966,
+    "val_coeff_mse": 0.002482494106516242,
+    "val_std_relative_rmse": 0.014243325218558311
+  },
+  {
+    "epoch": 214.0,
+    "train_coeff_mse": 0.06263616122305393,
+    "val_coeff_mse": 0.0049848067574203014,
+    "val_std_relative_rmse": 0.020057054236531258
+  },
+  {
+    "epoch": 215.0,
+    "train_coeff_mse": 0.0678144550571839,
+    "val_coeff_mse": 0.003252684138715267,
+    "val_std_relative_rmse": 0.016255762428045273
+  },
+  {
+    "epoch": 216.0,
+    "train_coeff_mse": 0.0678568674872319,
+    "val_coeff_mse": 0.003626707009971142,
+    "val_std_relative_rmse": 0.01714807190001011
+  },
+  {
+    "epoch": 217.0,
+    "train_coeff_mse": 0.06529069847116868,
+    "val_coeff_mse": 0.0030191359110176563,
+    "val_std_relative_rmse": 0.015672845765948296
+  },
+  {
+    "epoch": 218.0,
+    "train_coeff_mse": 0.06683036809166272,
+    "val_coeff_mse": 0.004110881593078375,
+    "val_std_relative_rmse": 0.018238449469208717
+  },
+  {
+    "epoch": 219.0,
+    "train_coeff_mse": 0.06440454255789518,
+    "val_coeff_mse": 0.0025174026377499104,
+    "val_std_relative_rmse": 0.014340650290250778
+  },
+  {
+    "epoch": 220.0,
+    "train_coeff_mse": 0.06708651936302583,
+    "val_coeff_mse": 0.006647905334830284,
+    "val_std_relative_rmse": 0.023126188665628433
+  },
+  {
+    "epoch": 221.0,
+    "train_coeff_mse": 0.0669244887928168,
+    "val_coeff_mse": 0.0028070358093827963,
+    "val_std_relative_rmse": 0.01512400433421135
+  },
+  {
+    "epoch": 222.0,
+    "train_coeff_mse": 0.06674065782378118,
+    "val_coeff_mse": 0.004869444295763969,
+    "val_std_relative_rmse": 0.019826555624604225
+  },
+  {
+    "epoch": 223.0,
+    "train_coeff_mse": 0.06447715871036053,
+    "val_coeff_mse": 0.005274463444948196,
+    "val_std_relative_rmse": 0.020624471828341484
+  },
+  {
+    "epoch": 224.0,
+    "train_coeff_mse": 0.0654127582286795,
+    "val_coeff_mse": 0.0038660450372844934,
+    "val_std_relative_rmse": 0.017695466056466103
+  },
+  {
+    "epoch": 225.0,
+    "train_coeff_mse": 0.0655348567912976,
+    "val_coeff_mse": 0.002727543469518423,
+    "val_std_relative_rmse": 0.014913102611899376
+  },
+  {
+    "epoch": 226.0,
+    "train_coeff_mse": 0.06335042261828978,
+    "val_coeff_mse": 0.0038121165707707405,
+    "val_std_relative_rmse": 0.01757361926138401
+  },
+  {
+    "epoch": 227.0,
+    "train_coeff_mse": 0.06323323709269364,
+    "val_coeff_mse": 0.003813796676695347,
+    "val_std_relative_rmse": 0.01757742464542389
+  },
+  {
+    "epoch": 228.0,
+    "train_coeff_mse": 0.06576517038047314,
+    "val_coeff_mse": 0.004127368796616793,
+    "val_std_relative_rmse": 0.01827443577349186
+  },
+  {
+    "epoch": 229.0,
+    "train_coeff_mse": 0.06622875326623519,
+    "val_coeff_mse": 0.003556802636012435,
+    "val_std_relative_rmse": 0.016984866932034492
+  },
+  {
+    "epoch": 230.0,
+    "train_coeff_mse": 0.0613955765341719,
+    "val_coeff_mse": 0.003939756192266941,
+    "val_std_relative_rmse": 0.017860673367977142
+  },
+  {
+    "epoch": 231.0,
+    "train_coeff_mse": 0.06337412633001804,
+    "val_coeff_mse": 0.0033881745766848326,
+    "val_std_relative_rmse": 0.016584550961852074
+  },
+  {
+    "epoch": 232.0,
+    "train_coeff_mse": 0.06199622030059496,
+    "val_coeff_mse": 0.005096913315355778,
+    "val_std_relative_rmse": 0.02027854695916176
+  },
+  {
+    "epoch": 233.0,
+    "train_coeff_mse": 0.06566767394542694,
+    "val_coeff_mse": 0.003365505486726761,
+    "val_std_relative_rmse": 0.016530001536011696
+  },
+  {
+    "epoch": 234.0,
+    "train_coeff_mse": 0.06489709174881379,
+    "val_coeff_mse": 0.002727982820942998,
+    "val_std_relative_rmse": 0.014914275147020817
+  },
+  {
+    "epoch": 235.0,
+    "train_coeff_mse": 0.06319501095761855,
+    "val_coeff_mse": 0.0035063126124441624,
+    "val_std_relative_rmse": 0.01686600036919117
+  },
+  {
+    "epoch": 236.0,
+    "train_coeff_mse": 0.06326176350315411,
+    "val_coeff_mse": 0.0027062324807047844,
+    "val_std_relative_rmse": 0.014856051653623581
+  },
+  {
+    "epoch": 237.0,
+    "train_coeff_mse": 0.06423209297160308,
+    "val_coeff_mse": 0.0036161313764750957,
+    "val_std_relative_rmse": 0.01712348498404026
+  },
+  {
+    "epoch": 238.0,
+    "train_coeff_mse": 0.0637494840969642,
+    "val_coeff_mse": 0.003015766153112054,
+    "val_std_relative_rmse": 0.015664279460906982
+  },
+  {
+    "epoch": 239.0,
+    "train_coeff_mse": 0.0633535838375489,
+    "val_coeff_mse": 0.005850726272910833,
+    "val_std_relative_rmse": 0.02170926332473755
+  },
+  {
+    "epoch": 240.0,
+    "train_coeff_mse": 0.06463186318675677,
+    "val_coeff_mse": 0.003948875702917576,
+    "val_std_relative_rmse": 0.017881006002426147
+  },
+  {
+    "epoch": 241.0,
+    "train_coeff_mse": 0.064423566373686,
+    "val_coeff_mse": 0.0038496393244713545,
+    "val_std_relative_rmse": 0.01765849068760872
+  },
+  {
+    "epoch": 242.0,
+    "train_coeff_mse": 0.06010502763092518,
+    "val_coeff_mse": 0.0038963868282735348,
+    "val_std_relative_rmse": 0.017763661220669746
+  },
+  {
+    "epoch": 243.0,
+    "train_coeff_mse": 0.06367207287500302,
+    "val_coeff_mse": 0.0035460777580738068,
+    "val_std_relative_rmse": 0.01695968583226204
+  },
+  {
+    "epoch": 244.0,
+    "train_coeff_mse": 0.06181853047261635,
+    "val_coeff_mse": 0.0033300009090453386,
+    "val_std_relative_rmse": 0.016444193199276924
+  },
+  {
+    "epoch": 245.0,
+    "train_coeff_mse": 0.06074006979664167,
+    "val_coeff_mse": 0.0064490437507629395,
+    "val_std_relative_rmse": 0.022780979052186012
+  },
+  {
+    "epoch": 246.0,
+    "train_coeff_mse": 0.06347712843368451,
+    "val_coeff_mse": 0.005448139272630215,
+    "val_std_relative_rmse": 0.02095732092857361
+  },
+  {
+    "epoch": 247.0,
+    "train_coeff_mse": 0.06320846236000459,
+    "val_coeff_mse": 0.004565609153360128,
+    "val_std_relative_rmse": 0.019206220284104347
+  },
+  {
+    "epoch": 248.0,
+    "train_coeff_mse": 0.06163825901846091,
+    "val_coeff_mse": 0.002736845752224326,
+    "val_std_relative_rmse": 0.014937934465706348
+  },
+  {
+    "epoch": 249.0,
+    "train_coeff_mse": 0.06600512315829594,
+    "val_coeff_mse": 0.003427767427638173,
+    "val_std_relative_rmse": 0.01667940244078636
+  },
+  {
+    "epoch": 250.0,
+    "train_coeff_mse": 0.06611134701718886,
+    "val_coeff_mse": 0.0019543212838470936,
+    "val_std_relative_rmse": 0.012679957784712315
+  },
+  {
+    "epoch": 251.0,
+    "train_coeff_mse": 0.061398946369687714,
+    "val_coeff_mse": 0.0026191282086074352,
+    "val_std_relative_rmse": 0.01462056115269661
+  },
+  {
+    "epoch": 252.0,
+    "train_coeff_mse": 0.06478217492500941,
+    "val_coeff_mse": 0.0027591020334511995,
+    "val_std_relative_rmse": 0.014997189864516258
+  },
+  {
+    "epoch": 253.0,
+    "train_coeff_mse": 0.06483603579302628,
+    "val_coeff_mse": 0.0034578205086290836,
+    "val_std_relative_rmse": 0.01675104908645153
+  },
+  {
+    "epoch": 254.0,
+    "train_coeff_mse": 0.06145718600600958,
+    "val_coeff_mse": 0.004349497612565756,
+    "val_std_relative_rmse": 0.018752513453364372
+  },
+  {
+    "epoch": 255.0,
+    "train_coeff_mse": 0.06332612534364064,
+    "val_coeff_mse": 0.0023137368261814117,
+    "val_std_relative_rmse": 0.013763132505118847
+  },
+  {
+    "epoch": 256.0,
+    "train_coeff_mse": 0.06125694823761781,
+    "val_coeff_mse": 0.002662989776581526,
+    "val_std_relative_rmse": 0.014739613980054855
+  },
+  {
+    "epoch": 257.0,
+    "train_coeff_mse": 0.061509775618712105,
+    "val_coeff_mse": 0.0030536914709955454,
+    "val_std_relative_rmse": 0.015760459005832672
+  },
+  {
+    "epoch": 258.0,
+    "train_coeff_mse": 0.061664531317849956,
+    "val_coeff_mse": 0.004384441301226616,
+    "val_std_relative_rmse": 0.018826616927981377
+  },
+  {
+    "epoch": 259.0,
+    "train_coeff_mse": 0.06412915699183941,
+    "val_coeff_mse": 0.0031406169291585684,
+    "val_std_relative_rmse": 0.01597871258854866
+  },
+  {
+    "epoch": 260.0,
+    "train_coeff_mse": 0.06290069594979286,
+    "val_coeff_mse": 0.004286167677491903,
+    "val_std_relative_rmse": 0.018617460504174232
+  },
+  {
+    "epoch": 261.0,
+    "train_coeff_mse": 0.05980528425425291,
+    "val_coeff_mse": 0.0022758818231523037,
+    "val_std_relative_rmse": 0.013653099536895752
+  },
+  {
+    "epoch": 262.0,
+    "train_coeff_mse": 0.06063116403917471,
+    "val_coeff_mse": 0.003175080521032214,
+    "val_std_relative_rmse": 0.016064416617155075
+  },
+  {
+    "epoch": 263.0,
+    "train_coeff_mse": 0.06009654328227043,
+    "val_coeff_mse": 0.002598321298137307,
+    "val_std_relative_rmse": 0.014563747681677341
+  },
+  {
+    "epoch": 264.0,
+    "train_coeff_mse": 0.061085086315870285,
+    "val_coeff_mse": 0.004650478716939688,
+    "val_std_relative_rmse": 0.01938149519264698
+  },
+  {
+    "epoch": 265.0,
+    "train_coeff_mse": 0.0616475660353899,
+    "val_coeff_mse": 0.002750274958088994,
+    "val_std_relative_rmse": 0.014973714016377926
+  },
+  {
+    "epoch": 266.0,
+    "train_coeff_mse": 0.06040433794260025,
+    "val_coeff_mse": 0.003841839963570237,
+    "val_std_relative_rmse": 0.01764088124036789
+  },
+  {
+    "epoch": 267.0,
+    "train_coeff_mse": 0.061785367938379444,
+    "val_coeff_mse": 0.00225394731387496,
+    "val_std_relative_rmse": 0.013588930480182171
+  },
+  {
+    "epoch": 268.0,
+    "train_coeff_mse": 0.062290797320504986,
+    "val_coeff_mse": 0.0055619641207158566,
+    "val_std_relative_rmse": 0.021172625944018364
+  },
+  {
+    "epoch": 269.0,
+    "train_coeff_mse": 0.06318420109649499,
+    "val_coeff_mse": 0.0021211085841059685,
+    "val_std_relative_rmse": 0.01319367066025734
+  },
+  {
+    "epoch": 270.0,
+    "train_coeff_mse": 0.06210077119370302,
+    "val_coeff_mse": 0.006208324339240789,
+    "val_std_relative_rmse": 0.022355973720550537
+  },
+  {
+    "epoch": 271.0,
+    "train_coeff_mse": 0.06227339214334885,
+    "val_coeff_mse": 0.003250833135098219,
+    "val_std_relative_rmse": 0.016251228749752045
+  },
+  {
+    "epoch": 272.0,
+    "train_coeff_mse": 0.060362717447181545,
+    "val_coeff_mse": 0.0042074332013726234,
+    "val_std_relative_rmse": 0.018448185175657272
+  },
+  {
+    "epoch": 273.0,
+    "train_coeff_mse": 0.06166532697776953,
+    "val_coeff_mse": 0.003855486400425434,
+    "val_std_relative_rmse": 0.017671678215265274
+  },
+  {
+    "epoch": 274.0,
+    "train_coeff_mse": 0.060936753948529564,
+    "val_coeff_mse": 0.003435072023421526,
+    "val_std_relative_rmse": 0.01669684797525406
+  },
+  {
+    "epoch": 275.0,
+    "train_coeff_mse": 0.059149052016437054,
+    "val_coeff_mse": 0.00219238200224936,
+    "val_std_relative_rmse": 0.013407194055616856
+  },
+  {
+    "epoch": 276.0,
+    "train_coeff_mse": 0.06147063678751389,
+    "val_coeff_mse": 0.003442800138145685,
+    "val_std_relative_rmse": 0.0167152788490057
+  },
+  {
+    "epoch": 277.0,
+    "train_coeff_mse": 0.061893580170969166,
+    "val_coeff_mse": 0.004244740586727858,
+    "val_std_relative_rmse": 0.018528582528233528
+  },
+  {
+    "epoch": 278.0,
+    "train_coeff_mse": 0.06214502236495415,
+    "val_coeff_mse": 0.002430248074233532,
+    "val_std_relative_rmse": 0.014096406288444996
+  },
+  {
+    "epoch": 279.0,
+    "train_coeff_mse": 0.06223348341882229,
+    "val_coeff_mse": 0.004086731933057308,
+    "val_std_relative_rmse": 0.018185613676905632
+  },
+  {
+    "epoch": 280.0,
+    "train_coeff_mse": 0.06059968130042156,
+    "val_coeff_mse": 0.0035789075773209333,
+    "val_std_relative_rmse": 0.017036646604537964
+  },
+  {
+    "epoch": 281.0,
+    "train_coeff_mse": 0.06021411903202534,
+    "val_coeff_mse": 0.003032997017726302,
+    "val_std_relative_rmse": 0.015708044171333313
+  },
+  {
+    "epoch": 282.0,
+    "train_coeff_mse": 0.05903214092055956,
+    "val_coeff_mse": 0.0035163245629519224,
+    "val_std_relative_rmse": 0.01688963733613491
+  },
+  {
+    "epoch": 283.0,
+    "train_coeff_mse": 0.06152958578119675,
+    "val_coeff_mse": 0.0028332865331321955,
+    "val_std_relative_rmse": 0.015193006955087185
+  },
+  {
+    "epoch": 284.0,
+    "train_coeff_mse": 0.06265106610953808,
+    "val_coeff_mse": 0.003250202862545848,
+    "val_std_relative_rmse": 0.016249680891633034
+  },
+  {
+    "epoch": 285.0,
+    "train_coeff_mse": 0.059976983504990734,
+    "val_coeff_mse": 0.003187977010384202,
+    "val_std_relative_rmse": 0.01609637401998043
+  },
+  {
+    "epoch": 286.0,
+    "train_coeff_mse": 0.06179962089906136,
+    "val_coeff_mse": 0.002301923930644989,
+    "val_std_relative_rmse": 0.013728889636695385
+  },
+  {
+    "epoch": 287.0,
+    "train_coeff_mse": 0.0594090943535169,
+    "val_coeff_mse": 0.0021003608126193285,
+    "val_std_relative_rmse": 0.013130862265825272
+  },
+  {
+    "epoch": 288.0,
+    "train_coeff_mse": 0.059819525418182216,
+    "val_coeff_mse": 0.0032089741434901953,
+    "val_std_relative_rmse": 0.016148269176483154
+  },
+  {
+    "epoch": 289.0,
+    "train_coeff_mse": 0.059094133165975414,
+    "val_coeff_mse": 0.0024578473530709743,
+    "val_std_relative_rmse": 0.014174209907650948
+  },
+  {
+    "epoch": 290.0,
+    "train_coeff_mse": 0.05740278555701176,
+    "val_coeff_mse": 0.003327653044834733,
+    "val_std_relative_rmse": 0.016438502818346024
+  },
+  {
+    "epoch": 291.0,
+    "train_coeff_mse": 0.0597015048066775,
+    "val_coeff_mse": 0.00478053605183959,
+    "val_std_relative_rmse": 0.019647058099508286
+  },
+  {
+    "epoch": 292.0,
+    "train_coeff_mse": 0.06130215091009935,
+    "val_coeff_mse": 0.0037098240572959185,
+    "val_std_relative_rmse": 0.017340129241347313
+  },
+  {
+    "epoch": 293.0,
+    "train_coeff_mse": 0.06084583265086015,
+    "val_coeff_mse": 0.0031257914379239082,
+    "val_std_relative_rmse": 0.015941698104143143
+  },
+  {
+    "epoch": 294.0,
+    "train_coeff_mse": 0.05975487641990185,
+    "val_coeff_mse": 0.003379605244845152,
+    "val_std_relative_rmse": 0.016563957557082176
+  },
+  {
+    "epoch": 295.0,
+    "train_coeff_mse": 0.0562117975205183,
+    "val_coeff_mse": 0.002227779245004058,
+    "val_std_relative_rmse": 0.013511981815099716
+  },
+  {
+    "epoch": 296.0,
+    "train_coeff_mse": 0.05910967259357373,
+    "val_coeff_mse": 0.0029215652029961348,
+    "val_std_relative_rmse": 0.015422796830534935
+  },
+  {
+    "epoch": 297.0,
+    "train_coeff_mse": 0.05779231805354357,
+    "val_coeff_mse": 0.003334918525069952,
+    "val_std_relative_rmse": 0.016456106677651405
+  },
+  {
+    "epoch": 298.0,
+    "train_coeff_mse": 0.05828864717235168,
+    "val_coeff_mse": 0.002211539540439844,
+    "val_std_relative_rmse": 0.013464007526636124
+  },
+  {
+    "epoch": 299.0,
+    "train_coeff_mse": 0.06131531794865926,
+    "val_coeff_mse": 0.0019638275261968374,
+    "val_std_relative_rmse": 0.012709800153970718
+  },
+  {
+    "epoch": 300.0,
+    "train_coeff_mse": 0.05626706747959057,
+    "val_coeff_mse": 0.00391481164842844,
+    "val_std_relative_rmse": 0.017804941162467003
+  },
+  {
+    "epoch": 301.0,
+    "train_coeff_mse": 0.05780742627878984,
+    "val_coeff_mse": 0.002216195687651634,
+    "val_std_relative_rmse": 0.013477780856192112
+  },
+  {
+    "epoch": 302.0,
+    "train_coeff_mse": 0.05830120171109835,
+    "val_coeff_mse": 0.002490339335054159,
+    "val_std_relative_rmse": 0.014265255071222782
+  },
+  {
+    "epoch": 303.0,
+    "train_coeff_mse": 0.06081329813847939,
+    "val_coeff_mse": 0.0046623218804597855,
+    "val_std_relative_rmse": 0.019405825063586235
+  },
+  {
+    "epoch": 304.0,
+    "train_coeff_mse": 0.058468240002791085,
+    "val_coeff_mse": 0.0017770088743418455,
+    "val_std_relative_rmse": 0.012109958566725254
+  },
+  {
+    "epoch": 305.0,
+    "train_coeff_mse": 0.05894202087074518,
+    "val_coeff_mse": 0.004768978804349899,
+    "val_std_relative_rmse": 0.01962360367178917
+  },
+  {
+    "epoch": 306.0,
+    "train_coeff_mse": 0.05711976997554302,
+    "val_coeff_mse": 0.0025287335738539696,
+    "val_std_relative_rmse": 0.01437209639698267
+  },
+  {
+    "epoch": 307.0,
+    "train_coeff_mse": 0.0588740361854434,
+    "val_coeff_mse": 0.0034188036806881428,
+    "val_std_relative_rmse": 0.01665797457098961
+  },
+  {
+    "epoch": 308.0,
+    "train_coeff_mse": 0.05747821554541588,
+    "val_coeff_mse": 0.0027107878122478724,
+    "val_std_relative_rmse": 0.014868265949189663
+  },
+  {
+    "epoch": 309.0,
+    "train_coeff_mse": 0.061861928241948284,
+    "val_coeff_mse": 0.002349857473745942,
+    "val_std_relative_rmse": 0.013867313973605633
+  },
+  {
+    "epoch": 310.0,
+    "train_coeff_mse": 0.05975667666643858,
+    "val_coeff_mse": 0.0023477941285818815,
+    "val_std_relative_rmse": 0.013861381448805332
+  },
+  {
+    "epoch": 311.0,
+    "train_coeff_mse": 0.060130275475482144,
+    "val_coeff_mse": 0.0056337835267186165,
+    "val_std_relative_rmse": 0.021307354792952538
+  },
+  {
+    "epoch": 312.0,
+    "train_coeff_mse": 0.06030265179773172,
+    "val_coeff_mse": 0.0060965633019804955,
+    "val_std_relative_rmse": 0.0221558827906847
+  },
+  {
+    "epoch": 313.0,
+    "train_coeff_mse": 0.0592029799396793,
+    "val_coeff_mse": 0.0026880414225161076,
+    "val_std_relative_rmse": 0.014807186089456081
+  },
+  {
+    "epoch": 314.0,
+    "train_coeff_mse": 0.0591100895156463,
+    "val_coeff_mse": 0.002564824651926756,
+    "val_std_relative_rmse": 0.0144718112424016
+  },
+  {
+    "epoch": 315.0,
+    "train_coeff_mse": 0.055599674582481384,
+    "val_coeff_mse": 0.002793682273477316,
+    "val_std_relative_rmse": 0.015088788233697414
+  },
+  {
+    "epoch": 316.0,
+    "train_coeff_mse": 0.055784582470854126,
+    "val_coeff_mse": 0.0020575658418238163,
+    "val_std_relative_rmse": 0.013000350445508957
+  },
+  {
+    "epoch": 317.0,
+    "train_coeff_mse": 0.05770609434694052,
+    "val_coeff_mse": 0.002582318615168333,
+    "val_std_relative_rmse": 0.01451990194618702
+  },
+  {
+    "epoch": 318.0,
+    "train_coeff_mse": 0.056858532751599945,
+    "val_coeff_mse": 0.0023446292616426945,
+    "val_std_relative_rmse": 0.013852281495928764
+  },
+  {
+    "epoch": 319.0,
+    "train_coeff_mse": 0.056091148406267166,
+    "val_coeff_mse": 0.0029009610880166292,
+    "val_std_relative_rmse": 0.015369473025202751
+  },
+  {
+    "epoch": 320.0,
+    "train_coeff_mse": 0.059119896963238716,
+    "val_coeff_mse": 0.005292669404298067,
+    "val_std_relative_rmse": 0.020659610629081726
+  },
+  {
+    "epoch": 321.0,
+    "train_coeff_mse": 0.06012589484453201,
+    "val_coeff_mse": 0.0019103209488093853,
+    "val_std_relative_rmse": 0.012540931813418865
+  },
+  {
+    "epoch": 322.0,
+    "train_coeff_mse": 0.0599013635267814,
+    "val_coeff_mse": 0.004475393332540989,
+    "val_std_relative_rmse": 0.01901814341545105
+  },
+  {
+    "epoch": 323.0,
+    "train_coeff_mse": 0.05960828376313051,
+    "val_coeff_mse": 0.0020669016521424055,
+    "val_std_relative_rmse": 0.01302893366664648
+  },
+  {
+    "epoch": 324.0,
+    "train_coeff_mse": 0.0592492346962293,
+    "val_coeff_mse": 0.008346556685864925,
+    "val_std_relative_rmse": 0.025887995958328247
+  },
+  {
+    "epoch": 325.0,
+    "train_coeff_mse": 0.06383838535596927,
+    "val_coeff_mse": 0.002751702908426523,
+    "val_std_relative_rmse": 0.01497752033174038
+  },
+  {
+    "epoch": 326.0,
+    "train_coeff_mse": 0.05707944960643848,
+    "val_coeff_mse": 0.002050032839179039,
+    "val_std_relative_rmse": 0.012977239675819874
+  },
+  {
+    "epoch": 327.0,
+    "train_coeff_mse": 0.05702883998552958,
+    "val_coeff_mse": 0.002286862349137664,
+    "val_std_relative_rmse": 0.013685108162462711
+  },
+  {
+    "epoch": 328.0,
+    "train_coeff_mse": 0.05863820699354013,
+    "val_coeff_mse": 0.0022346084006130695,
+    "val_std_relative_rmse": 0.013532106764614582
+  },
+  {
+    "epoch": 329.0,
+    "train_coeff_mse": 0.0587025893231233,
+    "val_coeff_mse": 0.0027128912042826414,
+    "val_std_relative_rmse": 0.014873902313411236
+  },
+  {
+    "epoch": 330.0,
+    "train_coeff_mse": 0.057734000496566296,
+    "val_coeff_mse": 0.0020982343703508377,
+    "val_std_relative_rmse": 0.013124408200383186
+  },
+  {
+    "epoch": 331.0,
+    "train_coeff_mse": 0.054288655829926334,
+    "val_coeff_mse": 0.002472861669957638,
+    "val_std_relative_rmse": 0.014216350391507149
+  },
+  {
+    "epoch": 332.0,
+    "train_coeff_mse": 0.05656173049161831,
+    "val_coeff_mse": 0.003934990614652634,
+    "val_std_relative_rmse": 0.01785004325211048
+  },
+  {
+    "epoch": 333.0,
+    "train_coeff_mse": 0.05580228970696529,
+    "val_coeff_mse": 0.0037282719276845455,
+    "val_std_relative_rmse": 0.01738247089087963
+  },
+  {
+    "epoch": 334.0,
+    "train_coeff_mse": 0.056941270207365356,
+    "val_coeff_mse": 0.0020257264841347933,
+    "val_std_relative_rmse": 0.012902392074465752
+  },
+  {
+    "epoch": 335.0,
+    "train_coeff_mse": 0.05654980397472779,
+    "val_coeff_mse": 0.0022211975883692503,
+    "val_std_relative_rmse": 0.013492562808096409
+  },
+  {
+    "epoch": 336.0,
+    "train_coeff_mse": 0.05570098633567492,
+    "val_coeff_mse": 0.0016272867796942592,
+    "val_std_relative_rmse": 0.011606874875724316
+  },
+  {
+    "epoch": 337.0,
+    "train_coeff_mse": 0.056556460447609425,
+    "val_coeff_mse": 0.004689738620072603,
+    "val_std_relative_rmse": 0.019462045282125473
+  },
+  {
+    "epoch": 338.0,
+    "train_coeff_mse": 0.05820357147604227,
+    "val_coeff_mse": 0.0026590495835989714,
+    "val_std_relative_rmse": 0.014728963375091553
+  },
+  {
+    "epoch": 339.0,
+    "train_coeff_mse": 0.05778284774472316,
+    "val_coeff_mse": 0.0028399925213307142,
+    "val_std_relative_rmse": 0.015210583806037903
+  },
+  {
+    "epoch": 340.0,
+    "train_coeff_mse": 0.05701593899478515,
+    "val_coeff_mse": 0.0026900386437773705,
+    "val_std_relative_rmse": 0.014812557026743889
+  },
+  {
+    "epoch": 341.0,
+    "train_coeff_mse": 0.05671836187442144,
+    "val_coeff_mse": 0.001841133227571845,
+    "val_std_relative_rmse": 0.012319143861532211
+  },
+  {
+    "epoch": 342.0,
+    "train_coeff_mse": 0.057678486220538616,
+    "val_coeff_mse": 0.002512900624424219,
+    "val_std_relative_rmse": 0.014328133314847946
+  },
+  {
+    "epoch": 343.0,
+    "train_coeff_mse": 0.056945832135776676,
+    "val_coeff_mse": 0.004210609942674637,
+    "val_std_relative_rmse": 0.018455035984516144
+  },
+  {
+    "epoch": 344.0,
+    "train_coeff_mse": 0.05569274847706159,
+    "val_coeff_mse": 0.0035704709589481354,
+    "val_std_relative_rmse": 0.017016898840665817
+  },
+  {
+    "epoch": 345.0,
+    "train_coeff_mse": 0.05619034015884002,
+    "val_coeff_mse": 0.002581358188763261,
+    "val_std_relative_rmse": 0.014517262578010559
+  },
+  {
+    "epoch": 346.0,
+    "train_coeff_mse": 0.055977157627542816,
+    "val_coeff_mse": 0.0036933699157088995,
+    "val_std_relative_rmse": 0.01730228029191494
+  },
+  {
+    "epoch": 347.0,
+    "train_coeff_mse": 0.05554524095108112,
+    "val_coeff_mse": 0.0028463988564908504,
+    "val_std_relative_rmse": 0.015227359719574451
+  },
+  {
+    "epoch": 348.0,
+    "train_coeff_mse": 0.05548536994804939,
+    "val_coeff_mse": 0.002243420109152794,
+    "val_std_relative_rmse": 0.01355802919715643
+  },
+  {
+    "epoch": 349.0,
+    "train_coeff_mse": 0.057444723322987556,
+    "val_coeff_mse": 0.0019102783408015966,
+    "val_std_relative_rmse": 0.012540793046355247
+  },
+  {
+    "epoch": 350.0,
+    "train_coeff_mse": 0.05678403346488873,
+    "val_coeff_mse": 0.005893209483474493,
+    "val_std_relative_rmse": 0.021787093952298164
+  },
+  {
+    "epoch": 351.0,
+    "train_coeff_mse": 0.05538719209531943,
+    "val_coeff_mse": 0.0025382477324455976,
+    "val_std_relative_rmse": 0.014398454688489437
+  },
+  {
+    "epoch": 352.0,
+    "train_coeff_mse": 0.0559843967979153,
+    "val_coeff_mse": 0.00598178431391716,
+    "val_std_relative_rmse": 0.021948492154479027
+  },
+  {
+    "epoch": 353.0,
+    "train_coeff_mse": 0.05511629208922386,
+    "val_coeff_mse": 0.0022373120300471783,
+    "val_std_relative_rmse": 0.013540069572627544
+  },
+  {
+    "epoch": 354.0,
+    "train_coeff_mse": 0.05589536391198635,
+    "val_coeff_mse": 0.0016791893867775798,
+    "val_std_relative_rmse": 0.011783703230321407
+  },
+  {
+    "epoch": 355.0,
+    "train_coeff_mse": 0.05653450172394514,
+    "val_coeff_mse": 0.002116610761731863,
+    "val_std_relative_rmse": 0.013180079869925976
+  },
+  {
+    "epoch": 356.0,
+    "train_coeff_mse": 0.056348259560763836,
+    "val_coeff_mse": 0.002093753544613719,
+    "val_std_relative_rmse": 0.013110797852277756
+  },
+  {
+    "epoch": 357.0,
+    "train_coeff_mse": 0.05515666864812374,
+    "val_coeff_mse": 0.004177640192210674,
+    "val_std_relative_rmse": 0.01838371902704239
+  },
+  {
+    "epoch": 358.0,
+    "train_coeff_mse": 0.05514618847519159,
+    "val_coeff_mse": 0.0043556299060583115,
+    "val_std_relative_rmse": 0.018765538930892944
+  },
+  {
+    "epoch": 359.0,
+    "train_coeff_mse": 0.05636351400365432,
+    "val_coeff_mse": 0.002834851387888193,
+    "val_std_relative_rmse": 0.015197111293673515
+  },
+  {
+    "epoch": 360.0,
+    "train_coeff_mse": 0.056036717258393764,
+    "val_coeff_mse": 0.0031047130469232798,
+    "val_std_relative_rmse": 0.015888923779129982
+  },
+  {
+    "epoch": 361.0,
+    "train_coeff_mse": 0.05657125636935234,
+    "val_coeff_mse": 0.003131150733679533,
+    "val_std_relative_rmse": 0.015955088660120964
+  },
+  {
+    "epoch": 362.0,
+    "train_coeff_mse": 0.05538779590278864,
+    "val_coeff_mse": 0.0035943298134952784,
+    "val_std_relative_rmse": 0.01707267388701439
+  },
+  {
+    "epoch": 363.0,
+    "train_coeff_mse": 0.05855081261446079,
+    "val_coeff_mse": 0.0023735170252621174,
+    "val_std_relative_rmse": 0.013935131952166557
+  },
+  {
+    "epoch": 364.0,
+    "train_coeff_mse": 0.05392719991505146,
+    "val_coeff_mse": 0.003642592579126358,
+    "val_std_relative_rmse": 0.017184950411319733
+  },
+  {
+    "epoch": 365.0,
+    "train_coeff_mse": 0.05533923115581274,
+    "val_coeff_mse": 0.002991710091009736,
+    "val_std_relative_rmse": 0.015602965839207172
+  },
+  {
+    "epoch": 366.0,
+    "train_coeff_mse": 0.057507843089600406,
+    "val_coeff_mse": 0.0031769652850925922,
+    "val_std_relative_rmse": 0.016069095581769943
+  },
+  {
+    "epoch": 367.0,
+    "train_coeff_mse": 0.0559018754089872,
+    "val_coeff_mse": 0.0024187969975173473,
+    "val_std_relative_rmse": 0.014064008370041847
+  },
+  {
+    "epoch": 368.0,
+    "train_coeff_mse": 0.055882989428937435,
+    "val_coeff_mse": 0.004088561050593853,
+    "val_std_relative_rmse": 0.018189622089266777
+  },
+  {
+    "epoch": 369.0,
+    "train_coeff_mse": 0.056248534470796585,
+    "val_coeff_mse": 0.002134765964001417,
+    "val_std_relative_rmse": 0.01323485467582941
+  },
+  {
+    "epoch": 370.0,
+    "train_coeff_mse": 0.05494895608474811,
+    "val_coeff_mse": 0.00979290809482336,
+    "val_std_relative_rmse": 0.02802588976919651
+  },
+  {
+    "epoch": 371.0,
+    "train_coeff_mse": 0.05368809308856726,
+    "val_coeff_mse": 0.0027953472454100847,
+    "val_std_relative_rmse": 0.015093178488314152
+  },
+  {
+    "epoch": 372.0,
+    "train_coeff_mse": 0.05453954512874285,
+    "val_coeff_mse": 0.002176854992285371,
+    "val_std_relative_rmse": 0.013360969722270966
+  },
+  {
+    "epoch": 373.0,
+    "train_coeff_mse": 0.05496346422781547,
+    "val_coeff_mse": 0.0034984517842531204,
+    "val_std_relative_rmse": 0.01684742234647274
+  },
+  {
+    "epoch": 374.0,
+    "train_coeff_mse": 0.05489585300286611,
+    "val_coeff_mse": 0.003085043514147401,
+    "val_std_relative_rmse": 0.01583952084183693
+  },
+  {
+    "epoch": 375.0,
+    "train_coeff_mse": 0.055309731513261795,
+    "val_coeff_mse": 0.0022718936670571566,
+    "val_std_relative_rmse": 0.013641455210745335
+  },
+  {
+    "epoch": 376.0,
+    "train_coeff_mse": 0.05582982146491607,
+    "val_coeff_mse": 0.0029331890400499105,
+    "val_std_relative_rmse": 0.015452798455953598
+  },
+  {
+    "epoch": 377.0,
+    "train_coeff_mse": 0.055814982702334724,
+    "val_coeff_mse": 0.0028761974535882473,
+    "val_std_relative_rmse": 0.015305139124393463
+  },
+  {
+    "epoch": 378.0,
+    "train_coeff_mse": 0.05551266577094793,
+    "val_coeff_mse": 0.0026828793343156576,
+    "val_std_relative_rmse": 0.014793286100029945
+  },
+  {
+    "epoch": 379.0,
+    "train_coeff_mse": 0.05475564735631148,
+    "val_coeff_mse": 0.0037665634881705046,
+    "val_std_relative_rmse": 0.01747002638876438
+  },
+  {
+    "epoch": 380.0,
+    "train_coeff_mse": 0.05516092789669832,
+    "val_coeff_mse": 0.005373094696551561,
+    "val_std_relative_rmse": 0.02081415057182312
+  },
+  {
+    "epoch": 381.0,
+    "train_coeff_mse": 0.05601069827874502,
+    "val_coeff_mse": 0.004199113696813583,
+    "val_std_relative_rmse": 0.018430206924676895
+  },
+  {
+    "epoch": 382.0,
+    "train_coeff_mse": 0.05530267860740423,
+    "val_coeff_mse": 0.003279926721006632,
+    "val_std_relative_rmse": 0.016322409734129906
+  },
+  {
+    "epoch": 383.0,
+    "train_coeff_mse": 0.055694359044233956,
+    "val_coeff_mse": 0.0031007840298116207,
+    "val_std_relative_rmse": 0.0158790722489357
+  },
+  {
+    "epoch": 384.0,
+    "train_coeff_mse": 0.05267327527205149,
+    "val_coeff_mse": 0.0026757786981761456,
+    "val_std_relative_rmse": 0.01477415394037962
+  },
+  {
+    "epoch": 385.0,
+    "train_coeff_mse": 0.05455978121608496,
+    "val_coeff_mse": 0.0023260442540049553,
+    "val_std_relative_rmse": 0.013798720203340054
+  },
+  {
+    "epoch": 386.0,
+    "train_coeff_mse": 0.05307761921236912,
+    "val_coeff_mse": 0.003128788899630308,
+    "val_std_relative_rmse": 0.0159491878002882
+  },
+  {
+    "epoch": 387.0,
+    "train_coeff_mse": 0.05277349706739187,
+    "val_coeff_mse": 0.0018928528297692537,
+    "val_std_relative_rmse": 0.01248530950397253
+  },
+  {
+    "epoch": 388.0,
+    "train_coeff_mse": 0.054984331441422306,
+    "val_coeff_mse": 0.0043096039444208145,
+    "val_std_relative_rmse": 0.0186675526201725
+  },
+  {
+    "epoch": 389.0,
+    "train_coeff_mse": 0.05587502631048361,
+    "val_coeff_mse": 0.00172111252322793,
+    "val_std_relative_rmse": 0.011924619786441326
+  },
+  {
+    "epoch": 390.0,
+    "train_coeff_mse": 0.05458621587604284,
+    "val_coeff_mse": 0.001892120111733675,
+    "val_std_relative_rmse": 0.012482970021665096
+  },
+  {
+    "epoch": 391.0,
+    "train_coeff_mse": 0.0543596496184667,
+    "val_coeff_mse": 0.0039051175117492676,
+    "val_std_relative_rmse": 0.017783235758543015
+  },
+  {
+    "epoch": 392.0,
+    "train_coeff_mse": 0.053763472164670624,
+    "val_coeff_mse": 0.0029460000805556774,
+    "val_std_relative_rmse": 0.0154857924208045
+  },
+  {
+    "epoch": 393.0,
+    "train_coeff_mse": 0.055401269967357315,
+    "val_coeff_mse": 0.002010609721764922,
+    "val_std_relative_rmse": 0.012855627574026585
+  },
+  {
+    "epoch": 394.0,
+    "train_coeff_mse": 0.05256408794472615,
+    "val_coeff_mse": 0.002954386407509446,
+    "val_std_relative_rmse": 0.01550736092031002
+  },
+  {
+    "epoch": 395.0,
+    "train_coeff_mse": 0.05410365263621012,
+    "val_coeff_mse": 0.0016126905102282763,
+    "val_std_relative_rmse": 0.0115566560998559
+  },
+  {
+    "epoch": 396.0,
+    "train_coeff_mse": 0.05300360359251499,
+    "val_coeff_mse": 0.003971099387854338,
+    "val_std_relative_rmse": 0.017930470407009125
+  },
+  {
+    "epoch": 397.0,
+    "train_coeff_mse": 0.05269621747235457,
+    "val_coeff_mse": 0.001306139281950891,
+    "val_std_relative_rmse": 0.010446375235915184
+  },
+  {
+    "epoch": 398.0,
+    "train_coeff_mse": 0.05244207537422577,
+    "val_coeff_mse": 0.0017174523090943694,
+    "val_std_relative_rmse": 0.011912389658391476
+  },
+  {
+    "epoch": 399.0,
+    "train_coeff_mse": 0.054545226196448006,
+    "val_coeff_mse": 0.0031228624284267426,
+    "val_std_relative_rmse": 0.015934376046061516
+  },
+  {
+    "epoch": 400.0,
+    "train_coeff_mse": 0.052967620082199574,
+    "val_coeff_mse": 0.0021969759836792946,
+    "val_std_relative_rmse": 0.013420839793980122
+  },
+  {
+    "epoch": 401.0,
+    "train_coeff_mse": 0.053360045266648136,
+    "val_coeff_mse": 0.0020055915229022503,
+    "val_std_relative_rmse": 0.012840064242482185
+  },
+  {
+    "epoch": 402.0,
+    "train_coeff_mse": 0.05443426345785459,
+    "val_coeff_mse": 0.0036226033698767424,
+    "val_std_relative_rmse": 0.017138537019491196
+  },
+  {
+    "epoch": 403.0,
+    "train_coeff_mse": 0.05555989562223355,
+    "val_coeff_mse": 0.0019266614690423012,
+    "val_std_relative_rmse": 0.012592745013535023
+  },
+  {
+    "epoch": 404.0,
+    "train_coeff_mse": 0.05274057170997063,
+    "val_coeff_mse": 0.0015018383273854852,
+    "val_std_relative_rmse": 0.011167917400598526
+  },
+  {
+    "epoch": 405.0,
+    "train_coeff_mse": 0.05559049608806769,
+    "val_coeff_mse": 0.004012736026197672,
+    "val_std_relative_rmse": 0.018022753298282623
+  },
+  {
+    "epoch": 406.0,
+    "train_coeff_mse": 0.05488610826432705,
+    "val_coeff_mse": 0.002824398223310709,
+    "val_std_relative_rmse": 0.015169680118560791
+  },
+  {
+    "epoch": 407.0,
+    "train_coeff_mse": 0.053443250246346,
+    "val_coeff_mse": 0.003576726419851184,
+    "val_std_relative_rmse": 0.01703154668211937
+  },
+  {
+    "epoch": 408.0,
+    "train_coeff_mse": 0.05318203195929527,
+    "val_coeff_mse": 0.002566893585026264,
+    "val_std_relative_rmse": 0.014477506279945374
+  },
+  {
+    "epoch": 409.0,
+    "train_coeff_mse": 0.0535188311090072,
+    "val_coeff_mse": 0.004600576125085354,
+    "val_std_relative_rmse": 0.01927863247692585
+  },
+  {
+    "epoch": 410.0,
+    "train_coeff_mse": 0.0523095428943634,
+    "val_coeff_mse": 0.0022437069565057755,
+    "val_std_relative_rmse": 0.013558870181441307
+  },
+  {
+    "epoch": 411.0,
+    "train_coeff_mse": 0.052199212834239006,
+    "val_coeff_mse": 0.001877509173937142,
+    "val_std_relative_rmse": 0.01243624184280634
+  },
+  {
+    "epoch": 412.0,
+    "train_coeff_mse": 0.05352239248653253,
+    "val_coeff_mse": 0.0018342420225962996,
+    "val_std_relative_rmse": 0.012296835891902447
+  },
+  {
+    "epoch": 413.0,
+    "train_coeff_mse": 0.05426529794931412,
+    "val_coeff_mse": 0.0023612596560269594,
+    "val_std_relative_rmse": 0.01390003226697445
+  },
+  {
+    "epoch": 414.0,
+    "train_coeff_mse": 0.05432999630769094,
+    "val_coeff_mse": 0.0016426737420260906,
+    "val_std_relative_rmse": 0.011659578420221806
+  },
+  {
+    "epoch": 415.0,
+    "train_coeff_mse": 0.05439360812306404,
+    "val_coeff_mse": 0.002129462780430913,
+    "val_std_relative_rmse": 0.013218876905739307
+  },
+  {
+    "epoch": 416.0,
+    "train_coeff_mse": 0.05363518030693134,
+    "val_coeff_mse": 0.0019685111474245787,
+    "val_std_relative_rmse": 0.012724479660391808
+  },
+  {
+    "epoch": 417.0,
+    "train_coeff_mse": 0.054001422909398876,
+    "val_coeff_mse": 0.0020613998640328646,
+    "val_std_relative_rmse": 0.013012095354497433
+  },
+  {
+    "epoch": 418.0,
+    "train_coeff_mse": 0.05319294147193432,
+    "val_coeff_mse": 0.004754401743412018,
+    "val_std_relative_rmse": 0.019593985751271248
+  },
+  {
+    "epoch": 419.0,
+    "train_coeff_mse": 0.054862503272791706,
+    "val_coeff_mse": 0.0071036601439118385,
+    "val_std_relative_rmse": 0.023898540064692497
+  },
+  {
+    "epoch": 420.0,
+    "train_coeff_mse": 0.05399595604588588,
+    "val_coeff_mse": 0.002276047132909298,
+    "val_std_relative_rmse": 0.013653581030666828
+  },
+  {
+    "epoch": 421.0,
+    "train_coeff_mse": 0.054399648681283,
+    "val_coeff_mse": 0.002758430317044258,
+    "val_std_relative_rmse": 0.014995401725172997
+  },
+  {
+    "epoch": 422.0,
+    "train_coeff_mse": 0.05384400300681591,
+    "val_coeff_mse": 0.002651107031852007,
+    "val_std_relative_rmse": 0.01470746286213398
+  },
+  {
+    "epoch": 423.0,
+    "train_coeff_mse": 0.05515434220433235,
+    "val_coeff_mse": 0.003225872991606593,
+    "val_std_relative_rmse": 0.01618991605937481
+  },
+  {
+    "epoch": 424.0,
+    "train_coeff_mse": 0.05298775682846705,
+    "val_coeff_mse": 0.004249172285199165,
+    "val_std_relative_rmse": 0.018538111820816994
+  },
+  {
+    "epoch": 425.0,
+    "train_coeff_mse": 0.05316476865361134,
+    "val_coeff_mse": 0.004670553375035524,
+    "val_std_relative_rmse": 0.019422728568315506
+  },
+  {
+    "epoch": 426.0,
+    "train_coeff_mse": 0.05737593490630388,
+    "val_coeff_mse": 0.0014313068240880966,
+    "val_std_relative_rmse": 0.010913368314504623
+  },
+  {
+    "epoch": 427.0,
+    "train_coeff_mse": 0.05256254474322001,
+    "val_coeff_mse": 0.002982768230140209,
+    "val_std_relative_rmse": 0.015580111183226109
+  },
+  {
+    "epoch": 428.0,
+    "train_coeff_mse": 0.05409074481576681,
+    "val_coeff_mse": 0.0036125120241194963,
+    "val_std_relative_rmse": 0.017115063965320587
+  },
+  {
+    "epoch": 429.0,
+    "train_coeff_mse": 0.05396380089223385,
+    "val_coeff_mse": 0.0036280432250350714,
+    "val_std_relative_rmse": 0.017151176929473877
+  },
+  {
+    "epoch": 430.0,
+    "train_coeff_mse": 0.052584812976419926,
+    "val_coeff_mse": 0.0032517993822693825,
+    "val_std_relative_rmse": 0.016253596171736717
+  },
+  {
+    "epoch": 431.0,
+    "train_coeff_mse": 0.05385571221510569,
+    "val_coeff_mse": 0.0027776011265814304,
+    "val_std_relative_rmse": 0.015046259388327599
+  },
+  {
+    "epoch": 432.0,
+    "train_coeff_mse": 0.05359366163611412,
+    "val_coeff_mse": 0.0032670670188963413,
+    "val_std_relative_rmse": 0.01629098504781723
+  },
+  {
+    "epoch": 433.0,
+    "train_coeff_mse": 0.05426261946558952,
+    "val_coeff_mse": 0.003278010990470648,
+    "val_std_relative_rmse": 0.01631772704422474
+  },
+  {
+    "epoch": 434.0,
+    "train_coeff_mse": 0.052447966299951077,
+    "val_coeff_mse": 0.002209166996181011,
+    "val_std_relative_rmse": 0.013456987217068672
+  },
+  {
+    "epoch": 435.0,
+    "train_coeff_mse": 0.05151124391704798,
+    "val_coeff_mse": 0.0017326107481494546,
+    "val_std_relative_rmse": 0.011962982825934887
+  },
+  {
+    "epoch": 436.0,
+    "train_coeff_mse": 0.053829689820607506,
+    "val_coeff_mse": 0.004037921316921711,
+    "val_std_relative_rmse": 0.018078355118632317
+  },
+  {
+    "epoch": 437.0,
+    "train_coeff_mse": 0.054131324092547096,
+    "val_coeff_mse": 0.001985637005418539,
+    "val_std_relative_rmse": 0.012777989730238914
+  },
+  {
+    "epoch": 438.0,
+    "train_coeff_mse": 0.05211759638041258,
+    "val_coeff_mse": 0.0023959146346896887,
+    "val_std_relative_rmse": 0.013999022543430328
+  },
+  {
+    "epoch": 439.0,
+    "train_coeff_mse": 0.051482715643942356,
+    "val_coeff_mse": 0.0017775972373783588,
+    "val_std_relative_rmse": 0.012111893855035305
+  },
+  {
+    "epoch": 440.0,
+    "train_coeff_mse": 0.05221368931233883,
+    "val_coeff_mse": 0.0032724018674343824,
+    "val_std_relative_rmse": 0.016304027289152145
+  },
+  {
+    "epoch": 441.0,
+    "train_coeff_mse": 0.05148461398979028,
+    "val_coeff_mse": 0.0016607075231149793,
+    "val_std_relative_rmse": 0.011721044778823853
+  },
+  {
+    "epoch": 442.0,
+    "train_coeff_mse": 0.0522369584068656,
+    "val_coeff_mse": 0.002698655240237713,
+    "val_std_relative_rmse": 0.014835723675787449
+  },
+  {
+    "epoch": 443.0,
+    "train_coeff_mse": 0.05337398250897726,
+    "val_coeff_mse": 0.005311594344675541,
+    "val_std_relative_rmse": 0.02069607935845852
+  },
+  {
+    "epoch": 444.0,
+    "train_coeff_mse": 0.05389496280501286,
+    "val_coeff_mse": 0.0024846710730344057,
+    "val_std_relative_rmse": 0.014249421656131744
+  },
+  {
+    "epoch": 445.0,
+    "train_coeff_mse": 0.05237027257680893,
+    "val_coeff_mse": 0.0025553451851010323,
+    "val_std_relative_rmse": 0.014445694163441658
+  },
+  {
+    "epoch": 446.0,
+    "train_coeff_mse": 0.053048308938741684,
+    "val_coeff_mse": 0.0029932272154837847,
+    "val_std_relative_rmse": 0.015606844797730446
+  },
+  {
+    "epoch": 447.0,
+    "train_coeff_mse": 0.05115769741435846,
+    "val_coeff_mse": 0.0019310691859573126,
+    "val_std_relative_rmse": 0.012606678530573845
+  },
+  {
+    "epoch": 448.0,
+    "train_coeff_mse": 0.05213690952708324,
+    "val_coeff_mse": 0.004561056382954121,
+    "val_std_relative_rmse": 0.0191967710852623
+  },
+  {
+    "epoch": 449.0,
+    "train_coeff_mse": 0.052219451094667114,
+    "val_coeff_mse": 0.001768026384525001,
+    "val_std_relative_rmse": 0.012080369517207146
+  },
+  {
+    "epoch": 450.0,
+    "train_coeff_mse": 0.052917891492446266,
+    "val_coeff_mse": 0.0017673383699730039,
+    "val_std_relative_rmse": 0.012078099884092808
+  },
+  {
+    "epoch": 451.0,
+    "train_coeff_mse": 0.051436071594556175,
+    "val_coeff_mse": 0.004932810552418232,
+    "val_std_relative_rmse": 0.019953496754169464
+  },
+  {
+    "epoch": 452.0,
+    "train_coeff_mse": 0.05215216086556514,
+    "val_coeff_mse": 0.0013977494090795517,
+    "val_std_relative_rmse": 0.010790152475237846
+  },
+  {
+    "epoch": 453.0,
+    "train_coeff_mse": 0.05353706640501817,
+    "val_coeff_mse": 0.005306011997163296,
+    "val_std_relative_rmse": 0.020685330033302307
+  },
+  {
+    "epoch": 454.0,
+    "train_coeff_mse": 0.05590725690126419,
+    "val_coeff_mse": 0.003831474343314767,
+    "val_std_relative_rmse": 0.01761746220290661
+  },
+  {
+    "epoch": 455.0,
+    "train_coeff_mse": 0.052725729842980705,
+    "val_coeff_mse": 0.002994897309690714,
+    "val_std_relative_rmse": 0.015611103735864162
+  },
+  {
+    "epoch": 456.0,
+    "train_coeff_mse": 0.05184975483765205,
+    "val_coeff_mse": 0.002598569495603442,
+    "val_std_relative_rmse": 0.014564424753189087
+  },
+  {
+    "epoch": 457.0,
+    "train_coeff_mse": 0.05082868008563916,
+    "val_coeff_mse": 0.0014416576595976949,
+    "val_std_relative_rmse": 0.010951095260679722
+  },
+  {
+    "epoch": 458.0,
+    "train_coeff_mse": 0.053672232665121555,
+    "val_coeff_mse": 0.002315180841833353,
+    "val_std_relative_rmse": 0.013767309486865997
+  },
+  {
+    "epoch": 459.0,
+    "train_coeff_mse": 0.05260550913711389,
+    "val_coeff_mse": 0.005300363525748253,
+    "val_std_relative_rmse": 0.0206744447350502
+  },
+  {
+    "epoch": 460.0,
+    "train_coeff_mse": 0.05219170264899731,
+    "val_coeff_mse": 0.0017323343781754375,
+    "val_std_relative_rmse": 0.011962063610553741
+  },
+  {
+    "epoch": 461.0,
+    "train_coeff_mse": 0.050238427706062794,
+    "val_coeff_mse": 0.0022577804047614336,
+    "val_std_relative_rmse": 0.013600168749690056
+  },
+  {
+    "epoch": 462.0,
+    "train_coeff_mse": 0.05138916801661253,
+    "val_coeff_mse": 0.0017286429647356272,
+    "val_std_relative_rmse": 0.011949755251407623
+  },
+  {
+    "epoch": 463.0,
+    "train_coeff_mse": 0.05019342092176279,
+    "val_coeff_mse": 0.0021504913456737995,
+    "val_std_relative_rmse": 0.01328211184591055
+  },
+  {
+    "epoch": 464.0,
+    "train_coeff_mse": 0.05395104798177878,
+    "val_coeff_mse": 0.00531876040622592,
+    "val_std_relative_rmse": 0.020709868520498276
+  },
+  {
+    "epoch": 465.0,
+    "train_coeff_mse": 0.05075860240807136,
+    "val_coeff_mse": 0.0015925185289233923,
+    "val_std_relative_rmse": 0.011486897245049477
+  },
+  {
+    "epoch": 466.0,
+    "train_coeff_mse": 0.04992784901211659,
+    "val_coeff_mse": 0.001734345220029354,
+    "val_std_relative_rmse": 0.011968756094574928
+  },
+  {
+    "epoch": 467.0,
+    "train_coeff_mse": 0.05108130630105734,
+    "val_coeff_mse": 0.0020693240221589804,
+    "val_std_relative_rmse": 0.013036340475082397
+  },
+  {
+    "epoch": 468.0,
+    "train_coeff_mse": 0.05337996439387401,
+    "val_coeff_mse": 0.0015831830678507686,
+    "val_std_relative_rmse": 0.01145446952432394
+  },
+  {
+    "epoch": 469.0,
+    "train_coeff_mse": 0.05138124960164229,
+    "val_coeff_mse": 0.0025559882633388042,
+    "val_std_relative_rmse": 0.014447463676333427
+  },
+  {
+    "epoch": 470.0,
+    "train_coeff_mse": 0.04990642859290043,
+    "val_coeff_mse": 0.002692706650123,
+    "val_std_relative_rmse": 0.014819729141891003
+  },
+  {
+    "epoch": 471.0,
+    "train_coeff_mse": 0.05126025900244713,
+    "val_coeff_mse": 0.0021968891378492117,
+    "val_std_relative_rmse": 0.013420586474239826
+  },
+  {
+    "epoch": 472.0,
+    "train_coeff_mse": 0.055591304786503315,
+    "val_coeff_mse": 0.0039602722972631454,
+    "val_std_relative_rmse": 0.017906390130519867
+  },
+  {
+    "epoch": 473.0,
+    "train_coeff_mse": 0.05053665116429329,
+    "val_coeff_mse": 0.0030521657317876816,
+    "val_std_relative_rmse": 0.015756603330373764
+  },
+  {
+    "epoch": 474.0,
+    "train_coeff_mse": 0.051800254421929516,
+    "val_coeff_mse": 0.001373165287077427,
+    "val_std_relative_rmse": 0.010698984377086163
+  },
+  {
+    "epoch": 475.0,
+    "train_coeff_mse": 0.05346191550294558,
+    "val_coeff_mse": 0.00331452046521008,
+    "val_std_relative_rmse": 0.01640663854777813
+  },
+  {
+    "epoch": 476.0,
+    "train_coeff_mse": 0.051562262078126274,
+    "val_coeff_mse": 0.0018169601680710912,
+    "val_std_relative_rmse": 0.012240706942975521
+  },
+  {
+    "epoch": 477.0,
+    "train_coeff_mse": 0.05119618338843187,
+    "val_coeff_mse": 0.0017172348452731967,
+    "val_std_relative_rmse": 0.011911660432815552
+  },
+  {
+    "epoch": 478.0,
+    "train_coeff_mse": 0.05139982638259729,
+    "val_coeff_mse": 0.0016308024059981108,
+    "val_std_relative_rmse": 0.01161893829703331
+  },
+  {
+    "epoch": 479.0,
+    "train_coeff_mse": 0.05180114787071943,
+    "val_coeff_mse": 0.0029191093053668737,
+    "val_std_relative_rmse": 0.015416453592479229
+  },
+  {
+    "epoch": 480.0,
+    "train_coeff_mse": 0.050981968020399414,
+    "val_coeff_mse": 0.002761565148830414,
+    "val_std_relative_rmse": 0.015003729611635208
+  },
+  {
+    "epoch": 481.0,
+    "train_coeff_mse": 0.0516609608506163,
+    "val_coeff_mse": 0.0019983688835054636,
+    "val_std_relative_rmse": 0.012817629612982273
+  },
+  {
+    "epoch": 482.0,
+    "train_coeff_mse": 0.050885358825325966,
+    "val_coeff_mse": 0.001876804162748158,
+    "val_std_relative_rmse": 0.01243398617953062
+  },
+  {
+    "epoch": 483.0,
+    "train_coeff_mse": 0.05200045959403118,
+    "val_coeff_mse": 0.0035333523992449045,
+    "val_std_relative_rmse": 0.016929762437939644
+  },
+  {
+    "epoch": 484.0,
+    "train_coeff_mse": 0.052447074092924595,
+    "val_coeff_mse": 0.0028960658237338066,
+    "val_std_relative_rmse": 0.015356778167188168
+  },
+  {
+    "epoch": 485.0,
+    "train_coeff_mse": 0.051403407317896686,
+    "val_coeff_mse": 0.0018464321037754416,
+    "val_std_relative_rmse": 0.01233627088367939
+  },
+  {
+    "epoch": 486.0,
+    "train_coeff_mse": 0.05203384471436342,
+    "val_coeff_mse": 0.0015769823221489787,
+    "val_std_relative_rmse": 0.011432881467044353
+  },
+  {
+    "epoch": 487.0,
+    "train_coeff_mse": 0.051809052315851055,
+    "val_coeff_mse": 0.0011887927539646626,
+    "val_std_relative_rmse": 0.009988758713006973
+  },
+  {
+    "epoch": 488.0,
+    "train_coeff_mse": 0.050882538159688316,
+    "val_coeff_mse": 0.0016425232170149684,
+    "val_std_relative_rmse": 0.011659061536192894
+  },
+  {
+    "epoch": 489.0,
+    "train_coeff_mse": 0.05020723771303892,
+    "val_coeff_mse": 0.002424501348286867,
+    "val_std_relative_rmse": 0.014080163091421127
+  },
+  {
+    "epoch": 490.0,
+    "train_coeff_mse": 0.052768527219692864,
+    "val_coeff_mse": 0.002201290801167488,
+    "val_std_relative_rmse": 0.013433640822768211
+  },
+  {
+    "epoch": 491.0,
+    "train_coeff_mse": 0.05158550820002953,
+    "val_coeff_mse": 0.0037221855018287897,
+    "val_std_relative_rmse": 0.017368515953421593
+  },
+  {
+    "epoch": 492.0,
+    "train_coeff_mse": 0.049813458075126014,
+    "val_coeff_mse": 0.005490946117788553,
+    "val_std_relative_rmse": 0.02103855460882187
+  },
+  {
+    "epoch": 493.0,
+    "train_coeff_mse": 0.052933609733978905,
+    "val_coeff_mse": 0.0038401875644922256,
+    "val_std_relative_rmse": 0.017637154087424278
+  },
+  {
+    "epoch": 494.0,
+    "train_coeff_mse": 0.05100024305284023,
+    "val_coeff_mse": 0.004234487656503916,
+    "val_std_relative_rmse": 0.018506525084376335
+  },
+  {
+    "epoch": 495.0,
+    "train_coeff_mse": 0.05154394544661045,
+    "val_coeff_mse": 0.0016132978489622474,
+    "val_std_relative_rmse": 0.011558754369616508
+  },
+  {
+    "epoch": 496.0,
+    "train_coeff_mse": 0.05256414941201607,
+    "val_coeff_mse": 0.003111426718533039,
+    "val_std_relative_rmse": 0.015905754640698433
+  },
+  {
+    "epoch": 497.0,
+    "train_coeff_mse": 0.052519056014716625,
+    "val_coeff_mse": 0.004282269161194563,
+    "val_std_relative_rmse": 0.018609121441841125
+  },
+  {
+    "epoch": 498.0,
+    "train_coeff_mse": 0.05282973125576973,
+    "val_coeff_mse": 0.0012179735349491239,
+    "val_std_relative_rmse": 0.010104489512741566
+  },
+  {
+    "epoch": 499.0,
+    "train_coeff_mse": 0.0508888146529595,
+    "val_coeff_mse": 0.0025626197457313538,
+    "val_std_relative_rmse": 0.014465738087892532
+  },
+  {
+    "epoch": 500.0,
+    "train_coeff_mse": 0.050714888609945774,
+    "val_coeff_mse": 0.0022620062809437513,
+    "val_std_relative_rmse": 0.013612540438771248
+  },
+  {
+    "epoch": 501.0,
+    "train_coeff_mse": 0.05224360556652149,
+    "val_coeff_mse": 0.0021095501724630594,
+    "val_std_relative_rmse": 0.013158723711967468
+  },
+  {
+    "epoch": 502.0,
+    "train_coeff_mse": 0.05096190267552932,
+    "val_coeff_mse": 0.0036147162318229675,
+    "val_std_relative_rmse": 0.01712019369006157
+  },
+  {
+    "epoch": 503.0,
+    "train_coeff_mse": 0.052025509998202324,
+    "val_coeff_mse": 0.0017060653772205114,
+    "val_std_relative_rmse": 0.011874240823090076
+  },
+  {
+    "epoch": 504.0,
+    "train_coeff_mse": 0.05223196496566137,
+    "val_coeff_mse": 0.0013496344909071922,
+    "val_std_relative_rmse": 0.010610987432301044
+  },
+  {
+    "epoch": 505.0,
+    "train_coeff_mse": 0.053195370361208916,
+    "val_coeff_mse": 0.0036462931893765926,
+    "val_std_relative_rmse": 0.017193520441651344
+  },
+  {
+    "epoch": 506.0,
+    "train_coeff_mse": 0.053170641573766865,
+    "val_coeff_mse": 0.0023076236248016357,
+    "val_std_relative_rmse": 0.013745424337685108
+  },
+  {
+    "epoch": 507.0,
+    "train_coeff_mse": 0.0516889983167251,
+    "val_coeff_mse": 0.004726130980998278,
+    "val_std_relative_rmse": 0.019536413252353668
+  },
+  {
+    "epoch": 508.0,
+    "train_coeff_mse": 0.051774951008458935,
+    "val_coeff_mse": 0.003666992299258709,
+    "val_std_relative_rmse": 0.01724143512547016
+  },
+  {
+    "epoch": 509.0,
+    "train_coeff_mse": 0.05058444136132797,
+    "val_coeff_mse": 0.0014992003561928868,
+    "val_std_relative_rmse": 0.011158499866724014
+  },
+  {
+    "epoch": 510.0,
+    "train_coeff_mse": 0.05085440818220377,
+    "val_coeff_mse": 0.002961748745292425,
+    "val_std_relative_rmse": 0.015526270493865013
+  },
+  {
+    "epoch": 511.0,
+    "train_coeff_mse": 0.052131793151299156,
+    "val_coeff_mse": 0.007081982679665089,
+    "val_std_relative_rmse": 0.02386236935853958
+  },
+  {
+    "epoch": 512.0,
+    "train_coeff_mse": 0.05369259882718325,
+    "val_coeff_mse": 0.0016164288390427828,
+    "val_std_relative_rmse": 0.011569540947675705
+  },
+  {
+    "epoch": 513.0,
+    "train_coeff_mse": 0.05248980472485224,
+    "val_coeff_mse": 0.0014086542651057243,
+    "val_std_relative_rmse": 0.010830344632267952
+  },
+  {
+    "epoch": 514.0,
+    "train_coeff_mse": 0.0512591740116477,
+    "val_coeff_mse": 0.0018691656878218055,
+    "val_std_relative_rmse": 0.012409484013915062
+  },
+  {
+    "epoch": 515.0,
+    "train_coeff_mse": 0.050108453879753746,
+    "val_coeff_mse": 0.0016926273237913847,
+    "val_std_relative_rmse": 0.011829058639705181
+  },
+  {
+    "epoch": 516.0,
+    "train_coeff_mse": 0.04912584895888964,
+    "val_coeff_mse": 0.002738803857937455,
+    "val_std_relative_rmse": 0.014943154528737068
+  },
+  {
+    "epoch": 517.0,
+    "train_coeff_mse": 0.04846598425259193,
+    "val_coeff_mse": 0.0015647325199097395,
+    "val_std_relative_rmse": 0.011390101164579391
+  },
+  {
+    "epoch": 518.0,
+    "train_coeff_mse": 0.049631912571688495,
+    "val_coeff_mse": 0.0023644608445465565,
+    "val_std_relative_rmse": 0.01390920951962471
+  },
+  {
+    "epoch": 519.0,
+    "train_coeff_mse": 0.05198523371169964,
+    "val_coeff_mse": 0.0025011629331856966,
+    "val_std_relative_rmse": 0.014295457862317562
+  },
+  {
+    "epoch": 520.0,
+    "train_coeff_mse": 0.04857663499812285,
+    "val_coeff_mse": 0.0013456713641062379,
+    "val_std_relative_rmse": 0.010596092790365219
+  },
+  {
+    "epoch": 521.0,
+    "train_coeff_mse": 0.05112774142374595,
+    "val_coeff_mse": 0.0018761343089863658,
+    "val_std_relative_rmse": 0.012431835755705833
+  },
+  {
+    "epoch": 522.0,
+    "train_coeff_mse": 0.052256811099747814,
+    "val_coeff_mse": 0.002240729285404086,
+    "val_std_relative_rmse": 0.013550122268497944
+  },
+  {
+    "epoch": 523.0,
+    "train_coeff_mse": 0.05086512739459673,
+    "val_coeff_mse": 0.0017301940824836493,
+    "val_std_relative_rmse": 0.011954931542277336
+  },
+  {
+    "epoch": 524.0,
+    "train_coeff_mse": 0.05043618536243836,
+    "val_coeff_mse": 0.0023994187358766794,
+    "val_std_relative_rmse": 0.014008991420269012
+  },
+  {
+    "epoch": 525.0,
+    "train_coeff_mse": 0.048812539937595524,
+    "val_coeff_mse": 0.0030765060801059008,
+    "val_std_relative_rmse": 0.01581803523004055
+  },
+  {
+    "epoch": 526.0,
+    "train_coeff_mse": 0.04994126160939535,
+    "val_coeff_mse": 0.002656158758327365,
+    "val_std_relative_rmse": 0.014721140265464783
+  },
+  {
+    "epoch": 527.0,
+    "train_coeff_mse": 0.05092820773522059,
+    "val_coeff_mse": 0.0030608917586505413,
+    "val_std_relative_rmse": 0.01577865146100521
+  },
+  {
+    "epoch": 528.0,
+    "train_coeff_mse": 0.051394980090359844,
+    "val_coeff_mse": 0.004171696957200766,
+    "val_std_relative_rmse": 0.018370836973190308
+  },
+  {
+    "epoch": 529.0,
+    "train_coeff_mse": 0.051966650101045765,
+    "val_coeff_mse": 0.004720194730907679,
+    "val_std_relative_rmse": 0.019524293020367622
+  },
+  {
+    "epoch": 530.0,
+    "train_coeff_mse": 0.049737802085777126,
+    "val_coeff_mse": 0.0016218400560319424,
+    "val_std_relative_rmse": 0.011588161811232567
+  },
+  {
+    "epoch": 531.0,
+    "train_coeff_mse": 0.05030663094172875,
+    "val_coeff_mse": 0.001887591788545251,
+    "val_std_relative_rmse": 0.012468505650758743
+  },
+  {
+    "epoch": 532.0,
+    "train_coeff_mse": 0.05031320142249266,
+    "val_coeff_mse": 0.0030753083992749453,
+    "val_std_relative_rmse": 0.015815021470189095
+  },
+  {
+    "epoch": 533.0,
+    "train_coeff_mse": 0.049220393101374306,
+    "val_coeff_mse": 0.0019416913855820894,
+    "val_std_relative_rmse": 0.01264021173119545
+  },
+  {
+    "epoch": 534.0,
+    "train_coeff_mse": 0.05141235267122587,
+    "val_coeff_mse": 0.0018810236360877752,
+    "val_std_relative_rmse": 0.012447500601410866
+  },
+  {
+    "epoch": 535.0,
+    "train_coeff_mse": 0.050380121606091656,
+    "val_coeff_mse": 0.001744215958751738,
+    "val_std_relative_rmse": 0.012001575902104378
+  },
+  {
+    "epoch": 536.0,
+    "train_coeff_mse": 0.0501324109112223,
+    "val_coeff_mse": 0.003115081461146474,
+    "val_std_relative_rmse": 0.015914911404252052
+  },
+  {
+    "epoch": 537.0,
+    "train_coeff_mse": 0.05041318635145823,
+    "val_coeff_mse": 0.0016142763197422028,
+    "val_std_relative_rmse": 0.011562126688659191
+  },
+  {
+    "epoch": 538.0,
+    "train_coeff_mse": 0.05188163338849942,
+    "val_coeff_mse": 0.0036498364061117172,
+    "val_std_relative_rmse": 0.017201729118824005
+  },
+  {
+    "epoch": 539.0,
+    "train_coeff_mse": 0.04912287648767233,
+    "val_coeff_mse": 0.0024516405537724495,
+    "val_std_relative_rmse": 0.014156755991280079
+  },
+  {
+    "epoch": 540.0,
+    "train_coeff_mse": 0.05191276532908281,
+    "val_coeff_mse": 0.0013931689318269491,
+    "val_std_relative_rmse": 0.010773221030831337
+  },
+  {
+    "epoch": 541.0,
+    "train_coeff_mse": 0.04819049717237552,
+    "val_coeff_mse": 0.0019273292273283005,
+    "val_std_relative_rmse": 0.012594858184456825
+  },
+  {
+    "epoch": 542.0,
+    "train_coeff_mse": 0.05123379143575827,
+    "val_coeff_mse": 0.001447205664590001,
+    "val_std_relative_rmse": 0.01097126491367817
+  },
+  {
+    "epoch": 543.0,
+    "train_coeff_mse": 0.05003720335662365,
+    "val_coeff_mse": 0.001809546840377152,
+    "val_std_relative_rmse": 0.012216555885970592
+  },
+  {
+    "epoch": 544.0,
+    "train_coeff_mse": 0.05002512286106745,
+    "val_coeff_mse": 0.0023447212297469378,
+    "val_std_relative_rmse": 0.013852549716830254
+  },
+  {
+    "epoch": 545.0,
+    "train_coeff_mse": 0.050487665459513664,
+    "val_coeff_mse": 0.004473106004297733,
+    "val_std_relative_rmse": 0.019013354554772377
+  },
+  {
+    "epoch": 546.0,
+    "train_coeff_mse": 0.05054773731778065,
+    "val_coeff_mse": 0.0018663748633116484,
+    "val_std_relative_rmse": 0.012400521896779537
+  },
+  {
+    "epoch": 547.0,
+    "train_coeff_mse": 0.050077106493214764,
+    "val_coeff_mse": 0.0015011768555268645,
+    "val_std_relative_rmse": 0.011165558360517025
+  },
+  {
+    "epoch": 548.0,
+    "train_coeff_mse": 0.04789163979391257,
+    "val_coeff_mse": 0.0015847962349653244,
+    "val_std_relative_rmse": 0.0114600770175457
+  },
+  {
+    "epoch": 549.0,
+    "train_coeff_mse": 0.05115885225435098,
+    "val_coeff_mse": 0.0015396602684631944,
+    "val_std_relative_rmse": 0.011302062310278416
+  },
+  {
+    "epoch": 550.0,
+    "train_coeff_mse": 0.04919440609713396,
+    "val_coeff_mse": 0.003870328888297081,
+    "val_std_relative_rmse": 0.01770511269569397
+  },
+  {
+    "epoch": 551.0,
+    "train_coeff_mse": 0.04961774591356516,
+    "val_coeff_mse": 0.002404077211394906,
+    "val_std_relative_rmse": 0.01402224786579609
+  },
+  {
+    "epoch": 552.0,
+    "train_coeff_mse": 0.04912760388106108,
+    "val_coeff_mse": 0.00167957809753716,
+    "val_std_relative_rmse": 0.011785026639699936
+  },
+  {
+    "epoch": 553.0,
+    "train_coeff_mse": 0.04868208213398854,
+    "val_coeff_mse": 0.0019266627496108413,
+    "val_std_relative_rmse": 0.012592751532793045
+  },
+  {
+    "epoch": 554.0,
+    "train_coeff_mse": 0.04962937720119953,
+    "val_coeff_mse": 0.0019163858378306031,
+    "val_std_relative_rmse": 0.01256018877029419
+  },
+  {
+    "epoch": 555.0,
+    "train_coeff_mse": 0.04827736628552278,
+    "val_coeff_mse": 0.0016273432411253452,
+    "val_std_relative_rmse": 0.011607070453464985
+  },
+  {
+    "epoch": 556.0,
+    "train_coeff_mse": 0.05174644353489081,
+    "val_coeff_mse": 0.0022692782804369926,
+    "val_std_relative_rmse": 0.013633815571665764
+  },
+  {
+    "epoch": 557.0,
+    "train_coeff_mse": 0.049300460455318294,
+    "val_coeff_mse": 0.0021487469784915447,
+    "val_std_relative_rmse": 0.013276888057589531
+  },
+  {
+    "epoch": 558.0,
+    "train_coeff_mse": 0.05149014635632435,
+    "val_coeff_mse": 0.004633598495274782,
+    "val_std_relative_rmse": 0.01934676058590412
+  },
+  {
+    "epoch": 559.0,
+    "train_coeff_mse": 0.05262407443175713,
+    "val_coeff_mse": 0.002527151955291629,
+    "val_std_relative_rmse": 0.014367721043527126
+  },
+  {
+    "epoch": 560.0,
+    "train_coeff_mse": 0.05037224572151899,
+    "val_coeff_mse": 0.00234406441450119,
+    "val_std_relative_rmse": 0.013850651681423187
+  },
+  {
+    "epoch": 561.0,
+    "train_coeff_mse": 0.05042959190905094,
+    "val_coeff_mse": 0.004556269850581884,
+    "val_std_relative_rmse": 0.019186843186616898
+  },
+  {
+    "epoch": 562.0,
+    "train_coeff_mse": 0.04957445648809274,
+    "val_coeff_mse": 0.0031518081668764353,
+    "val_std_relative_rmse": 0.0160065945237875
+  },
+  {
+    "epoch": 563.0,
+    "train_coeff_mse": 0.050836824191113315,
+    "val_coeff_mse": 0.002498503541573882,
+    "val_std_relative_rmse": 0.014288042671978474
+  },
+  {
+    "epoch": 564.0,
+    "train_coeff_mse": 0.048060886561870575,
+    "val_coeff_mse": 0.0027087265625596046,
+    "val_std_relative_rmse": 0.014862745068967342
+  },
+  {
+    "epoch": 565.0,
+    "train_coeff_mse": 0.04951029301931461,
+    "val_coeff_mse": 0.0014656527200713754,
+    "val_std_relative_rmse": 0.011038060300052166
+  },
+  {
+    "epoch": 566.0,
+    "train_coeff_mse": 0.04995994300891956,
+    "val_coeff_mse": 0.0024469629861414433,
+    "val_std_relative_rmse": 0.014143578708171844
+  },
+  {
+    "epoch": 567.0,
+    "train_coeff_mse": 0.05004843013981978,
+    "val_coeff_mse": 0.0024880184791982174,
+    "val_std_relative_rmse": 0.01425877120345831
+  },
+  {
+    "epoch": 568.0,
+    "train_coeff_mse": 0.04790000058710575,
+    "val_coeff_mse": 0.0023735705763101578,
+    "val_std_relative_rmse": 0.01393528375774622
+  },
+  {
+    "epoch": 569.0,
+    "train_coeff_mse": 0.05084110703319311,
+    "val_coeff_mse": 0.002045017434284091,
+    "val_std_relative_rmse": 0.01296183280646801
+  },
+  {
+    "epoch": 570.0,
+    "train_coeff_mse": 0.052784716710448265,
+    "val_coeff_mse": 0.003763238899409771,
+    "val_std_relative_rmse": 0.01746244914829731
+  },
+  {
+    "epoch": 571.0,
+    "train_coeff_mse": 0.05055802936355273,
+    "val_coeff_mse": 0.0018052016384899616,
+    "val_std_relative_rmse": 0.012202370911836624
+  },
+  {
+    "epoch": 572.0,
+    "train_coeff_mse": 0.0529835137228171,
+    "val_coeff_mse": 0.0027304107788950205,
+    "val_std_relative_rmse": 0.014920768328011036
+  },
+  {
+    "epoch": 573.0,
+    "train_coeff_mse": 0.0515129038443168,
+    "val_coeff_mse": 0.0022582474630326033,
+    "val_std_relative_rmse": 0.013601543381810188
+  },
+  {
+    "epoch": 574.0,
+    "train_coeff_mse": 0.05126706976443529,
+    "val_coeff_mse": 0.0015959441661834717,
+    "val_std_relative_rmse": 0.011498777195811272
+  },
+  {
+    "epoch": 575.0,
+    "train_coeff_mse": 0.04880470378945271,
+    "val_coeff_mse": 0.002109152264893055,
+    "val_std_relative_rmse": 0.013157512992620468
+  },
+  {
+    "epoch": 576.0,
+    "train_coeff_mse": 0.05148463665197293,
+    "val_coeff_mse": 0.002589331939816475,
+    "val_std_relative_rmse": 0.014539129100739956
+  },
+  {
+    "epoch": 577.0,
+    "train_coeff_mse": 0.0483601630354921,
+    "val_coeff_mse": 0.0027386904694139957,
+    "val_std_relative_rmse": 0.014942857436835766
+  },
+  {
+    "epoch": 578.0,
+    "train_coeff_mse": 0.04842924512922764,
+    "val_coeff_mse": 0.002235549269244075,
+    "val_std_relative_rmse": 0.013534880243241787
+  },
+  {
+    "epoch": 579.0,
+    "train_coeff_mse": 0.0503900358453393,
+    "val_coeff_mse": 0.0036354169715195894,
+    "val_std_relative_rmse": 0.017168309539556503
+  },
+  {
+    "epoch": 580.0,
+    "train_coeff_mse": 0.053703393787145615,
+    "val_coeff_mse": 0.002908303402364254,
+    "val_std_relative_rmse": 0.015388497151434422
+  },
+  {
+    "epoch": 581.0,
+    "train_coeff_mse": 0.04985181832065185,
+    "val_coeff_mse": 0.0028982895892113447,
+    "val_std_relative_rmse": 0.015362543985247612
+  },
+  {
+    "epoch": 582.0,
+    "train_coeff_mse": 0.05326236008356015,
+    "val_coeff_mse": 0.003345186123624444,
+    "val_std_relative_rmse": 0.016480952501296997
+  },
+  {
+    "epoch": 583.0,
+    "train_coeff_mse": 0.05125358079870542,
+    "val_coeff_mse": 0.0040826257318258286,
+    "val_std_relative_rmse": 0.018176620826125145
+  },
+  {
+    "epoch": 584.0,
+    "train_coeff_mse": 0.05056985467672348,
+    "val_coeff_mse": 0.0024832768831402063,
+    "val_std_relative_rmse": 0.014245523139834404
+  },
+  {
+    "epoch": 585.0,
+    "train_coeff_mse": 0.049222334288060665,
+    "val_coeff_mse": 0.0045134141109883785,
+    "val_std_relative_rmse": 0.01909763365983963
+  },
+  {
+    "epoch": 586.0,
+    "train_coeff_mse": 0.04824643147488435,
+    "val_coeff_mse": 0.002396821975708008,
+    "val_std_relative_rmse": 0.014001608826220036
+  },
+  {
+    "epoch": 587.0,
+    "train_coeff_mse": 0.049795252891878285,
+    "val_coeff_mse": 0.004145825747400522,
+    "val_std_relative_rmse": 0.01831463724374771
+  },
+  {
+    "epoch": 588.0,
+    "train_coeff_mse": 0.051441275514662266,
+    "val_coeff_mse": 0.00172057980671525,
+    "val_std_relative_rmse": 0.011922845616936684
+  },
+  {
+    "epoch": 589.0,
+    "train_coeff_mse": 0.04969379864633083,
+    "val_coeff_mse": 0.0032336730509996414,
+    "val_std_relative_rmse": 0.016209108754992485
+  },
+  {
+    "epoch": 590.0,
+    "train_coeff_mse": 0.04937541609009107,
+    "val_coeff_mse": 0.0020107871387153864,
+    "val_std_relative_rmse": 0.01285618171095848
+  },
+  {
+    "epoch": 591.0,
+    "train_coeff_mse": 0.053429995042582355,
+    "val_coeff_mse": 0.002268447307869792,
+    "val_std_relative_rmse": 0.013631380163133144
+  },
+  {
+    "epoch": 592.0,
+    "train_coeff_mse": 0.05023909670611223,
+    "val_coeff_mse": 0.003713728627189994,
+    "val_std_relative_rmse": 0.017349105328321457
+  },
+  {
+    "epoch": 593.0,
+    "train_coeff_mse": 0.05023441060135762,
+    "val_coeff_mse": 0.001618333044461906,
+    "val_std_relative_rmse": 0.011576101183891296
+  },
+  {
+    "epoch": 594.0,
+    "train_coeff_mse": 0.048848338425159454,
+    "val_coeff_mse": 0.0013436585431918502,
+    "val_std_relative_rmse": 0.01058852206915617
+  },
+  {
+    "epoch": 595.0,
+    "train_coeff_mse": 0.050514693992833294,
+    "val_coeff_mse": 0.003043640637770295,
+    "val_std_relative_rmse": 0.015735024586319923
+  },
+  {
+    "epoch": 596.0,
+    "train_coeff_mse": 0.05011012560377518,
+    "val_coeff_mse": 0.001714792917482555,
+    "val_std_relative_rmse": 0.01190348993986845
+  },
+  {
+    "epoch": 597.0,
+    "train_coeff_mse": 0.04872950228552023,
+    "val_coeff_mse": 0.0044614048674702644,
+    "val_std_relative_rmse": 0.01898881234228611
+  },
+  {
+    "epoch": 598.0,
+    "train_coeff_mse": 0.04993763007223606,
+    "val_coeff_mse": 0.0018587536178529263,
+    "val_std_relative_rmse": 0.01237600576132536
+  },
+  {
+    "epoch": 599.0,
+    "train_coeff_mse": 0.050656960966686405,
+    "val_coeff_mse": 0.0019055652664974332,
+    "val_std_relative_rmse": 0.012525816448032856
+  },
+  {
+    "epoch": 600.0,
+    "train_coeff_mse": 0.04763340763747692,
+    "val_coeff_mse": 0.001608993741683662,
+    "val_std_relative_rmse": 0.011543910019099712
+  }
+]
