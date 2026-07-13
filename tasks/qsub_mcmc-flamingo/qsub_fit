@@ -1,15 +1,15 @@
 #!/bin/bash
 #PBS -N mcmc-sim
-#PBS -l nodes=1:ppn=16
-#PBS -l mem=48gb
-#PBS -q small
+#PBS -l nodes=1:ppn=36
+#PBS -l mem=120gb
+#PBS -q normal
 #PBS -j oe
 #PBS -o /home/shuren/Code/vel2pt/tasks/qsub_mcmc-flamingo/qsub_fit.log
 #PBS -t 0-14%15
 
 export PATH=$PATH:/opt/anaconda-mamba/envs/mamba-python3/bin/
 
-cpus_per_task=16
+cpus_per_task=36
 export OMP_NUM_THREADS=${cpus_per_task}
 export OPENBLAS_NUM_THREADS=${cpus_per_task}
 export MKL_NUM_THREADS=${cpus_per_task}

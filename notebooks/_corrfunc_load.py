@@ -5,6 +5,7 @@ from scipy.special import legendre
 PathCurrent = os.path.dirname(os.path.abspath(__file__))
 
 
+
 class ToMultipole:
     def __init__(self, Nmu, mumin=-1, mumax=1):
         dmu = (mumax - mumin) /Nmu
@@ -12,14 +13,17 @@ class ToMultipole:
         fac_range = 2. / (mumax - mumin)
         self.to_xi_ell = lambda xi_2d, ell : \
                     (xi_2d*legendre(ell)(mus)).sum(-1) *dmu *(2*ell+1) *0.5 * fac_range
+        self.mus = mus
+
     def __call__(self, xi_2d, ell=2):
         if isinstance(ell, int):
             return self.to_xi_ell(xi_2d, ell=ell)
         elif np.iterable(ell):
-            return np.array( [ self.to_xi_ell(xi_2d, ell=ell_i) for ell_i in ell ] )
+            return np.array( [ self.to_xi_ell(xi_2d, ell=l) for l in ell ] )
         else:
             return None
-    def mus(Nmu, mumin=-1, mumax=1) : 
+    
+    def get_mus(Nmu, mumin=-1, mumax=1) : 
         return np.linspace(mumin, mumax, Nmu+1)[:-1] + 0.5*(mumax - mumin) /Nmu
 
 
@@ -66,27 +70,23 @@ class _Header:
 
 
 class ReadResult_gv(_Header):
-    def __init__(self, NJK ):
+    def __init__(self, 
+            NJK = 20**2, 
+            zbin = None, 
+            ):
         super().__init__()
         path0, zranges = self.path0, self.zranges
+        if isinstance(zbin, int):
+            zranges = zranges[zbin:zbin+1]
+        self._zbin = zbin
         
         outs_gu, subs_gu = [ ], [ ]
-        outs_gu_l0, subs_gu_l0 = [ ], [ ]
-        outs_gu_l1, subs_gu_l1 = [ ], [ ]
-        outs_gu_l2, subs_gu_l2 = [ ], [ ]
-        outs_gu_l3, subs_gu_l3 = [ ], [ ]
-
-        outs_uu_l0, subs_uu_l0 = [ ], [ ]
-        outs_uu_l1, subs_uu_l1 = [ ], [ ]
-        outs_uu_l2, subs_uu_l2 = [ ], [ ]
-        outs_uu_l3, subs_uu_l3 = [ ], [ ]
-
-        outs_gg_l0, subs_gg_l0 = [ ], [ ]
-        outs_gg_l1, subs_gg_l1 = [ ], [ ]
-        outs_gg_l2, subs_gg_l2 = [ ], [ ]
-        outs_gg_l4, subs_gg_l4 = [ ], [ ]
-
+        outs_gg_ells, subs_gg_ells = [ ], [ ]
+        outs_gu_ells, subs_gu_ells = [ ], [ ]
+        outs_uu_ells, subs_uu_ells = [ ], [ ]
         npairs_gu, npairs_uu, npairs_gg = [ ], [ ], [ ]
+        ells = [ 0, 1, 2, 3, ]
+        self._loads = [ ]
 
         for zrange in zranges:
             ## load `gg` and `gv` results
@@ -96,97 +96,91 @@ class ReadResult_gv(_Header):
             loads_gv = np.load( path0 + f"MGS_pv/MGS-PV-corrfunc-Dsmu_zrange-{zstr}.npy", allow_pickle=True )[()]
             
             ## `gg` corrfunc
-            outs_gg_l0.append( loads_gg["gg-1d"] )
-            subs_gg_l0.append( loads_gg["gg-1d-JKsamples"] )
-
-            Nr = len(loads_gg["config"]["binfile"]) - 1
+            Nr  = len(loads_gg["config"]["binfile"]) - 1
             Nmu = loads_gg["config"]["nmu_bins"]
             to_xi_ell = ToMultipole(Nmu, 0, 1, )
 
             gg2d  = loads_gg['gg-2d'].reshape(Nr, Nmu)
             gg2ds = loads_gg['gg-2d-JKsamples'].reshape(-1, Nr, Nmu)
-            outs_gg_l1.append( to_xi_ell(gg2d , ell=1 ) )
-            subs_gg_l1.append( to_xi_ell(gg2ds, ell=1 ) )
-            outs_gg_l2.append( to_xi_ell(gg2d , ell=2 ) )
-            subs_gg_l2.append( to_xi_ell(gg2ds, ell=2 ) )
-            outs_gg_l4.append( to_xi_ell(gg2d , ell=4 ) )
-            subs_gg_l4.append( to_xi_ell(gg2ds, ell=4 ) )
-
-            npairs_gg.append( loads_gg['gg-DD']["npairs"].reshape(-1, Nr, loads_gg["config"]["nmu_bins"]) )
+            outs_gg_ells.append( to_xi_ell(gg2d , ell=ells) )
+            subs_gg_ells.append( to_xi_ell(gg2ds, ell=ells) )
+            npairs_gg.append( 
+                loads_gg['gg-DD']["npairs"].reshape(-1, Nr, Nmu) 
+            )
 
             ## `gv` corrfunc
-            to_xi_ell = ToMultipole(loads_gv["config"]["nmubins"], -1, 1, )
+            Nmu_u = loads_gv["config"]["nmubins"]
+            to_xi_ell = ToMultipole( Nmu_u, -1, 1, )
             gu2d  = loads_gv["full_data"]["gu"]#.reshape(Nr, Nmu)
             gu2ds = loads_gv["gu" ]#.reshape(-1, Nr, Nmu)
-            outs_gu.append( gu2d ); subs_gu.append( gu2ds )
-            outs_gu_l0.append( to_xi_ell(gu2d , ell=0 ) )
-            subs_gu_l0.append( to_xi_ell(gu2ds, ell=0 ) )
-            outs_gu_l1.append( to_xi_ell(gu2d , ell=1 ) )
-            subs_gu_l1.append( to_xi_ell(gu2ds, ell=1 ) )
-            outs_gu_l2.append( to_xi_ell(gu2d , ell=2 ) )
-            subs_gu_l2.append( to_xi_ell(gu2ds, ell=2 ) )
-            outs_gu_l3.append( to_xi_ell(gu2d , ell=3 ) )
-            subs_gu_l3.append( to_xi_ell(gu2ds, ell=3 ) )
+            outs_gu_ells.append( to_xi_ell(gu2d , ell=ells) )
+            subs_gu_ells.append( to_xi_ell(gu2ds, ell=ells) )
+            outs_gu.append( gu2d  )
+            subs_gu.append( gu2ds )
 
             uu2d  = loads_gv["full_data"]["uu"]#.reshape(Nr, Nmu)
             uu2ds = loads_gv["uu"]#.reshape(-1, Nr, Nmu)
-            outs_uu_l0.append( to_xi_ell(uu2d , ell=0 ) )
-            subs_uu_l0.append( to_xi_ell(uu2ds, ell=0 ) )
-            outs_uu_l1.append( to_xi_ell(uu2d , ell=1 ) )
-            subs_uu_l1.append( to_xi_ell(uu2ds, ell=1 ) )
-            outs_uu_l2.append( to_xi_ell(uu2d , ell=2 ) )
-            subs_uu_l2.append( to_xi_ell(uu2ds, ell=2 ) )
-            outs_uu_l3.append( to_xi_ell(uu2d , ell=3 ) )
-            subs_uu_l3.append( to_xi_ell(uu2ds, ell=3 ) )
+            outs_uu_ells.append( to_xi_ell(uu2d , ell=ells) )
+            subs_uu_ells.append( to_xi_ell(uu2ds, ell=ells) )
 
-            npairs_gu.append( loads_gv["full_data"]["DV1"]["npairs"].reshape(-1, Nr, loads_gv["config"]["nmubins"]) )
-            npairs_uu.append( loads_gv["full_data"]["VV1"]["npairs"].reshape(-1, Nr, loads_gv["config"]["nmubins"]) )
+            npairs_gu.append( loads_gv["full_data"]["DV1"]["npairs"].reshape(-1, Nr, Nmu_u) )
+            npairs_uu.append( loads_gv["full_data"]["VV1"]["npairs"].reshape(-1, Nr, Nmu_u) )
+            self._loads.append({
+                "gg" : loads_gg, "gu" : loads_gv, 
+            })
             
 
-        outs_gu_l0, subs_gu_l0, outs_gu_l1, subs_gu_l1, outs_gu_l2, subs_gu_l2, outs_gu_l3, subs_gu_l3, \
-        outs_uu_l0, subs_uu_l0, outs_uu_l1, subs_uu_l1, outs_uu_l2, subs_uu_l2, outs_uu_l3, subs_uu_l3, \
-        outs_gg_l0, subs_gg_l0, outs_gg_l1, subs_gg_l1, outs_gg_l2, subs_gg_l2, outs_gg_l4, subs_gg_l4 = \
-                [ np.array(i) for i in 
-                [   outs_gu_l0, subs_gu_l0, outs_gu_l1, subs_gu_l1, outs_gu_l2, subs_gu_l2, outs_gu_l3, subs_gu_l3,
-                    outs_uu_l0, subs_uu_l0, outs_uu_l1, subs_uu_l1, outs_uu_l2, subs_uu_l2, outs_uu_l3, subs_uu_l3,
-                    outs_gg_l0, subs_gg_l0, outs_gg_l1, subs_gg_l1, outs_gg_l2, subs_gg_l2, outs_gg_l4, subs_gg_l4 ] ]
+        outs_gg_ells, subs_gg_ells, outs_gu_ells, subs_gu_ells, outs_uu_ells, subs_uu_ells \
+            = [ np.array(i) for i in 
+            [ outs_gg_ells, subs_gg_ells, outs_gu_ells, subs_gu_ells, outs_uu_ells, subs_uu_ells, ] 
+            ]
         
         bins_r = loads_gg["config"]["binfile"]
         rs = 0.5 * (bins_r[1:] + bins_r[:-1])
         
-        if subs_gg_l0.shape[1] != subs_gu_l0.shape[1] :
-            raise ValueError("number of subsamples should be the same for `gg` and `gv`")
-        self.nsubs = subs_gg_l0.shape[1]
+        self.nsubs = subs_gu_ells.shape[2]
+        self._config = loads_gg["config"]
         self._bins_r = bins_r
         self._r  = rs
-        self._xi = { "gg-l0": outs_gg_l0, "gg-l1": outs_gg_l1, "gg-l2": outs_gg_l2, "gg-l4": outs_gg_l4, 
-                     "gu-l0": outs_gu_l0, "gu-l1": outs_gu_l1, "gu-l2": outs_gu_l2, "gu-l3": outs_gu_l3,
-                     "uu-l0": outs_uu_l0, "uu-l1": outs_uu_l1, "uu-l2": outs_uu_l2, "uu-l3": outs_uu_l3 }
-        self._subs = {  "gg-l0": subs_gg_l0, "gg-l1": subs_gg_l1, "gg-l2": subs_gg_l2, "gg-l4": subs_gg_l4, 
-                        "gu-l0": subs_gu_l0, "gu-l1": subs_gu_l1, "gu-l2": subs_gu_l2, "gu-l3": subs_gu_l3,
-                        "uu-l0": subs_uu_l0, "uu-l1": subs_uu_l1, "uu-l2": subs_uu_l2, "uu-l3": subs_uu_l3 }
+        self._xi =  { f"gg-l{ell}": outs_gg_ells[:, l] for l, ell in enumerate(ells) } | \
+                    { f"gu-l{ell}": outs_gu_ells[:, l] for l, ell in enumerate(ells) } | \
+                    { f"uu-l{ell}": outs_uu_ells[:, l] for l, ell in enumerate(ells) } 
+        self._subs = { f"gg-l{ell}": subs_gg_ells[:, l] for l, ell in enumerate(ells) } | \
+                    { f"gu-l{ell}": subs_gu_ells[:, l]  for l, ell in enumerate(ells) } | \
+                    { f"uu-l{ell}": subs_uu_ells[:, l]  for l, ell in enumerate(ells) } 
         self._stds = { k: np.std(v, axis=1) * np.sqrt(self.nsubs) 
                        for k, v in self._subs.items() }
     
-    def xi(self, key="gg-l0", zbin=..., ):
+    def _check_zbin(self, zbin):
+        if self._zbin and zbin:
+            raise ValueError("double setting of `zbin`")
+        elif self._zbin:
+            return 0
+        elif zbin:
+            return zbin
+        else:
+            raise ValueError("`zbin` should be `int`")
+        
+    def xi(self, key="gg-l0", zbin=None, ):
+        zbin = self._check_zbin(zbin)
         return self._xi[key][..., self._cut][zbin]
     
-    def subs(self, key="gg-l0", zbin=..., ):
+    def subs(self, key="gg-l0", zbin=None ):
+        zbin = self._check_zbin(zbin)
         return self._subs[key][..., self._cut][zbin]
     
-    def std(self, key="gg-l0", zbin=..., ):
+    def std(self, key="gg-l0", zbin=None ):
+        zbin = self._check_zbin(zbin)
         return self._stds[key][..., self._cut][zbin]
     
     def cov(self, 
-        zbin : int = None, 
         keys : int = "gg", 
+        zbin : int = None, 
         ):
-        if zbin is None:
-            raise ValueError("`zbin` should be given.")
-        else:
-            if isinstance(keys, str) : keys=[keys]
-            subs = np.hstack([self.subs(ik, zbin) for ik in keys])
-            return np.cov(subs.T, ddof=0) * self.nsubs
+        zbin = self._check_zbin(zbin)
+        if isinstance(keys, str) : keys=[keys]
+        subs = np.hstack([self.subs(ik, zbin) for ik in keys])
+        return np.cov(subs.T, ddof=0) * self.nsubs
     
     
     

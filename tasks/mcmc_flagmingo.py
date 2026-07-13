@@ -63,7 +63,9 @@ class DataContainer:
     def __init__(self, fn, 
                  param = None, 
                  label = None, 
-                 is_pk=False, ):
+                 is_pk=False, 
+                 is_JK = False, ):
+        self.is_JK = is_JK
         self.fn = fn
         self.path_flamingo = PathCurrent + "/.././data/corrfunc_measures/simu_flamingo/"
         if is_pk:
@@ -86,9 +88,17 @@ class DataContainer:
         simss_du = [ to_xiell(loads["subs_gv"], ell=ell) for ell in [1, 3, 5] ]
         simss_uu = [ to_xiell(loads["subs_vv"], ell=ell) for ell in [0, 2, 4] ]
         nsubs = simss_dd[0].shape[0]
-        err_dd = np.std(simss_dd, axis=1) * np.sqrt(nsubs)
-        err_du = np.std(simss_du, axis=1) * np.sqrt(nsubs)
-        err_uu = np.std(simss_uu, axis=1) * np.sqrt(nsubs)
+        if self.is_JK:
+            err_dd = np.std(simss_dd, axis=1) *np.sqrt(nsubs)
+            err_du = np.std(simss_du, axis=1) *np.sqrt(nsubs)
+            err_uu = np.std(simss_uu, axis=1) *np.sqrt(nsubs)
+        else:
+            ## sub-samples, but combined with 3 sets of repeated measurements
+            err_dd = np.std(simss_dd, axis=1) *np.sqrt(3./nsubs)
+            err_du = np.std(simss_du, axis=1) *np.sqrt(3./nsubs)
+            err_uu = np.std(simss_uu, axis=1) *np.sqrt(3./nsubs)
+            ## mean over 3 sets of repeats
+            sim_dd, sim_du, sim_uu, = [ np.mean(i, axis=1) for i in [ sim_dd, sim_du, sim_uu, ] ]
 
         self.sim_dd, self.sim_du, self.sim_uu, \
             self.simss_dd, self.simss_du, self.simss_uu, \
@@ -118,10 +128,15 @@ class DataContainer:
             #simss_uu[:2].swapaxes(0, 1)
         ])[..., rcut].reshape(nran, -1)
 
-        return np.cov(dat, rowvar=False) * self.nsubs
+        if self.is_JK:
+            return np.cov(dat, rowvar=False) * self.nsubs
+        else:
+            return np.cov(dat, rowvar=False) * (3/self.nsubs)
 
 
     def _load_pk(self, ):
+        if self.is_JK:
+            raise NotImplementedError("JK mode not implemented for _load_pk")
         Dload = np.load(self.path_flamingo + self.fn, allow_pickle=True )
         Dload.keys()
         cosmoInfo = Dload["info_cosmo"][()]
@@ -143,6 +158,7 @@ class DataContainer:
             self.err_dd, self.err_du, self.err_uu = \
                  sim_pk, sim_du, sim_uu, err_pk, err_du, err_uu
         self.ks = sim_k
+
 
 
 
@@ -305,14 +321,18 @@ ArgInSim = ArgIn //5
 ArgInSamp = (ArgIn - 5*ArgInSim )%5
 
 SimName = [ "L1_m9", "Planck", "LS8" ][ArgInSim]
-dl = DataContainer( f"corrfuncs_{SimName}_z75_sample-{ArgInSamp}_JKs.npz" )
 ptrue = [ 
     CosmoParams.D3A, 
     CosmoParams.Planck, 
     CosmoParams.LS8, 
 ][ArgInSim]
+dl = DataContainer( 
+        f"corrfuncs_{SimName}_z75_sample-{ArgInSamp}_subsRot-64.npz", 
+            param = ptrue, 
+            label = SimName ,   
+            )
 rsim, sim_dd, sim_du, sim_uu = dl.rs, dl.sim_dd, dl.sim_du, dl.sim_uu
-print("read : " + f"corrfuncs_{SimName}_z75_sample-{ArgInSamp}_JKs.npz", flush=True, )
+print("read : " + f"corrfuncs_{SimName}_z75_sample-{ArgInSamp}_subsRot-64.npz", flush=True, )
 
 rmin, rmax = 20, 160
 indr = (rsim > rmin) & (rsim < rmax)
@@ -326,12 +346,6 @@ vec_dat = np.hstack([
 mat_cov = dl.cov_xi(rmin, rmax, True, True, True)
 cov_velshot = velshot(rmin=rmin, rmax=rmax)
 mat_cov = ( mat_cov + cov_velshot ) *(680/500)**3
-
-_mat_cov = mat_cov; mat_cov = np.zeros_like(_mat_cov); nm = indr.sum()
-for i in range(6): 
-    c1 = slice(i*nm, (i+1)*nm)
-    mat_cov[c1, c1] = _mat_cov[c1, c1]
-mat_cov[-2*nm:, -2*nm: ] = _mat_cov[-2*nm:, -2*nm: ]
 
 
 
@@ -378,10 +392,11 @@ class ModelFitting:
                              ]) - self._dvec
         chi2 = self._dcov_val @ (deltaP @ self._dcov_vec)**2 
         lp = self.__class__.log_prior(theta[0])
-        return lp - 0.5 * chi2
+        llp = lp - 0.5 * chi2
+        return llp, llp
     
     def func_minmized(self, ps):
-        return - self.log_probability(ps)
+        return - self.log_probability(ps)[0]
     
 
 
@@ -391,7 +406,7 @@ np.random.seed(42)
 result = {"fun":1e30}
 for _ in range(1+1*(not is_debug)):
     init_params = np.random.uniform(1, 2, size=11, )
-    init_params[:1] = 0.8
+    init_params[0] = 0.8
     result_ = optimize.minimize(
                 lossfunc.func_minmized, init_params, method='Powell', 
                 options={'maxiter': 300, 'disp': False, } )
@@ -413,7 +428,7 @@ from getdist import plots, MCSamples
 emu.set_rbin( rsim[indr] )
 ndim = len(p_bestfit)
 nwalkers = 4*ndim
-nsteps = 2000 //(50 if is_debug else 1)
+nsteps = 80000 //(2000 if is_debug else 1)
 
 initial_scale = np.array([0.01, ] + [0.05, ]*(ndim-1))
 initial = p_bestfit + np.random.uniform(-1, 1, (nwalkers, ndim)) * initial_scale[None]
@@ -424,9 +439,12 @@ print(lossfunc.log_probability(initial[0]))
 sampler = emcee.EnsembleSampler(nwalkers, ndim, lossfunc.log_probability, args=() )
 sampler.run_mcmc(initial, nsteps, progress=True)
 
-samples = sampler.get_chain(discard=int(nsteps*0), flat=True)
+samples = sampler.get_chain(discard=int(nsteps*0), flat=False)
+log_like = sampler.get_blobs(flat=False)
 print( "sample size ", samples.shape, flush=True, )
 
+tau = sampler.get_autocorr_time(quiet=True)
+print("autocorr_time", tau)
 
 PathSaved = PathCurrent + "/.././data/mcmc_chain/"
 fn = f"mcmc_flamingo_{SimName}_sample-{ArgInSamp}_rmin{rmin}-rmax{rmax}.npz"
@@ -434,7 +452,9 @@ if is_debug:
     fn = "debug__" + fn
 np.savez( PathSaved + fn, 
         samples = samples, 
+        log_like = log_like, 
         p_bestfit = p_bestfit, 
         param_true = ptrue, 
+        autocorr_time = tau
         )
 print( "save to : "+ PathSaved + fn + "  ... ", flush=True,  )

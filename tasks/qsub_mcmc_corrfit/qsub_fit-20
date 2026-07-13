@@ -1,15 +1,14 @@
 #!/bin/bash
-#PBS -N mcmc-sim-2
-#PBS -l nodes=1:ppn=16
-#PBS -l mem=48gb
-#PBS -q small
+#PBS -N mcmc-20
+#PBS -l nodes=1:ppn=36
+#PBS -l mem=120gb
+#PBS -q normal
 #PBS -j oe
-#PBS -o /home/shuren/Code/vel2pt/tasks/qsub_mcmc-flamingo/qsub_fit_v2.log
-#PBS -t 0-8%9
+#PBS -o /home/shuren/Code/vel2pt/tasks/qsub_mcmc_corrfit/qsub_fit-20.log
 
 export PATH=$PATH:/opt/anaconda-mamba/envs/mamba-python3/bin/
 
-cpus_per_task=16
+cpus_per_task=36
 export OMP_NUM_THREADS=${cpus_per_task}
 export OPENBLAS_NUM_THREADS=${cpus_per_task}
 export MKL_NUM_THREADS=${cpus_per_task}
@@ -20,6 +19,6 @@ export NUMEXPR_NUM_THREADS=${cpus_per_task}
 echo running on ${PBS_NP} nodes.
 
 
-/home/shuren/.conda/envs/shuren_env3.11/bin/python3.11 /home/shuren/Code/vel2pt/tasks/mcmc_flagmingo.py ${PBS_ARRAYID}
+/home/shuren/.conda/envs/shuren_env3.11/bin/python3.11 /home/shuren/Code/vel2pt/tasks/mcmc_corrfit.py 0
 
 echo END
