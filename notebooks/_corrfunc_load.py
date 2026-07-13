@@ -79,20 +79,27 @@ class ReadResult_gv(_Header):
         if isinstance(zbin, int):
             zranges = zranges[zbin:zbin+1]
         self._zbin = zbin
+
+        if NJK < 0:
+            self._is_JK = False
+            substr = "sub"
+            NJK = - NJK
+        else:
+            self._is_JK = True
+            substr = "JK"
         
         outs_gu, subs_gu = [ ], [ ]
         outs_gg_ells, subs_gg_ells = [ ], [ ]
         outs_gu_ells, subs_gu_ells = [ ], [ ]
         outs_uu_ells, subs_uu_ells = [ ], [ ]
-        npairs_gu, npairs_uu, npairs_gg = [ ], [ ], [ ]
         ells = [ 0, 1, 2, 3, ]
         self._loads = [ ]
 
         for zrange in zranges:
             ## load `gg` and `gv` results
-            zstr = f"{zrange[0]:.02f}-{zrange[1]:.02f}_NJK{NJK}"
+            zstr = f"{zrange[0]:.02f}-{zrange[1]:.02f}_N{substr}{NJK}"
             loads_gg = np.load( path0 + f"MGS_gg/MGS-auto-corrfunc-Dsmu_zrange-{zstr}.npy", allow_pickle=True )[()]
-            zstr = f"{zrange[0]:.02f}-{zrange[1]:.02f}_NJK{NJK}"
+            zstr = f"{zrange[0]:.02f}-{zrange[1]:.02f}_N{substr}{NJK}"
             loads_gv = np.load( path0 + f"MGS_pv/MGS-PV-corrfunc-Dsmu_zrange-{zstr}.npy", allow_pickle=True )[()]
             
             ## `gg` corrfunc
@@ -104,9 +111,6 @@ class ReadResult_gv(_Header):
             gg2ds = loads_gg['gg-2d-JKsamples'].reshape(-1, Nr, Nmu)
             outs_gg_ells.append( to_xi_ell(gg2d , ell=ells) )
             subs_gg_ells.append( to_xi_ell(gg2ds, ell=ells) )
-            npairs_gg.append( 
-                loads_gg['gg-DD']["npairs"].reshape(-1, Nr, Nmu) 
-            )
 
             ## `gv` corrfunc
             Nmu_u = loads_gv["config"]["nmubins"]
@@ -123,8 +127,6 @@ class ReadResult_gv(_Header):
             outs_uu_ells.append( to_xi_ell(uu2d , ell=ells) )
             subs_uu_ells.append( to_xi_ell(uu2ds, ell=ells) )
 
-            npairs_gu.append( loads_gv["full_data"]["DV1"]["npairs"].reshape(-1, Nr, Nmu_u) )
-            npairs_uu.append( loads_gv["full_data"]["VV1"]["npairs"].reshape(-1, Nr, Nmu_u) )
             self._loads.append({
                 "gg" : loads_gg, "gu" : loads_gv, 
             })
@@ -148,7 +150,7 @@ class ReadResult_gv(_Header):
         self._subs = { f"gg-l{ell}": subs_gg_ells[:, l] for l, ell in enumerate(ells) } | \
                     { f"gu-l{ell}": subs_gu_ells[:, l]  for l, ell in enumerate(ells) } | \
                     { f"uu-l{ell}": subs_uu_ells[:, l]  for l, ell in enumerate(ells) } 
-        self._stds = { k: np.std(v, axis=1) * np.sqrt(self.nsubs) 
+        self._stds = { k: np.std(v, axis=1) * ( np.sqrt(self.nsubs) if self._is_JK else 1/np.sqrt(self.nsubs) )
                        for k, v in self._subs.items() }
     
     def _check_zbin(self, zbin):
@@ -180,10 +182,115 @@ class ReadResult_gv(_Header):
         zbin = self._check_zbin(zbin)
         if isinstance(keys, str) : keys=[keys]
         subs = np.hstack([self.subs(ik, zbin) for ik in keys])
-        return np.cov(subs.T, ddof=0) * self.nsubs
+        return np.cov(subs.T, ddof=0) * ( self.nsubs if self._is_JK else 1/self.nsubs )
     
     
-    
+
+
+class ReadResult_gv_CoarseRbins(ReadResult_gv):
+    def __init__(self, 
+            NJK = 20**2, 
+            zbin = None, 
+            nr_per_bin = 2, 
+            ):
+        super().__init__()
+        path0, zranges = self.path0, self.zranges
+        if isinstance(zbin, int):
+            zranges = zranges[zbin:zbin+1]
+        self._zbin = zbin
+        
+        outs_gu, subs_gu = [ ], [ ]
+        outs_gg_ells, subs_gg_ells = [ ], [ ]
+        outs_gu_ells, subs_gu_ells = [ ], [ ]
+        outs_uu_ells, subs_uu_ells = [ ], [ ]
+        ells = [ 0, 1, 2, 3, ]
+
+        for zrange in zranges:
+            ## load `gg` and `gv` results
+            zstr = f"{zrange[0]:.02f}-{zrange[1]:.02f}_NJK{NJK}"
+            loads_gg = np.load( path0 + f"MGS_gg/MGS-auto-corrfunc-Dsmu_zrange-{zstr}.npy", allow_pickle=True )[()]
+            zstr = f"{zrange[0]:.02f}-{zrange[1]:.02f}_NJK{NJK}"
+            loads_gv = np.load( path0 + f"MGS_pv/MGS-PV-corrfunc-Dsmu_zrange-{zstr}.npy", allow_pickle=True )[()]
+
+            ## average over the r-bin for the galaxy-velocity
+            ## not for galaxy-auto-correlation, given that I do not save the mean value of the fields
+            Nr  = len(loads_gg["config"]["binfile"]) - 1
+            Nmu   = loads_gg["config"]["nmu_bins"]
+            Nmu_u = loads_gv["config"]["nmubins"]
+            indexR = np.arange(0, Nr, nr_per_bin)
+            mreduce0 = lambda arr : np.add.reduceat( arr, indices=indexR, axis=0 )
+            mreduce1 = lambda arr : np.add.reduceat( arr, indices=indexR, axis=1 )
+
+            ## 
+            weisum_g, weisum_r = 132163609.46254465, 815965570.5536708
+            wdd, wdr, wrr = weisum_g*weisum_g, weisum_g*weisum_r, weisum_r*weisum_r
+            DDwa, DRwa, RRwa = [
+                mreduce0( ( loads_gg[ikey]["weightavg"] * loads_gg[ikey]["npairs"] ).reshape(Nr, Nmu) )
+                for ikey in [ 'gg-DD', 'gg-DR', 'gg-RR' ] ]
+            gg2d = (DDwa /wdd - 2*DRwa /wdr + RRwa /wrr) / (RRwa /wrr)
+            DDwa, DRwa, RRwa = [
+                mreduce1( ( loads_gg[ikey]["weightavg"] * loads_gg[ikey]["npairs"] ).reshape(-1, Nr, Nmu) )
+                for ikey in [ 'gg-DD-JKsamples', 'gg-DR-JKsamples', 'gg-RR-JKsamples' ] ]
+            gg2ds = (DDwa /wdd - 2*DRwa /wdr + RRwa /wrr) / (RRwa /wrr)
+
+            ## 
+            DV1wa, DV2wa, RV1wa, RV2wa, VV1wa, VV2wa = [
+                mreduce0( loads_gv["full_data"][ikey]["weightavg"].reshape(Nr, Nmu_u) )
+                for ikey in ["DV1", "DV2", "RV1", "RV2", "VV1", "VV2"]
+            ]
+            gu2d = DV1wa / DV2wa - RV1wa / RV2wa
+            uu2d = VV1wa / VV2wa
+
+            ## 
+            DV1wa, DV2wa, RV1wa, RV2wa, VV1wa, VV2wa = [
+                mreduce1( loads_gv[ikey]["weightavg"].reshape(-1, Nr, Nmu_u) )
+                for ikey in ["DV1", "DV2", "RV1", "RV2", "VV1", "VV2"]
+            ]
+            gu2ds = DV1wa / DV2wa - RV1wa / RV2wa
+            uu2ds = VV1wa / VV2wa
+
+            ## `gg` corrfunc
+            to_xi_ell = ToMultipole(Nmu, 0, 1, )
+            outs_gg_ells.append( to_xi_ell(gg2d , ell=ells) )
+            subs_gg_ells.append( to_xi_ell(gg2ds, ell=ells) )
+
+            ## `gv` corrfunc
+            to_xi_ell = ToMultipole( Nmu_u, -1, 1, )
+            outs_gu_ells.append( to_xi_ell(gu2d , ell=ells) )
+            subs_gu_ells.append( to_xi_ell(gu2ds, ell=ells) )
+            outs_uu_ells.append( to_xi_ell(uu2d , ell=ells) )
+            subs_uu_ells.append( to_xi_ell(uu2ds, ell=ells) )
+
+            self._loads.append({
+                "gg" : loads_gg, "gu" : loads_gv, 
+            })
+            
+
+        outs_gg_ells, subs_gg_ells, outs_gu_ells, subs_gu_ells, outs_uu_ells, subs_uu_ells \
+            = [ np.array(i) for i in 
+            [ outs_gg_ells, subs_gg_ells, outs_gu_ells, subs_gu_ells, outs_uu_ells, subs_uu_ells, ] 
+        ]
+        bins_r = loads_gg["config"]["binfile"]
+        rs = 0.5 * (bins_r[1:] + bins_r[:-1])
+        rs = mreduce0(rs) / mreduce0(np.ones_like(rs))
+        
+        self.nsubs = subs_gu_ells.shape[2]
+        self._config = loads_gg["config"]
+        self._bins_r = None
+        self._r  = rs
+        self._xi =  { f"gg-l{ell}": outs_gg_ells[:, l] for l, ell in enumerate(ells) } | \
+                    { f"gu-l{ell}": outs_gu_ells[:, l] for l, ell in enumerate(ells) } | \
+                    { f"uu-l{ell}": outs_uu_ells[:, l] for l, ell in enumerate(ells) } 
+        self._subs = { f"gg-l{ell}": subs_gg_ells[:, l] for l, ell in enumerate(ells) } | \
+                    { f"gu-l{ell}": subs_gu_ells[:, l]  for l, ell in enumerate(ells) } | \
+                    { f"uu-l{ell}": subs_uu_ells[:, l]  for l, ell in enumerate(ells) } 
+        self._stds = { k: np.std(v, axis=1) * np.sqrt(self.nsubs) 
+                       for k, v in self._subs.items() }
+        
+
+
+
+
 
 class ReadResult_shear(_Header):
     def __init__(self, 

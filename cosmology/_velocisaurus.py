@@ -611,4 +611,18 @@ class PV_Correlations(LPT_RSD):
         
         return s, (xi_p0, xi_p2, xi_p4), (xi_v1, xi_v3, xi_v5), xi_real  #, (xi_s0, xi_s2, xi_s4)
 
-    
+
+
+
+def BiasCoevolution(
+        bL1, bL2, bLs, 
+):
+    '''
+    Eq.(4.8) in :
+    https://arxiv.org/abs/2005.00523
+    '''
+    return [
+        1 + bL1, 
+        bL2 + 8/21 * bL1, 
+        bLs - 2/7  * bL1  
+    ]
