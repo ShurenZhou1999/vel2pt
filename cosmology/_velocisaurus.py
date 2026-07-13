@@ -622,7 +622,7 @@ def BiasCoevolution(
     https://arxiv.org/abs/2005.00523
     '''
     return [
-        1 + bL1, 
-        bL2 + 8/21 * bL1, 
-        bLs - 2/7  * bL1  
+        1. + bL1, 
+        bL2 + 8./21. * bL1, 
+        bLs - 2./7.  * bL1  
     ]
