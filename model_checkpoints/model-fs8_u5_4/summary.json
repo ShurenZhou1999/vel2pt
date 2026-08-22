@@ -1,17 +1,32 @@
 {
-  "n_train": 14400,
-  "n_val": 1600,
-  "n_original": 16000,
+  "n_train": 27000,
+  "n_val": 3000,
+  "n_original": 30000,
   "n_removed_bad": 0,
-  "n_used": 16000,
+  "n_used": 30000,
   "n_params": 2,
   "output_shape": [
-    64
+    66
   ],
-  "n_outputs_flat": 64,
-  "n_pca_components": 9,
-  "pca_variance_retained": 0.999997079372406,
-  "best_epoch": 485,
-  "best_val_std_relative_rmse": 0.012488343752920628,
+  "n_outputs_flat": 66,
+  "representation": "direct",
+  "network_output_size": 66,
+  "n_pca_components": 0,
+  "pca_variance_retained": null,
+  "best_epoch": 3380,
+  "best_val_selection_metric": 0.002670679008588195,
+  "best_val_std_relative_rmse": 0.04410163313150406,
+  "best_val_objective": 0.002670679008588195,
+  "target_transform": "asinh",
+  "target_transform_scale": [
+    [
+      3.4017920858692152e-12
+    ]
+  ],
+  "output_standardization": "feature",
+  "robust_output_scaling": true,
+  "loss": "huber",
+  "npow": 0.5,
+  "profile": "robust",
   "device": "cpu"
 }

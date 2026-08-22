@@ -5,20 +5,16 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from .data import PCATransform, Standardizer
-from .model import CoefficientMLP
+from .data import PCATransform, RadialRescaling, Standardizer, TargetTransform
+from .model import OutputMLP
 
 
 def load_checkpoint(path: str | Path, device: str | torch.device = "cpu") -> dict:
-    return torch.load(
-            path,
-            map_location=torch.device(device),
-            weights_only=False,
-        )
+    return torch.load(path, map_location=torch.device(device), weights_only=False)
 
 
-class CorrfuncEmulator:
-    """Reusable predictor that loads model state only once."""
+class CorrelationFunctionEmulator:
+    """Reusable parameter-to-correlation-function predictor."""
 
     def __init__(
         self,
@@ -29,12 +25,25 @@ class CorrfuncEmulator:
         self.device = torch.device(device)
         self.x_scaler = Standardizer.from_state_dict(checkpoint["x_scaler"])
         self.y_scaler = Standardizer.from_state_dict(checkpoint["y_scaler"])
-        self.pca = PCATransform.from_state_dict(checkpoint["pca"])
+        self.y_transform = TargetTransform.from_state_dict(
+            checkpoint.get("y_transform", {"kind": "identity", "scale": None})
+        )
+        self.radial_rescaling = RadialRescaling.from_state_dict(
+            checkpoint.get("radial_rescaling")
+        )
+        # Checkpoints created before direct prediction was introduced have no
+        # explicit representation field and are therefore PCA checkpoints.
+        self.representation = checkpoint.get("representation", "pca")
+        pca_state = checkpoint.get("pca")
+        self.pca = None if pca_state is None else PCATransform.from_state_dict(pca_state)
+        if self.representation == "pca" and self.pca is None:
+            raise ValueError("A PCA checkpoint is missing its PCA transform.")
         self.output_shape = tuple(checkpoint["output_shape"])
         self.n_params = int(checkpoint["model_config"]["n_params"])
-        self.r = checkpoint.get("r")
+        self.s = checkpoint.get("s", checkpoint.get("r"))
+        self.r = self.s  # Backward-compatible attribute.
 
-        self.model = CoefficientMLP(**checkpoint["model_config"]).to(self.device)
+        self.model = OutputMLP(**checkpoint["model_config"]).to(self.device)
         self.model.load_state_dict(checkpoint["model_state"])
         self.model.eval()
 
@@ -43,7 +52,7 @@ class CorrfuncEmulator:
         cls,
         checkpoint: dict | str | Path,
         device: str | torch.device = "cpu",
-    ) -> "CorrfuncEmulator":
+    ) -> "CorrelationFunctionEmulator":
         if not isinstance(checkpoint, dict):
             checkpoint = load_checkpoint(checkpoint, device=device)
         return cls(checkpoint=checkpoint, device=device)
@@ -52,7 +61,8 @@ class CorrfuncEmulator:
         self,
         params: np.ndarray,
         *,
-        return_coefficients: bool = False,
+        return_model_output: bool = False,
+        return_coefficients: bool | None = None,
     ) -> np.ndarray | tuple[np.ndarray, np.ndarray]:
         params = np.asarray(params, dtype=np.float32)
         if params.ndim == 1:
@@ -64,31 +74,44 @@ class CorrfuncEmulator:
 
         x = torch.from_numpy(self.x_scaler.transform(params)).to(self.device)
         with torch.no_grad():
-            coeffs = self.model(x).cpu().numpy()
+            model_output = self.model(x).cpu().numpy()
 
-        y_std = self.pca.inverse_transform(coeffs)
-        y_flat = self.y_scaler.inverse_transform(y_std)
+        y_std = model_output if self.pca is None else self.pca.inverse_transform(model_output)
+        y_trans = self.y_scaler.inverse_transform(y_std)
+        y_scaled = self.y_transform.inverse_transform(y_trans)
+        y_flat = self.radial_rescaling.inverse_transform(y_scaled)
         prediction = y_flat.reshape((params.shape[0],) + self.output_shape)
 
-        if return_coefficients:
-            return prediction, coeffs
+        if return_coefficients is not None:
+            return_model_output = return_coefficients
+        if return_model_output:
+            return prediction, model_output
         return prediction
 
     def __call__(
         self,
         params: np.ndarray,
         *,
-        return_coefficients: bool = False,
+        return_model_output: bool = False,
+        return_coefficients: bool | None = None,
     ) -> np.ndarray | tuple[np.ndarray, np.ndarray]:
-        return self.predict(params, return_coefficients=return_coefficients)
+        return self.predict(
+            params,
+            return_model_output=return_model_output,
+            return_coefficients=return_coefficients,
+        )
+
+
+# Backward-compatible short name.
+CorrfuncEmulator = CorrelationFunctionEmulator
 
 
 def load_emulator(
     checkpoint: dict | str | Path,
     device: str | torch.device = "cpu",
-) -> CorrfuncEmulator:
+) -> CorrelationFunctionEmulator:
     """Load a checkpoint once and return a reusable callable emulator."""
-    return CorrfuncEmulator.from_checkpoint(checkpoint, device=device)
+    return CorrelationFunctionEmulator.from_checkpoint(checkpoint, device=device)
 
 
 def predict_emulator(
@@ -96,8 +119,13 @@ def predict_emulator(
     params: np.ndarray,
     *,
     device: str | torch.device = "cpu",
-    return_coefficients: bool = False,
+    return_model_output: bool = False,
+    return_coefficients: bool | None = None,
 ) -> np.ndarray | tuple[np.ndarray, np.ndarray]:
     """Convenience one-shot prediction. For repeated calls, use load_emulator."""
     emulator = load_emulator(checkpoint, device=device)
-    return emulator(params, return_coefficients=return_coefficients)
+    return emulator(
+        params,
+        return_model_output=return_model_output,
+        return_coefficients=return_coefficients,
+    )

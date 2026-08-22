@@ -22,16 +22,26 @@ lpt_pv = PV_Correlations( ks, pk_lin, )
 ## ---------------------------------------------------------------------------
 om_ul = [0.28, 0.34]   ## Omega_m
 s8_ul = [0.01, 3.0 ]   ## sigma_8
-## around the Planck values, we use more to achieve better accuracy
 
 from scipy.stats import qmc
 rng = np.random.default_rng(seed=0)
 sampler = qmc.Sobol(d=2, scramble=True, rng=rng)
 
-Nsamples = 2**14
-sobol_samples = sampler.random(n=Nsamples)[:]
-sobol_samples[:, 0] = sobol_samples[:, 0] *np.diff(om_ul) + om_ul[0]
-sobol_samples[:, 1] = sobol_samples[:, 1] *np.diff(s8_ul) + s8_ul[0]
+Nsamples = 2**15
+s8_off = 1.2
+frac = 0.8
+ss1 = sampler.random(n = int(Nsamples*frac) )[:]
+ss1[:, 0] = ss1[:, 0] *np.diff(om_ul) + om_ul[0]
+ss1[:, 1] = ss1[:, 1] *s8_off + s8_ul[0]
+ss2 = sampler.random(n = Nsamples - int(Nsamples*frac) )[:]
+ss2[:, 0] = ss2[:, 0] *np.diff(om_ul) + om_ul[0]
+ss2[:, 1] = ss2[:, 1] *(np.diff(s8_ul)-s8_off) + s8_ul[0] + s8_off
+
+sobol_samples = np.concatenate([ss1, ss2])
+np.random.seed(0)
+np.random.shuffle(sobol_samples)
+
+
 sobol_samples = np.array_split(sobol_samples, Ntask)[Itask]
 if is_debug:
     sobol_samples = sobol_samples[:2]

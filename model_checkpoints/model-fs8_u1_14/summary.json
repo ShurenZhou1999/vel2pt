@@ -1,0 +1,32 @@
+{
+  "n_train": 27000,
+  "n_val": 3000,
+  "n_original": 30000,
+  "n_removed_bad": 0,
+  "n_used": 30000,
+  "n_params": 2,
+  "output_shape": [
+    66
+  ],
+  "n_outputs_flat": 66,
+  "representation": "direct",
+  "network_output_size": 66,
+  "n_pca_components": 0,
+  "pca_variance_retained": null,
+  "best_epoch": 2142,
+  "best_val_selection_metric": 2.1598692910629325e-05,
+  "best_val_std_relative_rmse": 0.004364417865872383,
+  "best_val_objective": 2.1598692910629325e-05,
+  "target_transform": "asinh",
+  "target_transform_scale": [
+    [
+      2.4612745619378984e-07
+    ]
+  ],
+  "output_standardization": "feature",
+  "robust_output_scaling": true,
+  "loss": "huber",
+  "npow": 0.5,
+  "profile": "robust",
+  "device": "cpu"
+}

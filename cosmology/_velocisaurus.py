@@ -49,6 +49,14 @@ class PV_Correlations(LPT_RSD):
         self.setup_qrfunc_u1u2()
         self.update_power_spectrum_intek()
 
+        if 0:
+            from scipy.signal.windows import tukey
+            kintp = self.k_extrap_corrfunc
+            tukey_alpha = max(  (kintp < 7e-3).sum() /kintp.shape[0], 
+                                (kintp > 1e2 ).sum() /kintp.shape[0] )
+            self._pk2xi_damping = tukey(kintp.shape[0], tukey_alpha)
+        self._pk2xi_damping = np.exp(-(self.k_extrap_corrfunc/10)**2)
+
     
     def update_power_spectrum_intek(self, kv=None,
             kmin=1e-4, kmax=9, nk = 128, ):
@@ -420,9 +428,8 @@ class PV_Correlations(LPT_RSD):
         convert the basis spectra $P_\ell$ to correlation functions $\xi_\ell$
         '''
         xis = [ ]
-        damping = np.exp(-(self.k_extrap_corrfunc/10)**2)
         for i in range(pks.shape[1]):
-            p_int = loginterp(kv, pks[:, i])(self.k_extrap_corrfunc) * damping 
+            p_int = loginterp(kv, pks[:, i])(self.k_extrap_corrfunc) * self._pk2xi_damping 
             s, xi = self.sphr.sph(ell, p_int)
             xis.append(xi)
         return s, np.array(xis).T
@@ -490,14 +497,14 @@ class PV_Correlations(LPT_RSD):
 
     
     ## ------------------------------------------------------------------------------
-    ## velocity auto-correlation tables
+    ## velocity cross-correlation tables
     ## ------------------------------------------------------------------------------
     
     def make_ptable_all_nu(self, f, aperp=1, apar=1 ):
         kv, nk = self.kv, len(self.kv)
-        ## We setup two third terms in the calculation, but we discard them here. 
+        ## We setup two third terms in the calculation, and do NOT discard them here. 
         ## Additional two cols are kept for counterterms. 
-        pknutable = np.zeros((len(self.nus), nk, self.num_power_components ))
+        pknutable = np.zeros((len(self.nus), nk, self.num_power_components + 2 ))
 
         for ii, nu in enumerate(self.nus_calc):
             fac = np.sqrt(1 + nu**2 * ((aperp/apar)**2-1))
@@ -506,7 +513,7 @@ class PV_Correlations(LPT_RSD):
             self.setup_rsd_facs(f, nu_true, nmax=self.nmax )
             for foo in range(nk):
                 pterms = self.p_integrals(kv[foo], nmax=self.nmax, old=False)
-                pknutable[ii, foo, :] = pterms[:]   ## discard 2 third terms and the `corrlin` term. 
+                pknutable[ii, foo, :-2] = pterms[:] 
 
         pknutable[self.ngauss:,:,:] = np.flip(pknutable[0:self.ngauss], axis=0)
         return pknutable
@@ -518,12 +525,12 @@ class PV_Correlations(LPT_RSD):
         pknutable_m = self.make_ptable_all_nu( f * (1 - self.dlambda), aperp=aperp, apar=apar,)
         pknutable_p = self.make_ptable_all_nu( f * (1 + self.dlambda), aperp=aperp, apar=apar,)
         pknutable   = self.make_ptable_all_nu( f * 1, aperp=aperp, apar=apar, )
-        pknu_linPk  = 1. * pknutable[:, :, -1]
+        pknu_linPk  = 1. * pknutable[:, :, -3]
         ## 
         self.make_ptable( f=0, nu=1, kv = kv, nmax=self.nmax, )   ## any `nu` is OK
-        pktable_not_rsd = np.zeros((len(kv), self.num_power_components-2))   ## 13-2=11 terms
-        pktable_not_rsd[:, :10] = self.pktable[:, 1:11]
-        pktable_not_rsd[:, 10]  = kv**2 * self.pktable[:, 11]    ## Plin -> k^2 Plin
+        pktable_not_rsd = np.zeros((len(kv), self.num_power_components))
+        pktable_not_rsd[:, :12] = self.pktable[:, 1:13]
+        pktable_not_rsd[:, 12]  = kv**2 * self.pktable[:, 13]    ## Plin -> k^2 Plin
 
         # Compute derivatives
         dPdlambda   = (pknutable_p - pknutable_m)/(2 * self.dlambda)

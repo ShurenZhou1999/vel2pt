@@ -14,27 +14,40 @@ class MLP_emulator:
     _gamma = 0.556    ## power index of linear growth rate, f = Omega_m(z)**gamma 
     om_lu = [0.28, 0.34]   ## Omega_m
     s8_lu = [0.01, 3.00]   ## sigma_8
+    _Pkl_kws = [ 
+        'p0', 'p2', 'p4', 
+        'u1', 'u3', 'u5', 
+        'uu0', 'uu2', 'uu4' ]
 
     def __init__(self, ):
         all_models = { }
-        for datakey in [ 'p0', 'p2', 'p4', 'u1', 'u3', 'u5', 'uu0', 'uu2', 'uu4' ]:
+        for datakey in self._Pkl_kws:
             all_models[datakey] = [ ]
-            Nbasis = 13
+            Nbasis = 15
             if datakey.startswith("uu") : Nbasis = 6
             for BasisKey in range(Nbasis):
                 all_models[datakey].append( 
-                    load_emulator(_path_emu + f"/model_checkpoints/model-fs8_{datakey}_{BasisKey}/checkpoint.pt" )
+                    load_emulator( _path_emu + f"/model_checkpoints/model-fs8_{datakey}_{BasisKey}/checkpoint.pt" )
                 )
         self.all_models = all_models
         self.s = all_models["p0"][0].r
         self._rbin = None
 
-        self.divider_gu = xiuu_divide_1_plus_xigg([1, 3], [1, 3, 5], [0, 2, 4], True)
+        self.divider_gu = xiuu_divide_1_plus_xigg([1, 3], [1, 3,  ], [0, 2, 4], True)
         self.divider_uu = xiuu_divide_1_plus_xigg([0, 2], [0, 2, 4], [0, 2, 4], True)
         self._alpha_fac_gg = np.array(100.)
         self._alpha_fac_gu = np.array(100.)
         self._alpha_fac_uu = np.array(100.)
-
+        
+        self._test()
+    
+    def _test(self, ):
+        for kw in self._Pkl_kws:
+            for emu in self.all_models[kw]:
+                pkl = emu([0.3, 0.8])[0]
+                assert np.allclose(len(pkl), len(self.s))
+        
+        
     @property
     def param_ranges(self, ):
         return self.om_lu, self.s8_lu
@@ -77,22 +90,25 @@ class MLP_emulator:
         return xi_out
             
         
-    def xi_ell_gg(self, p=[0, 0], bg=[0, 0, 0], ag = [0, 0], bx=None, ):
+    def xi_ell_gg(self, p=[0, 0], bg=[0, 0, 0, 0], ag = [0, 0], bx=None, ):
         """
-        Parameters:
-        [ Omega_m, sigma_8 ], 
-        [ b1, b2, bs], [alpha0, alpha2 ]
+        Parameters : 
+        p = [ Omega_m, sigma_8 ]
+        bg = [ b1, b2, bs, b3, ]  # not include `b_3` here
+        ag = [alpha0, alpha2 ]
+        bx : if it is None, calculate the auto-correlation
         """
         #b1, b2, bs, alpha0, alpha2, alpha4 
-        (b1, b2, bs), (alpha0, alpha2) = bg, ag *self._alpha_fac_gg
+        (b1, b2, bs, b3), (alpha0, alpha2) = bg, ag *self._alpha_fac_gg
         if bx is None : bx = bg
-        c1, c2, cs = bx    ## cross-correlation 
+        c1, c2, cs, c3 = bx    ## cross-correlation 
         alpha4 = 0
         bias_monomials = np.array([
             1, 
             0.5*(b1+c1), b1*c1, 
             0.5*(b2+c2), 0.5*(b1*c2+c1*b2), b2*c2, 
             0.5*(bs+cs), 0.5*(b1*cs+c1*bs), 0.5*(b2*cs+c2*bs), bs*cs, 
+            0.5*(b3+c3), 0.5*(b1*c3+c1*b3), 
             alpha0, alpha2, alpha4 
             ])
         pks_ell = [ np.array( bias_monomials @ [ emu(p)[0] for emu in self.all_models[kw] ] )
@@ -100,49 +116,56 @@ class MLP_emulator:
         return self._interpolate( 2, *pks_ell )
     
 
-    def xi_ell_gu(self, p=[0, 0], bg=[0, 0, 0], bv=[0,], ax = [0, 0]):
+    def xi_ell_gu(self, p=[0, 0], bg=[0, 0, 0, 0], bv=[0,], ax = [0, 0]):
         """
         Parameters:
-        [ Omega_m, sigma_8 ], 
-        [ b1, b2, bs], [bv ], alpha0, alpha2 ]
+        p = [ Omega_m, sigma_8 ]
+        bg = [ b1, b2, bs, b3 ]
+        bv = [ bv ]
+        ax = [ alpha0, alpha2 ]
         """
-        (b1, b2, bs), (vb1,), (alpha0, alpha2) = bg, bv, ax *self._alpha_fac_gu
-        vb2, vbs, alpha4 = (0, )*3
+        (b1, b2, bs, b3), (c1,), (alpha0, alpha2) = bg, bv, ax *self._alpha_fac_gu
+        c2, cs, c3, alpha4 = (0, )*4
         bias_monomials = np.array([
             1, 
-            0.5*(b1+vb1), b1*vb1, 
-            0.5*(b2+vb2), 0.5*(b2*vb1+vb2*b1), b2*vb2, 
-            0.5*(bs+vbs), 0.5*(bs*vb1+vbs*b1), 0.5*(bs*vb2+vbs*b2), bs*vbs, 
+            0.5*(b1+c1), b1*c1, 
+            0.5*(b2+c2), 0.5*(b1*c2+c1*b2), b2*c2, 
+            0.5*(bs+cs), 0.5*(b1*cs+c1*bs), 0.5*(b2*cs+c2*bs), bs*cs, 
+            0.5*(b3+c3), 0.5*(b1*c3+c1*b3), 
             alpha0, alpha2, alpha4 
             ])
         pks_ell = [ np.array( bias_monomials @ [ emu(p)[0] for emu in self.all_models[kw] ] )
-                   for kw in ["u1", "u3", "u5"] ]
+                   for kw in ["u1", "u3",   ] ]
         return self._interpolate( 1, *pks_ell )
     
     
-    def xi_ell_uu(self, p=[0, 0], bv=[0], av = [0, 0]):
+    def xi_ell_uu(self, p=[0, 0], bv=[0, ], av = [0, 0] ):
         """
         Parameters:
         [ Omega_m, sigma_8 ], 
         [ b1 ], [alpha0, alpha2 ]
         """
         (b1,), (alpha0, alpha2) = bv, av *self._alpha_fac_uu
-        alpha4 = 4
+        alpha4 = 0
         bias_monomials = np.array([
             1, b1, b1**2, 
             alpha0, alpha2, alpha4 
             ])
-        pks_ell = [ np.array( bias_monomials @ [ emu(p)[0] for emu in self.all_models[kw] ] )
+        pks_ell = [ np.asarray( bias_monomials @ [ emu(p)[0] for emu in self.all_models[kw] ] )
                    for kw in ["uu0", "uu2", "uu4"] ]
         return self._interpolate( 1, *pks_ell )
     
 
-    def predict(self, p=[0, 0], bg=[0, 0, 0], bv=[0,], ag = [0, 0], av = [0, 0], ax = [0, 0]):
+    def predict(self, 
+            p = [0, 0], 
+            bg = [0, 0, 0, 0], bv = [0,], 
+            ag = [0, 0], ax = [0, 0], av = [0, 0], 
+            ):
         xi_gg = self.xi_ell_gg(p, bg, ag)
         xi_gu = self.xi_ell_gu(p, bg, bv, ax)
         xi_uu = self.xi_ell_uu(p, bv, av)
         #return xi_gg, xi_gu, xi_uu
-        bv_ext = np.array([bv[0], 0, 0])
+        bv_ext = np.array([bv[0], 0, 0, 0])
         xi_ggx  = self.xi_ell_gg(p, bg, [0, 0], bv_ext)
         xi_ggxx = self.xi_ell_gg(p, bv_ext, [0, 0], )
         xi_gu = self.divider_gu(xi_gu[:2], xi_gu, xi_ggx )

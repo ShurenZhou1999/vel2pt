@@ -1,5 +1,6 @@
 import os, sys
 import numpy as np
+from scipy import optimize
 
 from pathlib import Path
 try:
@@ -114,17 +115,28 @@ class DataContainer:
         self.L_Mpc_h = self.L_Mpc * cosmo["h"]
         self.cosmo = cosmo
         #print(self.fn, loads["totMass_range"])
+        
     
     def cov_xi(self, rmin=18, rmax=200, 
                gg=True, gv=True, vv=True, ):
+        '''
+        gg, gv, vv : tuple of two bool variables
+        '''
         rs, simss_dd, simss_du, simss_uu = self.rs, self.simss_dd, self.simss_du, self.simss_uu
         nran, nk = simss_dd.shape[1], simss_dd.shape[2]
         a0 = np.zeros((nran, 0, nk))
         rcut = np.where( (rs > rmin) & (rs < rmax) )
+        
+        if not isinstance(gg, tuple) : gg = (gg, )*2
+        if not isinstance(gv, tuple) : gv = (gv, )*2
+        if not isinstance(vv, tuple) : vv = (vv, )*2
         dat = np.hstack([ 
-            ( simss_dd[:2].swapaxes(0, 1) if gg else a0 ), 
-            ( simss_du[:2].swapaxes(0, 1) if gv else a0 ),
-            ( simss_uu[:2].swapaxes(0, 1) if vv else a0 ),
+            ( simss_dd[0:1].swapaxes(0, 1) if gg[0] else a0 ), 
+            ( simss_dd[1:2].swapaxes(0, 1) if gg[1] else a0 ), 
+            ( simss_du[0:1].swapaxes(0, 1) if gv[0] else a0 ), 
+            ( simss_du[1:2].swapaxes(0, 1) if gv[1] else a0 ), 
+            ( simss_uu[0:1].swapaxes(0, 1) if vv[0] else a0 ), 
+            ( simss_uu[1:2].swapaxes(0, 1) if vv[1] else a0 ), 
             #simss_uu[:2].swapaxes(0, 1)
         ])[..., rcut].reshape(nran, -1)
 
@@ -260,14 +272,16 @@ class VelocityShotNoise:
 
     def __call__(self, 
                  rmin = 18, 
-                 rmax = 200
+                 rmax = 200, 
+                 kws = None
                  ):
         redges = self.redges
         Covell_gv_gv, Covell_gv_vv, Covell_vv_vv = self.Cov_ells
 
         rm = 0.5*(redges[1:] + redges[:-1])
         indr = (rm > rmin) & (rm < rmax)
-        kws = [
+        if kws is None:
+            kws = [
             ("gg", 0), 
             ("gg", 2), 
             ("gv", 1), 
@@ -299,6 +313,7 @@ class VelocityShotNoise:
         indr = (rm > rmin) & (rm < rmax)
         return self.diag_comps[ptype][ell][indr]
     
+    
 
 velshot = VelocityShotNoise()
 
@@ -313,6 +328,59 @@ from emulator.MLP_emulator import MLP_emulator
 emu = MLP_emulator()
 range_om, range_s8 = emu.param_ranges
 om_P18 = 0.316
+
+# test
+_ = emu.xi_ell_gu([0.3, 0.8])
+
+
+class FittingData:
+    rmin, rmax = 20, 160 
+    def __init__(self, 
+                 dl : DataContainer , 
+                 fit_type : str, 
+            ):
+        print( f"fitting type : {fit_type}", flush=True, )
+        rsim, sim_dd, sim_du, sim_uu = dl.rs, dl.sim_dd, dl.sim_du, dl.sim_uu
+        rmin, rmax = self.rmin, self.rmax
+        indr = (rsim > rmin) & (rsim < rmax)
+        emu.set_rbin( rsim[indr] )
+        
+        if fit_type=='vel':
+            vec_dat = np.hstack([ 
+                sim_uu[0][indr], sim_uu[1][indr],
+                ])
+            mat_cov = dl.cov_xi(rmin, rmax, False, False, True, )
+            cov_velshot = velshot(rmin=rmin, rmax=rmax, 
+                                 kws=[ ("vv", 0), ("vv", 2),])
+        elif fit_type=='rsd':
+            vec_dat = np.hstack([ 
+                sim_dd[0][indr], sim_dd[1][indr], 
+                ])
+            mat_cov = dl.cov_xi(rmin, rmax, True, False, False, ) 
+            cov_velshot = velshot(rmin=rmin, rmax=rmax, 
+                                 kws=[ ("gg", 0), ("gg", 2),  ])
+        elif fit_type=='joint':
+            vec_dat = np.hstack([ 
+                sim_dd[0][indr], sim_dd[1][indr], 
+                sim_du[0][indr], #sim_du[1][indr], 
+                sim_uu[0][indr], sim_uu[1][indr], 
+                ])
+            mat_cov = dl.cov_xi(rmin, rmax, True, (True, False), True, )
+            cov_velshot = velshot(rmin=rmin, rmax=rmax, kws=[ 
+                            ("gg", 0), ("gg", 2), 
+                            ("gv", 1), #("gv", 3), 
+                            ("vv", 0), ("vv", 2), 
+                            ])
+        mat_cov = ( mat_cov + cov_velshot ) *(680/500)**3
+
+        self.fit_type = fit_type
+        self.fit_r = rsim[indr]
+        self._data_vec = vec_dat
+        self._data_cov = mat_cov
+
+    def set_r(self, ):
+        emu.set_rbin( self.fit_r )
+
 
 
 #ArgInSim, ArgInSamp = eval(sys.argv[1]), eval(sys.argv[2])
@@ -332,35 +400,25 @@ dl = DataContainer(
             param = ptrue, 
             label = SimName ,   
             )
-rsim, sim_dd, sim_du, sim_uu = dl.rs, dl.sim_dd, dl.sim_du, dl.sim_uu
-print("read : " + f"corrfuncs_{SimName}_z75_sample-{ArgInSamp}_subsRot-64.npz", flush=True, )
+print("load data: " + f"corrfuncs_{SimName}_z75_sample-{ArgInSamp}_subsRot-64.npz", flush=True, )
+print(f"ArgOpt = {ArgOpt}", flush=True, )
 
-rmin, rmax = 20, 160
-indr = (rsim > rmin) & (rsim < rmax)
-emu.set_rbin( rsim[indr] )
-vec_dat = np.hstack([ 
-    sim_dd[0][indr], sim_dd[1][indr], 
-    sim_du[0][indr], sim_du[1][indr], 
-    sim_uu[0][indr], sim_uu[1][indr], 
-    ])
-
-mat_cov = dl.cov_xi(rmin, rmax, True, True, True)
-cov_velshot = velshot(rmin=rmin, rmax=rmax)
-mat_cov = ( mat_cov + cov_velshot ) *(680/500)**3
 
 
 
 ## ---------------------------------------------------------------------------
 ## ---------------------------------------------------------------------------
 
-from scipy import optimize
-
-emu.set_rbin( rsim[indr] )
 
 class ModelFitting:
-    def __init__(self, dat_cov, dat_vec, opt=0, ):
+    def __init__(self, _fitdata, ):  
+        fit_type = _fitdata.fit_type
+        dat_vec, dat_cov = _fitdata._data_vec , _fitdata._data_cov
+        _fitdata.set_r()
+        print( f"ModelFitting : fit_type={fit_type}", flush=True, )
+        
         cov_val, cov_vec = np.linalg.eigh(dat_cov)
-        eigsInd = cov_val > cov_val.max() *1e-12
+        eigsInd = cov_val > cov_val.max() *1e-15
         cov_val_inv = 1 / cov_val[eigsInd]
         cov_vec = cov_vec[:, eigsInd]
         self._dcov_vec = cov_vec
@@ -368,21 +426,40 @@ class ModelFitting:
         self._dvec = dat_vec
 
         om_P18 = 0.316
-        if opt==0:
-            self.Nparam = 11
-            self._pvec = lambda ps : ( [om_P18, ps[0]], ps[1:4], ps[4:5], ps[5:7], ps[7:9], ps[9:11] )
-        elif opt==1:
-            self.Nparam = 9
-            self._pvec = lambda ps : ( [om_P18, ps[0]], ps[1:4], ps[4:5], ps[5:7], [ps[7], 0], [ps[8], 0] )
-        elif opt==2:
-            self.Nparam = 8
-            self._pvec = lambda ps : ( [om_P18, ps[0]], ps[1:4], ps[4:5], [ps[5], 0.], [ps[6], 0.], [ps[7], 0.] )
+        
+        r'''
+            p, bg, bv, ag, ax, av
+        '''
+        if fit_type=='vel':
+            self.Nparam = 2
+            self._pvec = lambda ps : ( [om_P18, ps[0]],  
+                                       [0, 0, 0, 0], ps[1:2], [0, 0], [0, 0], )
+            
+        elif fit_type=='rsd':
+            #self.Nparam = 6 
+            #self._pvec = lambda ps : ( [om_P18, ps[0]], 
+            #                           ps[1:5], [0, ], [ps[5], 0], [0, 0], )
+            self.Nparam = 5
+            self._pvec = lambda ps : ( [om_P18, ps[0]], 
+                                       [ps[1], ps[2], ps[3], 0], [0, ], [ps[4], 0], [0, 0], )
+        
+        elif fit_type=='joint' or "cross":
+            #self.Nparam = 8
+            #self._pvec = lambda ps : ( [om_P18, ps[0]], 
+            #                           ps[1:5], ps[5:6], [ps[6], 0], [ps[7], 0], )
+            self.Nparam = 7
+            self._pvec = lambda ps : ( [om_P18, ps[0]], 
+                                       [ps[1], ps[2], ps[3], 0], ps[4:5], [ps[5], 0], [ps[6], 0], )
+                
         else:
             raise ValueError("Invalid option for model fitting.")
-        
+
+        print( f"ModelFitting : number of parameters = {self.Nparam}", flush=True, )
+        self.fit_type = _fitdata.fit_type
+    
     def pvec_to_bias(self, ps):
         r'''
-        p, bg, bv, ag, av, ax
+        p, bg, bv, ag, ax
         '''
         return self._pvec(ps)
 
@@ -391,16 +468,33 @@ class ModelFitting:
         if s8 < range_s8[0] or s8 > range_s8[1] : 
             return - np.inf
         return 0
-    
-    def log_probability(self, theta):
-        p, bg, bv, ag, av, ax = self.pvec_to_bias(theta)
-        (xi_gg_l0, xi_gg_l2), (xi_gu_l1, xi_gu_l3), (xi_uu_l0, xi_uu_l2) = emu.predict(p, bg, bv, ag, av, ax)
-        deltaP = np.hstack([ xi_gg_l0, xi_gg_l2, 
-                             xi_gu_l1, xi_gu_l3, 
+
+    def model(self, theta):
+        p, bg, bv, ag, ax = self.pvec_to_bias(theta)
+        (xi_gg_l0, xi_gg_l2), (xi_gu_l1, xi_gu_l3), (xi_uu_l0, xi_uu_l2) = emu.predict(p, bg, bv, ag, ax, )
+        fit_type = self.fit_type
+        
+        if   fit_type=='vel':
+            mvec = np.hstack([ xi_uu_l0, xi_uu_l2, ])
+        elif fit_type=='rsd':
+            mvec = np.hstack([ xi_gg_l0, xi_gg_l2, ])
+        elif fit_type=='joint':
+            mvec = np.hstack([ xi_gg_l0, xi_gg_l2, 
+                             xi_gu_l1, #xi_gu_l3, 
                              xi_uu_l0, xi_uu_l2, 
-                             ]) - self._dvec
-        chi2 = self._dcov_val @ (deltaP @ self._dcov_vec)**2 
+                             ])
+        elif fit_type=='cross':
+            mvec = np.hstack([ xi_gg_l0, xi_gg_l2, 
+                             xi_gu_l1, #xi_gu_l3, 
+                             ])
+        return mvec
+        
+    def log_probability(self, theta):
         lp = self.__class__.log_prior(theta[0])
+        if not np.isfinite(lp):
+            return lp, lp
+        deltaP = self.model(theta) - self._dvec
+        chi2 = self._dcov_val @ (deltaP @ self._dcov_vec)**2 
         llp = lp - 0.5 * chi2
         return llp, llp
     
@@ -408,23 +502,27 @@ class ModelFitting:
         return - self.log_probability(ps)[0]
 
 
-lossfunc = ModelFitting(mat_cov, vec_dat, opt=ArgOpt)
 
-np.random.seed(42)
+
+
+fit_type = [ "joint", "rsd", "vel" ][ArgOpt]
+fitdata = FittingData(dl=dl, fit_type=fit_type)
+lossfunc = ModelFitting(fitdata)
+
+np.random.seed(2)
 result = {"fun":1e30}
-for _ in range(1+1*(not is_debug)):
+for _ in range( 3 - 2*is_debug ):
     init_params = np.random.uniform(1, 2, size=lossfunc.Nparam, )
     init_params[0] = 0.8
     result_ = optimize.minimize(
                 lossfunc.func_minmized, init_params, method='Powell', 
                 options={'maxiter': 300, 'disp': False, } )
-    result = result_
+    if result_["fun"] < result["fun"]:
+        result = result_
 
 p_bestfit = result["x"]
 
-print( "bestfit :", p_bestfit, flush=True, )
-print( r"chi^2 / N", result["fun"] / len(vec_dat) , flush=True, )
-
+print( r"chi^2 / N = ", result["fun"] / len(fitdata._data_vec) )
 
 
 ## ---------------------------------------------------------------------------
@@ -433,10 +531,10 @@ print( r"chi^2 / N", result["fun"] / len(vec_dat) , flush=True, )
 import emcee
 from getdist import plots, MCSamples
 
-emu.set_rbin( rsim[indr] )
+fitdata.set_r()
 ndim = len(p_bestfit)
 nwalkers = 4*ndim
-nsteps = 30000 //(2000 if is_debug else 1)
+nsteps = 50000 //(2000 if is_debug else 1)
 
 initial_scale = np.array([0.01, ] + [0.05, ]*(ndim-1))
 initial = p_bestfit + np.random.uniform(-1, 1, (nwalkers, ndim)) * initial_scale[None]
@@ -455,7 +553,7 @@ tau = sampler.get_autocorr_time(quiet=True)
 print("autocorr_time", tau)
 
 PathSaved = PathCurrent + "/.././data/mcmc_chain/"
-fn = f"mcmc_flamingo_{SimName}_sample-{ArgInSamp}_Opt{ArgOpt}_rmin{rmin}-rmax{rmax}.npz"
+fn = f"mcmc_flamingo_{SimName}_sample-{ArgInSamp}_{fit_type}_rmin{fitdata.rmin}-rmax{fitdata.rmax}.npz"
 if is_debug:
     fn = "debug__" + fn
 np.savez( PathSaved + fn, 
