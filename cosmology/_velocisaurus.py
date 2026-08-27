@@ -604,10 +604,9 @@ class PV_Correlations(LPT_RSD):
         s, xi_real = self.pk2xi(kv, pktable_not_rsd, 0)
 
         ## NOTE : 
-        ## The additional minus sign (-1)^\ell come from the transformation from `P_\ell` to `\xi_\ell`, 
-        ## where the $(-i)^\ell$ term is required but not included in `sph.sph` (given the Fourier transform conversion in the paper!). 
         ## The additional (-i)^n arise because of the derivative formula for velocity (Eq.(28)), `n` is the power of pairwise velocity. 
-        ## In total, there is $(-i)^{\ell+n}$. 
+        ## The additional minus sign (-1)^\ell come from the transformation from `P_\ell` to `\xi_\ell`, 
+        ##      where the $(-i)^\ell$ term is required but not included in `sph.sph`
         xi_p2 *= - 1 
         xi_v1 *= - 0.5 
         xi_v3 *=   0.5 
