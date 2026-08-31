@@ -334,78 +334,34 @@ class PV_Correlations(LPT_RSD):
             
             if self.one_loop:
                 ## <u1 u2> 1-loop
-                bias_integrands[0,:] += 1.0 * (
+                bias_integrands[0,:] += (
                     (6*self.uu_X13 + 4*self.uu_X22 ) * mu0 + (6*self.uu_Y13 + 4*self.uu_Y22 ) * nq2 
                 )
-                ## TODO : Why the additional -1/2 is needed above ?
                 ## < Delta u_1 u_2 > 
-                bias_integrands[0,:] += 1.0 * (
-                                        - ( K *mu1 + f*kpar*nq1 ) *  self.puu211_V1  \
-                                        - ( Kn*nq1 + f*kpar*nq1 ) * (self.puu211_V2 + self.puu211_V3)   \
-                                        - ( K *mu_nq2 + f*kpar *nq3 ) * self.puu211_T
+                bias_integrands[0,:] += (
+                    - ( K *mu1 + f*kpar*nq1 ) *  self.puu211_V1  \
+                    - ( Kn*nq1 + f*kpar*nq1 ) * (self.puu211_V2 + self.puu211_V3)   \
+                    - ( K *mu_nq2 + f*kpar *nq3 ) * self.puu211_T
                 )
-                bias_integrands[0,:] += 1.0 * (
-                                        - 4 * K *mu1 * self.puu112_V1  \
-                                        - 4 * Kn*nq1 *(self.puu112_V2 + self.puu112_V3)  \
-                                        - 4 * K*mu_nq2 * self.puu112_T 
+                bias_integrands[0,:] += (
+                    - 4 * K *mu1 * self.puu112_V1  \
+                    - 4 * Kn*nq1 *(self.puu112_V2 + self.puu112_V3)  \
+                    - 4 * K*mu_nq2 * self.puu112_T 
                 )
                 
-                '''
-                bias_integrands[0,:] += (6*self.X13 + 4*self.X22) * mu0 + (6*self.Y13 + 4*self.Y22) * nq2 
-
-                bias_integrands[0,:] +=  \
-                                (-4 *(K*mu1 + Kn*nq1) - 2*(Kn + f*kpar)*nq1 ) * self.V1 + \
-                                (-4 * Kn * nq1 - K * mu1 - f*kpar*nq1)*self.V3  + \
-                                (-5 * K * mu_nq2 - f*kpar * nq3) * self.T # Wijk
-                '''
-            
-            if 0 and self.one_loop:
-                Xloop, Yloop = (6*self.X13 + 4*self.X22), (6*self.Y13 + 4*self.Y22)
-                bias_integrands[0,:] += 0.5 * ( self.Xlin_tot*Xloop * Kn**2 * mu0 
-                                        + (self.Xlin_tot*Yloop + Xloop* self.Ylin_tot) * Kn*K*mu_nq1 
-                                        + self.Ylin_tot*Yloop * K**2 * mu2_nq2 )
-                
-                mu_nq3 = self.Anu**3 * G04s[l] + 3*self.Anu**2*self.Bnu*G13s[l] + 3*self.Anu*self.Bnu**2*G22s[l] #+ self.Bnu**3*G31s[l]
-                nq4 = self.Anu**4 * G04s[l] + 4*self.Anu**3*self.Bnu*G13s[l] + 6*self.Anu**2*self.Bnu**2*G22s[l] #+ 4*self.Anu*self.Bnu**3*G31s[l] + self.Bnu**4*G40s[l]
-                mu3_nq2 = 0 # self.Anu**2 * G05s[l] + 2*self.Anu*self.Bnu*G14s[l] + self.Bnu**2*G23s[l]
-                mu2_nq3 = 0 # self.Anu**3 * G05s[l] + 3*self.Anu**2*self.Bnu*G14s[l] + 3*self.Anu*self.Bnu**2*G23s[l] + self.Bnu**3*G32s[l]
-
-                bias_integrands[0, :] += (
-                    -0.5 * (
-                        2*(Ksq + 2*f*Kn*kpar) * mu0 * self.X13
-                        + 2*(Ksq*mu2 + 2*f*K*kpar*mu_nq1) * self.Y13
-                        + (Ksq + 2*f*Kn*kpar + f**2*kpar**2) * mu0 * self.X22
-                        + (Ksq*mu2 + 2*f*K*kpar*mu_nq1 + f**2*kpar**2*nq2) * self.Y22
-                    ) * self.uu_Xlin
-                    -0.5 * (
-                        2*(Ksq + 2*f*Kn*kpar) * nq2 * self.X13
-                        + 2*(Ksq*mu2_nq2 + 2*f*K*kpar*mu_nq3) * self.Y13
-                        + (Ksq + 2*f*Kn*kpar + f**2*kpar**2) * nq2 * self.X22
-                        + (Ksq*mu2_nq2 + 2*f*K*kpar*mu_nq3 + f**2*kpar**2*nq4) * self.Y22
-                    ) * self.uu_Ylin
-                )
-                bias_integrands[0, :] += (
-                    0.5 * (
-                        2*K*( Ksq + f*K*kpar) * mu1 * self.V1
-                        + Ksq * (K*mu1 + f*kpar*nq1) * self.V3
-                        + Ksq * (K*mu3 + f*kpar*mu2_nq1) * self.T
-                    ) * self.uu_Xlin
-                    + 0.5 * (
-                        2*K*( Ksq + f*K*kpar) * mu_nq2 * self.V1
-                        + Ksq * (K*mu_nq2 + f*kpar*nq3) * self.V3
-                        + Ksq * (K*mu3_nq2 + f*kpar*mu2_nq3) * self.T
-                    ) * self.uu_Ylin
-                )
             
             ## <u1 u2> <\Delta(\delta_1+\delta_2)>
             bias_integrands[1,:] = -2* self.Ulin* K* (self.uu_Xlin*mu1 + self.uu_Ylin*mu_nq2)
             ## -1/4 <\Delta u_{12}> <u_{12}(\delta_1+\delta_2)>
             bias_integrands[1,:] +=    self.Ulin* ( Kn*nq1 *self.Xlin_tot + K*mu_nq2 *self.Ylin_tot )
             ## <(\delta_1+\delta_2) u1 u2>
-            bias_integrands[1,:] += 2 * (self.uu_X10 * mu0 + self.uu_Y10 * nq2)  
+            bias_integrands[1,:] += 4 * (self.uu_X10 * mu0 + self.uu_Y10 * nq2)  
             
             ## <u2\delta_1> <u1\delta_2>  +  <u1 u2> <\delta_1 \delta_2>
-            bias_integrands[2,:] = -0.5 * self.Ulin**2 * nq2 + self.corlin * (self.uu_Xlin * mu0 + self.uu_Ylin * nq2)
+            bias_integrands[2,:] = ( 
+                    - self.Ulin**2 * nq2 
+                    + self.corlin * (self.uu_Xlin * mu0 + self.uu_Ylin * nq2)
+            )
             
             # Counterterm
             bias_integrands[-1,:] =  self.corlin * mu0
@@ -604,9 +560,11 @@ class PV_Correlations(LPT_RSD):
         s, xi_real = self.pk2xi(kv, pktable_not_rsd, 0)
 
         ## NOTE : 
-        ## The additional (-i)^n arise because of the derivative formula for velocity (Eq.(28)), `n` is the power of pairwise velocity. 
-        ## The additional minus sign (-1)^\ell come from the transformation from `P_\ell` to `\xi_\ell`, 
-        ##      where the $(-i)^\ell$ term is required but not included in `sph.sph`
+        ## two source of the minus sign 
+        ## (1) The additional 1/i^n arise because of the derivative formula for velocity (Eq.(28)), `n` is the power of pairwise velocity. 
+        ## (2) The additional minus sign i^\ell come from the transformation from `P_\ell` to `\xi_\ell`, 
+        ##      where the $i^\ell$ term is required but not included in `sph.sph`
+        ## The pairwise-velocity (ell=1) further differs from `P_{01}` by a minus sign. 
         xi_p2 *= - 1 
         xi_v1 *= - 0.5 
         xi_v3 *=   0.5 
