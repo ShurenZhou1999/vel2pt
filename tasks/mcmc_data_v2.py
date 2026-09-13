@@ -13,7 +13,6 @@ sys.path.append(PathCurrent+'/../')
 is_debug = False
 ArgNJK  = eval(sys.argv[1])   ## 0, 1; number of Jackknife sub-samples, 20^2 or 25^2
 ArgType = eval(sys.argv[2])   ## 0, 1, 2; the data set, using vel, rsd, or joint fitting
-ArgOpt  = eval(sys.argv[3])   ## 0, 1; the fitting parameter set
 
 
 ## ----------------------------------------------------------------------------
@@ -26,7 +25,7 @@ def inv_Hartlap_factor( cov, n):
     ## https://arxiv.org/pdf/astro-ph/0608064
     return (n - cov.shape[0] - 2) / (n - 1) #* np.linalg.pinv(cov)
 
-NJK = [ 20**2, 25**2, ][ArgNJK]
+NJK = [ 20**2, 25**2, 13**2, ][ArgNJK]
 cat_gv = ReadResult_gv( NJK , zbin=3)
 
 
@@ -118,11 +117,11 @@ class FittingData:
 
 
 class ModelFitting:
-    def __init__(self, _fitdata, opt=0, ):
+    def __init__(self, _fitdata, ):
         fit_type = _fitdata.fit_type
         dat_vec, dat_cov = _fitdata._data_vec , _fitdata._data_cov
         _fitdata.set_r()
-        print( f"ModelFitting : fit_type={fit_type}, opt={opt}", flush=True, )
+        print( f"ModelFitting : fit_type={fit_type} ", flush=True, )
 
         cov_val, cov_vec = np.linalg.eigh(dat_cov)
         eigsInd = cov_val > cov_val.max() *1e-15
@@ -131,49 +130,31 @@ class ModelFitting:
         self._dcov_vec = cov_vec
         self._dcov_val = cov_val_inv
         self._dvec = dat_vec
-        self.opt = opt
         self.fit_type = fit_type
 
         om_P18 = 0.316
 
         r'''
-            p, bg, bv, ag, ax, av
+            p, bg, ag, ax, av
         '''
         if fit_type=='vel':
-            if opt == -1 :            ##### TEST MODE
-                self.Nparam = 1
-                self._pvec = lambda ps : ( [om_P18, 0.81 ],
-                                           [0, 0, 0, 0], ps[0:1], [0, 0], [0, 0], )
-                print("ModelFitting : TEST bias model fitting ... ", flush=True)      #####
-            else :
-                self.Nparam = 2
-                self._pvec = lambda ps : ( [om_P18, ps[0]],
-                                           [0, 0, 0, 0], ps[1:2], [0, 0], [0, 0], )
-
+            self.Nparam = 2
+            self._pvec = lambda ps : ( [om_P18, ps[0]],  
+                                       [ps[1], 0, 0, 0], 
+                                       [0, 0], [0, 0], [0, 0], )
+            
         elif fit_type=='rsd':
-            if opt == -1 :            ##### TEST MODE
-                self.Nparam = 3
-                self._pvec = lambda ps : ( [om_P18, 0.81 ],
-                                           [ps[0], ps[1], ps[2], 0], [0, ], [0, 0], [0, 0], )
-                print("ModelFitting : TEST bias model fitting ... ", flush=True)      #####
-            else:
-                self.Nparam = 4
-                self._pvec = lambda ps : ( [om_P18, ps[0]],
-                                           [ps[1], ps[2], ps[3], 0], [0, ], [0, 0], [0, 0], )
-                #raise ValueError(f"Wrong fitting type: fit_type={fit_type}, opt={opt}")
-
+            self.Nparam = 4 
+            self._pvec = lambda ps : ( [om_P18, ps[0]], 
+                                       [ps[1], ps[2], ps[3], 0, ], 
+                                       [0, 0], [0, 0], [0, 0], )
+        
         elif fit_type=='joint' or "cross":
-            if opt == -1 :            ##### TEST MODE
-                self.Nparam = 5
-                self._pvec = lambda ps : ( [om_P18, 0.81 ],
-                                           [ps[0], ps[1], ps[2], 0], ps[3:4], [0, 0], [ps[4], 0], )
-                print("ModelFitting : TEST bias model fitting ... ", flush=True)      #####
-            else:
-                self.Nparam = 6
-                self._pvec = lambda ps : ( [om_P18, ps[0]],
-                                           [ps[1], ps[2], ps[3], 0], ps[4:5], [0, 0], [ps[5], 0], )
-                #raise ValueError(f"Wrong fitting type: fit_type={fit_type}, opt={opt}")
-
+            self.Nparam = 5 
+            self._pvec = lambda ps : ( [om_P18, ps[0]], 
+                                       [ps[1], ps[2], ps[3], 0, ], 
+                                       [0, 0], [ps[4], 0], [0, 0], )
+                
         else:
             raise ValueError("Invalid option for model fitting.")
 
@@ -212,10 +193,7 @@ class ModelFitting:
         return mvec
 
     def log_probability(self, theta):
-        if self.opt == -1:                 ##### TEST MODE
-            lp = 0
-        else:
-            lp = self.__class__.log_prior(theta[0])
+        lp = self.__class__.log_prior(theta[0])
         if not np.isfinite(lp):
             return lp, lp
         deltaP = self.model(theta) - self._dvec
@@ -231,7 +209,7 @@ class ModelFitting:
 fit_type = [ 'joint', 'vel', "rsd", ][ArgType]
 
 fitdata = FittingData(cat_gv, fit_type)
-lossfunc = ModelFitting( fitdata, opt=ArgOpt-1,  )
+lossfunc = ModelFitting( fitdata  )
 
 np.random.seed(42)
 result = {"fun":1e30}
@@ -256,7 +234,7 @@ import emcee
 fitdata.set_r()
 ndim = len(p_bestfit)
 nwalkers = 4*ndim
-nsteps = 100000 //(2000 if is_debug else 1)
+nsteps = 50000 //(2000 if is_debug else 1)
 
 initial_scale = np.array([0.01, ] + [0.05, ]*(ndim-1))
 initial = p_bestfit + np.random.uniform(-1, 1, (nwalkers, ndim)) * initial_scale[None]
@@ -274,7 +252,7 @@ print("autocorr_time", tau)
 
 
 PathSaved = PathCurrent + "/.././data/mcmc_chain/"
-fn = f"mcmc_data_v2__CovNJK{cat_gv.nsubs}_{fit_type}_opt{ArgOpt}.npz"
+fn = f"mcmc_data_v2__CovNJK{cat_gv.nsubs}_{fit_type}.npz"
 if is_debug:
     fn = "debug__" + fn
 np.savez( PathSaved + fn,

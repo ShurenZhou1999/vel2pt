@@ -509,7 +509,11 @@ class PV_Correlations(LPT_RSD):
         ##      0 for velocity auto-correlation  (k^2 v^2 = k^2 (\delta/k)^2 = \delta^2)
         nu_true = nu_trues[ :, None, ]
         k_true  = ktrue_fac[:, None, ] * kv[None, :, ]
-        for pks, kpow, nupow in zip([pknutable, dPdlambda, d2Pdlambda2], [2, 1, 0], [0, 1, 0]):
+        for pks, kpow, nupow in zip(
+                    [pknutable, dPdlambda, d2Pdlambda2], 
+                    [2, 1, 0], 
+                    [0, 1, 0], 
+                ):
             pks[:, :, -3] = k_true**kpow * nu_true** nupow    * pknu_linPk
             pks[:, :, -2] = k_true**kpow * nu_true**(nupow+2) * pknu_linPk
             pks[:, :, -1] = k_true**kpow * nu_true**(nupow+4) * pknu_linPk

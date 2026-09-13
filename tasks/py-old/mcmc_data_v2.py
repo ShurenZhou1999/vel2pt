@@ -26,7 +26,7 @@ def inv_Hartlap_factor( cov, n):
     ## https://arxiv.org/pdf/astro-ph/0608064
     return (n - cov.shape[0] - 2) / (n - 1) #* np.linalg.pinv(cov)
 
-NJK = [ 20**2, 25**2, 13**2, ][ArgNJK]
+NJK = [ 20**2, 25**2, ][ArgNJK]
 cat_gv = ReadResult_gv( NJK , zbin=3)
 
 
@@ -62,10 +62,10 @@ class FittingData:
 
         if fit_type=='vel':
             datakeys = [
-                "uu-l0", #"uu-l2"
+                "uu-l0", "uu-l2"
                 ]
             vec_aH = [
-                _aH**2, #_aH**2,
+                _aH**2, _aH**2,
             ]
         elif fit_type=='rsd':
             datakeys = [
@@ -78,12 +78,12 @@ class FittingData:
             datakeys = [
                 "gg-l0", "gg-l2",
                 "gu-l1", #"gu-l3",
-                "uu-l0", #"uu-l2"
+                "uu-l0", "uu-l2"
                 ]
             vec_aH = [
                 1, 1,
                 _aH, #_aH,
-                _aH**2, #_aH**2,
+                _aH**2, _aH**2,
             ]
         elif fit_type=='cross':
             datakeys = [
@@ -152,26 +152,26 @@ class ModelFitting:
 
         elif fit_type=='rsd':
             if opt == -1 :            ##### TEST MODE
-                self.Nparam = 4
+                self.Nparam = 3
                 self._pvec = lambda ps : ( [om_P18, 0.81 ],
-                                           [ps[0], ps[1], ps[2], 0], [0, ], [ps[3], 0], [0, 0], )
+                                           [ps[0], ps[1], ps[2], 0], [0, ], [0, 0], [0, 0], )
                 print("ModelFitting : TEST bias model fitting ... ", flush=True)      #####
             else:
-                self.Nparam = 5
+                self.Nparam = 4
                 self._pvec = lambda ps : ( [om_P18, ps[0]],
-                                           [ps[1], ps[2], ps[3], 0], [0, ], [ps[4], 0], [0, 0], )
+                                           [ps[1], ps[2], ps[3], 0], [0, ], [0, 0], [0, 0], )
                 #raise ValueError(f"Wrong fitting type: fit_type={fit_type}, opt={opt}")
 
         elif fit_type=='joint' or "cross":
             if opt == -1 :            ##### TEST MODE
-                self.Nparam = 6
+                self.Nparam = 5
                 self._pvec = lambda ps : ( [om_P18, 0.81 ],
-                                           [ps[0], ps[1], ps[2], 0], ps[3:4], [ps[4], 0], [ps[5], 0], )
+                                           [ps[0], ps[1], ps[2], 0], ps[3:4], [0, 0], [ps[4], 0], )
                 print("ModelFitting : TEST bias model fitting ... ", flush=True)      #####
             else:
-                self.Nparam = 7
+                self.Nparam = 6
                 self._pvec = lambda ps : ( [om_P18, ps[0]],
-                                           [ps[1], ps[2], ps[3], 0], ps[4:5], [ps[5], 0], [ps[6], 0], )
+                                           [ps[1], ps[2], ps[3], 0], ps[4:5], [0, 0], [ps[5], 0], )
                 #raise ValueError(f"Wrong fitting type: fit_type={fit_type}, opt={opt}")
 
         else:
@@ -197,15 +197,13 @@ class ModelFitting:
         fit_type = self.fit_type
 
         if   fit_type=='vel':
-            mvec = np.hstack([ xi_uu_l0,
-                            #xi_uu_l2,
-                            ])
+            mvec = np.hstack([ xi_uu_l0, xi_uu_l2, ])
         elif fit_type=='rsd':
             mvec = np.hstack([ xi_gg_l0, xi_gg_l2, ])
         elif fit_type=='joint':
             mvec = np.hstack([ xi_gg_l0, xi_gg_l2,
                              xi_gu_l1, #xi_gu_l3,
-                             xi_uu_l0, #xi_uu_l2,
+                             xi_uu_l0, xi_uu_l2,
                              ])
         elif fit_type=='cross':
             mvec = np.hstack([ xi_gg_l0, xi_gg_l2,
@@ -258,7 +256,7 @@ import emcee
 fitdata.set_r()
 ndim = len(p_bestfit)
 nwalkers = 4*ndim
-nsteps = 60000 //(2000 if is_debug else 1)
+nsteps = 100000 //(2000 if is_debug else 1)
 
 initial_scale = np.array([0.01, ] + [0.05, ]*(ndim-1))
 initial = p_bestfit + np.random.uniform(-1, 1, (nwalkers, ndim)) * initial_scale[None]
@@ -276,7 +274,7 @@ print("autocorr_time", tau)
 
 
 PathSaved = PathCurrent + "/.././data/mcmc_chain/"
-fn = f"mcmc_data_v4__CovNJK{cat_gv.nsubs}_{fit_type}_opt{ArgOpt}.npz"
+fn = f"mcmc_data_v2__CovNJK{cat_gv.nsubs}_{fit_type}_opt{ArgOpt}.npz"
 if is_debug:
     fn = "debug__" + fn
 np.savez( PathSaved + fn,

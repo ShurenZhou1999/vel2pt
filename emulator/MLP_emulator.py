@@ -67,6 +67,7 @@ class MLP_emulator:
 
     ##
     def aH(self, om = 0.316):
+        ''' conformal Hubble parameter [h * km/s/Mpc] '''
         z = self._z
         return 100 * np.sqrt( om*(1+z)**3 + 1-om ) /(1+z)
     ## ----------------------------------------------------------------
@@ -90,18 +91,20 @@ class MLP_emulator:
         return xi_out
             
         
-    def xi_ell_gg(self, p=[0, 0], bg=[0, 0, 0, 0], ag = [0, 0], bx=None, ):
+    def xi_ell_gg(self, p=[0, 0], bg=[0, 0, 0, 0], ag = [0, 0], bg2 = None, ):
         """
-        Parameters : 
+        Galaxy density-density correlation function
+        --------------------------------------------
+        Param: 
         p = [ Omega_m, sigma_8 ]
         bg = [ b1, b2, bs, b3, ]  # not include `b_3` here
         ag = [alpha0, alpha2 ]
-        bx : if it is None, calculate the auto-correlation
+        bg2 : if it is None, calculate the auto-correlation
         """
         #b1, b2, bs, alpha0, alpha2, alpha4 
         (b1, b2, bs, b3), (alpha0, alpha2) = bg, ag *self._alpha_fac_gg
-        if bx is None : bx = bg
-        c1, c2, cs, c3 = bx    ## cross-correlation 
+        if bg2 is None : bg2 = bg
+        c1, c2, cs, c3 = bg2    ## cross-correlation 
         alpha4 = 0
         bias_monomials = np.array([
             1, 
@@ -116,16 +119,20 @@ class MLP_emulator:
         return self._interpolate( 2, *pks_ell )
     
 
-    def xi_ell_gu(self, p=[0, 0], bg=[0, 0, 0, 0], bv=[0,], ax = [0, 0]):
+    def xi_ell_gu(self, p=[0, 0], bg=[0, 0, 0, 0], ax = [0, 0], bg2=None ):
         """
-        Parameters:
+        Galaxy density-velocity correlation function (half of pairwise velocity)
+        --------------------------------------------
+        Param: 
         p = [ Omega_m, sigma_8 ]
         bg = [ b1, b2, bs, b3 ]
         bv = [ bv ]
         ax = [ alpha0, alpha2 ]
         """
-        (b1, b2, bs, b3), (c1,), (alpha0, alpha2) = bg, bv, ax *self._alpha_fac_gu
-        c2, cs, c3, alpha4 = (0, )*4
+        (b1, b2, bs, b3), (alpha0, alpha2) = bg, ax *self._alpha_fac_gu
+        if bg2 is None : bg2 = bg
+        c1, c2, cs, c3 = bg2    ## cross-correlation 
+        alpha4 = 0
         bias_monomials = np.array([
             1, 
             0.5*(b1+c1), b1*c1, 
@@ -141,7 +148,9 @@ class MLP_emulator:
     
     def xi_ell_uu(self, p=[0, 0], bv=[0, ], av = [0, 0] ):
         """
-        Parameters:
+        Velocity-velocity correlation function
+        --------------------------------------
+        Param: 
         [ Omega_m, sigma_8 ], 
         [ b1 ], [alpha0, alpha2 ]
         """
@@ -158,18 +167,16 @@ class MLP_emulator:
 
     def predict(self, 
             p = [0, 0], 
-            bg = [0, 0, 0, 0], bv = [0,], 
+            bg = [0, 0, 0, 0], 
             ag = [0, 0], ax = [0, 0], av = [0, 0], 
             ):
         xi_gg = self.xi_ell_gg(p, bg, ag)
-        xi_gu = self.xi_ell_gu(p, bg, bv, ax)
-        xi_uu = self.xi_ell_uu(p, bv, av)
+        xi_gu = self.xi_ell_gu(p, bg, ax)
+        xi_uu = self.xi_ell_uu(p, bg[:1], av)
         #return xi_gg, xi_gu, xi_uu
-        bv_ext = np.array([bv[0], 0, 0, 0])
-        xi_ggx  = self.xi_ell_gg(p, bg, [0, 0], bv_ext)
-        xi_ggxx = self.xi_ell_gg(p, bv_ext, [0, 0], )
-        xi_gu = self.divider_gu(xi_gu[:2], xi_gu, xi_ggx )
-        xi_uu = self.divider_uu(xi_uu[:2], xi_uu, xi_ggxx)
+        xi_linbias = self.xi_ell_gg(p, [bg[0], 0, 0, 0] )
+        xi_gu = self.divider_gu(xi_gu[:2], xi_gu, xi_linbias)
+        xi_uu = self.divider_uu(xi_uu[:2], xi_uu, xi_linbias)
         return xi_gg[:2], xi_gu[:2], xi_uu[:2]
 
 
