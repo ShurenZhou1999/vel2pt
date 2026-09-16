@@ -170,13 +170,14 @@ class MLP_emulator:
             bg = [0, 0, 0, 0], 
             ag = [0, 0], ax = [0, 0], av = [0, 0], 
             ):
+        blin = [bg[0], 0, 0, 0]
         xi_gg = self.xi_ell_gg(p, bg, ag)
-        xi_gu = self.xi_ell_gu(p, bg, ax)
+        xi_gu = self.xi_ell_gu(p, bg, ax, blin)
         xi_uu = self.xi_ell_uu(p, bg[:1], av)
         #return xi_gg, xi_gu, xi_uu
-        xi_linbias = self.xi_ell_gg(p, [bg[0], 0, 0, 0] )
-        xi_gu = self.divider_gu(xi_gu[:2], xi_gu, xi_linbias)
-        xi_uu = self.divider_uu(xi_uu[:2], xi_uu, xi_linbias)
+        xi_blin = self.xi_ell_gg(p, blin )
+        xi_gu = self.divider_gu(xi_gu[:2], xi_gu, xi_blin)
+        xi_uu = self.divider_uu(xi_uu[:2], xi_uu, xi_blin)
         return xi_gg[:2], xi_gu[:2], xi_uu[:2]
 
 

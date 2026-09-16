@@ -84,14 +84,14 @@ class FittingData:
                 _aH, #_aH,
                 _aH**2, #_aH**2,
             ]
-        elif fit_type=='cross':
-            datakeys = [
-                "gg-l0", "gg-l2",
-                "gu-l1",
+        elif fit_type=='autos':
+            datakeys = [ 
+                "gg-l0", "gg-l2", 
+                "uu-l0", #"uu-l2" 
                 ]
             vec_aH = [
-                1, 1,
-                _aH,
+                1, 1, 
+                _aH**2, 
             ]
 
         vec_dat = np.hstack([
@@ -143,13 +143,13 @@ class ModelFitting:
                                        [ps[1], 0, 0, 0], 
                                        [0, 0], [0, 0], [0, 0], )
             
-        elif fit_type=='rsd':
+        elif fit_type=='rsd' or fit_type=="autos":
             self.Nparam = 4 
             self._pvec = lambda ps : ( [om_P18, ps[0]], 
                                        [ps[1], ps[2], ps[3], 0, ], 
                                        [0, 0], [0, 0], [0, 0], )
         
-        elif fit_type=='joint' or "cross":
+        elif fit_type=='joint':
             self.Nparam = 5 
             self._pvec = lambda ps : ( [om_P18, ps[0]], 
                                        [ps[1], ps[2], ps[3], 0, ], 
@@ -188,10 +188,8 @@ class ModelFitting:
                              xi_gu_l1, #xi_gu_l3,
                              xi_uu_l0, #xi_uu_l2,
                              ])
-        elif fit_type=='cross':
-            mvec = np.hstack([ xi_gg_l0, xi_gg_l2,
-                             xi_gu_l1, #xi_gu_l3,
-                             ])
+        elif fit_type=='autos':
+            mvec = np.hstack([ xi_gg_l0, xi_gg_l2, xi_uu_l0, ])
         return mvec
 
     def log_probability(self, theta):
@@ -208,7 +206,7 @@ class ModelFitting:
 
 
 
-fit_type = [ 'joint', 'vel', "rsd", ][ArgType]
+fit_type = [ 'joint', 'vel', "rsd", "autos", ][ArgType]
 
 fitdata = FittingData(cat_gv, fit_type)
 lossfunc = ModelFitting( fitdata )
@@ -236,7 +234,7 @@ import emcee
 fitdata.set_r()
 ndim = len(p_bestfit)
 nwalkers = 4*ndim
-nsteps = 50000 //(2000 if is_debug else 1)
+nsteps = 20000 //(2000 if is_debug else 1)
 
 initial_scale = np.array([0.01, ] + [0.05, ]*(ndim-1))
 initial = p_bestfit + np.random.uniform(-1, 1, (nwalkers, ndim)) * initial_scale[None]
