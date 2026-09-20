@@ -99,7 +99,7 @@ class ReadResult_gv(_Header):
             ## load `gg` and `gv` results
             zstr = f"{zrange[0]:.02f}-{zrange[1]:.02f}_N{substr}{NJK}"
             loads_gg = np.load( path0 + f"MGS_gg/MGS-auto-corrfunc-Dsmu_zrange-{zstr}.npy", allow_pickle=True )[()]
-            zstr = f"{zrange[0]:.02f}-{zrange[1]:.02f}_N{substr}{NJK}" + "-Nmu24"                        ##################
+            zstr = f"{zrange[0]:.02f}-{zrange[1]:.02f}_N{substr}{NJK}" #+ "-Nmu24"                        ##################
             loads_gv = np.load( path0 + f"MGS_pv/MGS-PV-corrfunc-Dsmu_zrange-{zstr}.npy", allow_pickle=True )[()]
             
             ## `gg` corrfunc
