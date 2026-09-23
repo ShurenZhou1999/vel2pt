@@ -8,7 +8,7 @@ class CosmoModel:
     gamma_index = 0.55
 
     def __init__(self, params, z, ):
-        self.params = self.params_Planck18
+        self.params = self.__class__.params_Planck18()
         self.params.update(params)
 
         params_classy = {
@@ -92,8 +92,8 @@ class CosmoModel:
         return self._cosmo_classy.scale_independent_f_sigma8(0)
 
     
-    @property
-    def params_Planck18(self, ):
+    @staticmethod
+    def params_Planck18( ):
         return {
             "Omegab" : 0.049, 
             "Omegac": 0.26, 
@@ -105,9 +105,9 @@ class CosmoModel:
             "wa": 0.0, 
             "mnu": 0.06, 
         }
-    
-    @property
-    def params_WMAP_9Y(self, ):
+
+    @staticmethod
+    def params_WMAP_9Y( ):
         return {
             "Omegab" : 0.0445, 
             "Omegac": 0.2235, 

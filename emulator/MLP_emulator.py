@@ -31,14 +31,15 @@ class MLP_emulator:
                 )
         self.all_models = all_models
         self.s = all_models["p0"][0].r
-        self._rbin = None
+        self._rbin = np.linspace(0, 200, 21)[:-1] + 5
 
         self.divider_gu = xiuu_divide_1_plus_xigg([1, 3], [1, 3,  ], [0, 2, 4], True)
         self.divider_uu = xiuu_divide_1_plus_xigg([0, 2], [0, 2, 4], [0, 2, 4], True)
         self._alpha_fac_gg = np.array(100.)
         self._alpha_fac_gu = np.array(100.)
         self._alpha_fac_uu = np.array(100.)
-        
+
+        self._shuffle_response = None
         self._test()
     
     def _test(self, ):
@@ -73,12 +74,14 @@ class MLP_emulator:
     ## ----------------------------------------------------------------
     
     def set_rbin(self, rbin):
+        if self._shuffle_response is not None:
+            raise ValueError("Cannot set rbin after shuffle response is set")
         self._rbin = rbin
         return self
     
     def _interpolate(self, n=None, *xis, ):
         if self._rbin is None:
-            return xis
+            return [i for i in xis]
         if n is None : rfac = [1, 1]
         else         : rfac = [ self.s**n, self._rbin**(-n) ]
         xi_out = [ ]
@@ -179,6 +182,71 @@ class MLP_emulator:
         xi_gu = self.divider_gu(xi_gu[:2], xi_gu, xi_blin)
         xi_uu = self.divider_uu(xi_uu[:2], xi_uu, xi_blin)
         return xi_gg[:2], xi_gu[:2], xi_uu[:2]
+
+    
+    def setup_shuffle_response(self, ):
+        self._shuffle_response = ShuffleResponse()
+        try:
+            assert np.allclose( self._shuffle_response._s , self._rbin )
+        except AssertionError:
+            raise AssertionError("Shuffle response `s` values do not match rbin")
+        return self
+
+    def predict_shuffle(self, *args, **kwargs):
+        xi_gg, xi_gu, xi_uu = self.predict(*args, **kwargs)
+        xis_gu1, xis_gu3 = self._shuffle_response.shuffle_gu( *xi_gu )
+        xis_uu0, xis_uu2 = self._shuffle_response.shuffle_uu( *xi_uu )
+        return xi_gg, \
+            (  xi_gu[0] -xis_gu1, xi_gu[1] -xis_gu3 ), \
+            (  xi_uu[0] -xis_uu0, xi_uu[1] -xis_uu2 )
+
+
+
+
+class ShuffleResponse:
+    def __init__(self, ):
+        path0 = _path_emu + "/data/response_matrix/"
+        response_results = [
+            np.load( path0 + f"response_matrix_MGS-massE_samp-{isamp}.npy", allow_pickle=True)[()]
+            for isamp in range(30)
+        ]
+        Wuu, Wgu = np.mean([ [result["uu"]["W"], result["gu"]["W"]] 
+                            for result in response_results ], axis=0 )
+        s_edges  = np.linspace(0, 200, 21)
+        mu_edges = np.linspace(-1, 1, 11)
+        mus = 0.5*(mu_edges[1:] + mu_edges[:-1])
+        ss  = 0.5*( s_edges[1:] +  s_edges[:-1])
+
+        self.Wuu, self.Wgu = Wuu, Wgu
+        self._s_edges, self._mu_edges = s_edges, mu_edges
+        self._s, self._mus = ss, mus
+        self._Ns, self._Nmu = len(s_edges)-1, len(mu_edges)-1
+        self._dmu = (mu_edges[1:] - mu_edges[:-1]).mean()
+
+        from scipy.special import legendre
+        self._legendres = [ legendre(l)(mus) for l in range(5) ]
+
+        
+    def shuffle_uu(self, uu0, uu2, ):
+        uu_smu = (
+            uu0[:, None] * self._legendres[0][None, :] + 
+            uu2[:, None] * self._legendres[2][None, :]
+        )
+        shuffled_uu = (self.Wuu @ uu_smu.ravel()).reshape(self._Ns, self._Nmu)
+        xis_uu0 = 0.5 * np.sum(shuffled_uu * self._legendres[0][None, :], axis=1) * self._dmu
+        xis_uu2 = 2.5 * np.sum(shuffled_uu * self._legendres[2][None, :], axis=1) * self._dmu
+        return xis_uu0, xis_uu2
+
+    def shuffle_gu(self, gu1, gu3, ):
+        gu_smu = (
+            gu1[:, None] * self._legendres[1][None, :] + 
+            gu3[:, None] * self._legendres[3][None, :]
+        )
+        shuffled_gu = (self.Wgu @ gu_smu.ravel()).reshape(self._Ns, self._Nmu)
+        xis_gu1 = 1.5 * np.sum(shuffled_gu * self._legendres[1][None, :], axis=1) * self._dmu
+        xis_gu3 = 3.5 * np.sum(shuffled_gu * self._legendres[3][None, :], axis=1) * self._dmu
+        return xis_gu1, xis_gu3
+
 
 
 

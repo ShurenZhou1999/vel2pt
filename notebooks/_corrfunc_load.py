@@ -73,12 +73,14 @@ class ReadResult_gv(_Header):
     def __init__(self, 
             NJK = 20**2, 
             zbin = None, 
+            subtract_shuffle = True, 
             ):
         super().__init__()
         path0, zranges = self.path0, self.zranges
         if isinstance(zbin, int):
             zranges = zranges[zbin:zbin+1]
         self._zbin = zbin
+        self._subtract_shuffle = subtract_shuffle
 
         if NJK < 0:
             self._is_JK = False
@@ -101,6 +103,10 @@ class ReadResult_gv(_Header):
             loads_gg = np.load( path0 + f"MGS_gg/MGS-auto-corrfunc-Dsmu_zrange-{zstr}.npy", allow_pickle=True )[()]
             zstr = f"{zrange[0]:.02f}-{zrange[1]:.02f}_N{substr}{NJK}" #+ "-Nmu24"                        ##################
             loads_gv = np.load( path0 + f"MGS_pv/MGS-PV-corrfunc-Dsmu_zrange-{zstr}.npy", allow_pickle=True )[()]
+            if subtract_shuffle:
+                zstr = f"{zrange[0]:.02f}-{zrange[1]:.02f}"
+                loads_shuffle = np.load( path0 + f"MGS_pv/MGS-PV-corrfunc-Dsmu_zrange-{zstr}__ShuffleRaDec.npy", 
+                                        allow_pickle=True )[()]
             
             ## `gg` corrfunc
             Nr  = len(loads_gg["config"]["binfile"]) - 1
@@ -117,6 +123,10 @@ class ReadResult_gv(_Header):
             to_xi_ell = ToMultipole( Nmu_u, -1, 1, )
             gu2d  = loads_gv["full_data"]["gu"]#.reshape(Nr, Nmu)
             gu2ds = loads_gv["gu" ]#.reshape(-1, Nr, Nmu)
+            if subtract_shuffle:
+                xi_shuffle = loads_shuffle["gu"].mean(0)
+                gu2d  -= xi_shuffle
+                gu2ds -= xi_shuffle[None, ...]
             outs_gu_ells.append( to_xi_ell(gu2d , ell=ells) )
             subs_gu_ells.append( to_xi_ell(gu2ds, ell=ells) )
             outs_gu.append( gu2d  )
@@ -124,6 +134,10 @@ class ReadResult_gv(_Header):
 
             uu2d  = loads_gv["full_data"]["uu"]#.reshape(Nr, Nmu)
             uu2ds = loads_gv["uu"]#.reshape(-1, Nr, Nmu)
+            if subtract_shuffle:
+                xi_shuffle = loads_shuffle["uu"].mean(0)
+                uu2d  -= xi_shuffle
+                uu2ds -= xi_shuffle[None, ...]
             outs_uu_ells.append( to_xi_ell(uu2d , ell=ells) )
             subs_uu_ells.append( to_xi_ell(uu2ds, ell=ells) )
 
