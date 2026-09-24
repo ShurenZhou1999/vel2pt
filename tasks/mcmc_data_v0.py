@@ -92,7 +92,7 @@ class FittingData:
 class ModelFitting:
     def __init__(self, 
             _fitdata, 
-            subtract_shuffle = False, 
+            subtract_shuffle = True, 
             ):
         fit_type = _fitdata.fit_type
         dat_vec, dat_cov = _fitdata._data_vec , _fitdata._data_cov
@@ -184,10 +184,10 @@ class ModelFitting:
 
 
 
-fit_type = [ 'joint', 'vel', "rsd", ][ArgType]
+fit_type = [ 'vel', 'joint', "rsd", ][ArgType]
 
 fitdata = FittingData(cat_gv, fit_type)
-lossfunc = ModelFitting( fitdata  )
+lossfunc = ModelFitting( fitdata, subtract_shuffle=True  )
 
 np.random.seed(42)
 result = {"fun":1e30}
@@ -209,10 +209,9 @@ print( r"chi^2 / N", result["fun"] / len(fitdata._data_vec) , flush=True, )
 
 import emcee
 
-fitdata.set_r()
 ndim = len(p_bestfit)
 nwalkers = 4*ndim
-nsteps = 20000 //(2000 if is_debug else 1)
+nsteps = 50000 //(2000 if is_debug else 1)
 
 initial_scale = np.array([0.01, ] + [0.05, ]*(ndim-1))
 initial = p_bestfit + np.random.uniform(-1, 1, (nwalkers, ndim)) * initial_scale[None]
