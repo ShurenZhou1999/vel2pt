@@ -168,11 +168,11 @@ class ReadResult_gv(_Header):
                        for k, v in self._subs.items() }
     
     def _check_zbin(self, zbin):
-        if self._zbin and zbin:
+        if self._zbin is not None and zbin is not None:
             raise ValueError("double setting of `zbin`")
-        elif self._zbin:
+        elif self._zbin is not None:
             return 0
-        elif zbin:
+        elif zbin is not None:
             return zbin
         else:
             raise ValueError("`zbin` should be `int`")
@@ -193,7 +193,6 @@ class ReadResult_gv(_Header):
         keys : int = "gg", 
         zbin : int = None, 
         ):
-        zbin = self._check_zbin(zbin)
         if isinstance(keys, str) : keys=[keys]
         subs = np.hstack([self.subs(ik, zbin) for ik in keys])
         return np.cov(subs.T, ddof=0) * ( self.nsubs if self._is_JK else 1/self.nsubs )

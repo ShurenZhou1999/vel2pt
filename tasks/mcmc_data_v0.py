@@ -25,7 +25,7 @@ def inv_Hartlap_factor( cov, n):
     ## https://arxiv.org/pdf/astro-ph/0608064
     return (n - cov.shape[0] - 2) / (n - 1) #* np.linalg.pinv(cov)
 
-NJK = [ 20**2, 25**2, 13**2, ][ArgNJK]
+NJK = [ 20**2, 25**2, 13**2, 9**2, ][ArgNJK]
 cat_gv = ReadResult_gv( NJK , zbin=3, subtract_shuffle=False, )
 
 

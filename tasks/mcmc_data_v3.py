@@ -25,8 +25,8 @@ def inv_Hartlap_factor( cov, n):
     ## https://arxiv.org/pdf/astro-ph/0608064
     return (n - cov.shape[0] - 2) / (n - 1) #* np.linalg.pinv(cov)
 
-NJK = [ 20**2, 25**2, 13**2, ][ArgNJK]
-cat_gv = ReadResult_gv( NJK , zbin=3)
+NJK = [ 20**2, 25**2, 13**2, 9**2, ][ArgNJK]
+cat_gv = ReadResult_gv( NJK , zbin=3, subtract_shuffle=False, )
 
 
 ## ----------------------------------------------------------------------------
@@ -234,7 +234,7 @@ import emcee
 fitdata.set_r()
 ndim = len(p_bestfit)
 nwalkers = 4*ndim
-nsteps = 20000 //(2000 if is_debug else 1)
+nsteps = 50000 //(2000 if is_debug else 1)
 
 initial_scale = np.array([0.01, ] + [0.05, ]*(ndim-1))
 initial = p_bestfit + np.random.uniform(-1, 1, (nwalkers, ndim)) * initial_scale[None]
